@@ -1,5 +1,8 @@
 package com.clipvault.app.features.clips
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -12,24 +15,33 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -44,6 +56,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import com.clipvault.app.data.local.ClearDelay
 import com.clipvault.app.features.rules.RuleValidation
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +71,9 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -97,12 +113,27 @@ fun ClipboardRoute(
     viewModel: ClipboardViewModel = hiltViewModel(),
     clipboardHelper: ClipboardHelper? = null,
     onNavigateToScan: () -> Unit = {},
+    onNavigateToVault: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val uiLauncher = remember(context) { DefaultSmartActionLauncher(context) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner) {
+        viewModel.refreshSetupStatus()
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshSetupStatus()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
 
     // Handle transient user messages and snackbars
     val userMessage = uiState.userMessage
@@ -354,6 +385,22 @@ fun ClipboardRoute(
         },
         orderedSelectedClips = viewModel.orderedSelectedClips(),
         onNavigateToScan = onNavigateToScan,
+        onFixSetupClick = {
+            val status = uiState.setupStatus
+            when {
+                !status.isKeyboardEnabled -> {
+                    val intent = viewModel.createInputMethodSettingsIntent()
+                        ?: Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)
+                    try {
+                        context.startActivity(intent)
+                    } catch (_: ActivityNotFoundException) {
+                        runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+                    }
+                }
+                !status.isKeyboardSelected -> viewModel.showInputMethodPicker()
+                !status.isVaultSetUp -> onNavigateToVault()
+            }
+        },
         modifier = modifier,
     )
 }
@@ -411,6 +458,7 @@ fun ClipboardScreen(
     orderedSelectedClips: List<Clip> = emptyList(),
     nowMillis: Long = remember { System.currentTimeMillis() },
     onNavigateToScan: () -> Unit = {},
+    onFixSetupClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState()
@@ -562,6 +610,17 @@ fun ClipboardScreen(
                     onSelectSearch = onSubmitSearch,
                     onRemoveSearch = onRemoveRecentSearch,
                     onClearAll = onClearRecentSearches,
+                )
+            }
+
+            // Setup status card if keyboard or vault lock is incomplete
+            var setupCardDismissed by rememberSaveable { mutableStateOf(false) }
+            if (!uiState.setupStatus.isComplete && !isTrashView && !isSearchActive && !setupCardDismissed) {
+                SetupStatusCard(
+                    setupStatus = uiState.setupStatus,
+                    onFixClick = onFixSetupClick,
+                    onDismiss = { setupCardDismissed = true },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                 )
             }
 
@@ -1079,4 +1138,73 @@ private fun createSampleUiState(): ClipboardUiState = ClipboardUiState(
         ),
     ),
 )
+
+@Composable
+private fun SetupStatusCard(
+    setupStatus: SetupStatus,
+    onFixClick: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val (descriptionRes, actionRes) = when {
+        !setupStatus.isKeyboardEnabled ->
+            R.string.setup_status_keyboard_enable to R.string.setup_status_fix_enable
+        !setupStatus.isKeyboardSelected ->
+            R.string.setup_status_keyboard_select to R.string.setup_status_fix_select
+        else ->
+            R.string.setup_status_vault_lock to R.string.setup_status_fix_vault
+    }
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.WarningAmber,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.size(20.dp),
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.setup_status_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.size(28.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.cd_dismiss),
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(descriptionRes),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Button(
+                onClick = onFixClick,
+                modifier = Modifier.align(Alignment.End),
+            ) {
+                Text(stringResource(actionRes))
+            }
+        }
+    }
+}
 

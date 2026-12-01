@@ -2,6 +2,7 @@ package com.clipvault.app.features.onboarding
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -69,6 +71,7 @@ fun OnboardingRoute(
     isReplay: Boolean,
     onFinish: () -> Unit,
     modifier: Modifier = Modifier,
+    onSetVaultLockClick: () -> Unit = {},
     viewModel: OnboardingViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -140,6 +143,21 @@ fun OnboardingRoute(
         onSelectKeyboardClick = {
             viewModel.showInputMethodPicker()
         },
+        onSetVaultLockClick = onSetVaultLockClick,
+        onOpenBatterySettingsClick = {
+            val appDetailsIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.fromParts("package", context.packageName, null)
+            }
+            try {
+                context.startActivity(appDetailsIntent)
+            } catch (_: ActivityNotFoundException) {
+                try {
+                    context.startActivity(Intent(Settings.ACTION_SETTINGS))
+                } catch (_: Exception) {
+                    // Fail closed silently
+                }
+            }
+        },
         onSkipClick = {
             viewModel.skipOnboarding(onFinish)
         },
@@ -162,6 +180,8 @@ fun OnboardingScreen(
     onPageSelected: (Int) -> Unit,
     onEnableKeyboardClick: () -> Unit,
     onSelectKeyboardClick: () -> Unit,
+    onSetVaultLockClick: () -> Unit = {},
+    onOpenBatterySettingsClick: () -> Unit = {},
     onSkipClick: () -> Unit,
     onFinishClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -189,16 +209,37 @@ fun OnboardingScreen(
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing),
         topBar = {
-            if (pagerState.currentPage > 0) {
-                IconButton(
-                    onClick = onPreviousPage,
-                    modifier = Modifier.padding(start = spacing.sm, top = spacing.xs),
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = spacing.sm, vertical = spacing.xs),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.cd_navigate_back),
-                    )
+                    if (pagerState.currentPage > 0) {
+                        IconButton(onClick = onPreviousPage) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.cd_navigate_back),
+                            )
+                        }
+                    } else {
+                        Spacer(modifier = Modifier.width(48.dp))
+                    }
+
+                    if (pagerState.currentPage < OnboardingUiState.PAGE_ALL_SET) {
+                        TextButton(onClick = onSkipClick) {
+                            Text(stringResource(R.string.onboarding_action_skip))
+                        }
+                    }
                 }
+                LinearProgressIndicator(
+                    progress = {
+                        (pagerState.currentPage + 1).toFloat() / OnboardingUiState.TOTAL_PAGES.toFloat()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         },
         bottomBar = {
@@ -236,8 +277,13 @@ fun OnboardingScreen(
                         OnboardingUiState.PAGE_ENABLE_KEYBOARD -> EnableKeyboardPageContent(
                             isKeyboardEnabled = uiState.isKeyboardEnabled,
                             isKeyboardSelected = uiState.isKeyboardSelected,
+                            isVaultSetUp = uiState.isVaultSetUp,
+                            isOemBatteryPromptNeeded = uiState.isOemBatteryPromptNeeded,
+                            oemName = uiState.oemName,
                             onEnableClick = onEnableKeyboardClick,
                             onSelectClick = onSelectKeyboardClick,
+                            onSetVaultLockClick = onSetVaultLockClick,
+                            onOpenBatterySettingsClick = onOpenBatterySettingsClick,
                         )
                         OnboardingUiState.PAGE_ALL_SET -> AllSetPageContent(
                             isKeyboardSelected = uiState.isKeyboardSelected,

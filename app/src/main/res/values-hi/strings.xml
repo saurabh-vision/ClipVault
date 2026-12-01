@@ -432,6 +432,23 @@
     <string name="cd_onboarding_step_pending">Pending</string>
     <string name="cd_onboarding_step_done">Completed</string>
 
+    <string name="onboarding_step_c_title">चरण 3: अपने वॉल्ट को सुरक्षित करें</string>
+    <string name="onboarding_step_c_desc">सहेजे गए पासवर्ड के लिए मास्टर पासवर्ड और वैकल्पिक फिंगरप्रिंट लॉक सेट करें।</string>
+    <string name="onboarding_step_c_action">लॉक सेट करें</string>
+    <string name="onboarding_step_c_done">सुरक्षित</string>
+    <string name="onboarding_oem_title">%1$s पर ClipVault को चालू रखें</string>
+    <string name="onboarding_oem_desc">Autostart चालू करें और बैटरी सेटिंग को \"No restrictions\" पर रखें ताकि फोन क्लिपबोर्ड सेव करना बंद न करे।</string>
+    <string name="onboarding_oem_action">बैटरी सेटिंग्स</string>
+    <string name="onboarding_action_skip">छोड़ें</string>
+    <string name="setup_status_title">ClipVault का सेटअप पूरा करें</string>
+    <string name="setup_status_keyboard_enable">जो आप कॉपी करते हैं उसे सेव करने के लिए ClipVault कीबोर्ड चालू करें।</string>
+    <string name="setup_status_keyboard_select">ऑटो-सेव शुरू करने के लिए ClipVault को अपना सक्रिय कीबोर्ड चुनें।</string>
+    <string name="setup_status_vault_lock">पासवर्ड और निजी नोट्स सुरक्षित रखने के लिए वॉल्ट लॉक सेट करें।</string>
+    <string name="setup_status_fix_enable">कीबोर्ड चालू करें</string>
+    <string name="setup_status_fix_select">कीबोर्ड चुनें</string>
+    <string name="setup_status_fix_vault">वॉल्ट लॉक सेट करें</string>
+    <string name="cd_dismiss">बंद करें</string>
+
     <!-- Storage & Encryption Gate -->
     <string name="storage_preparing_title">Preparing secure स्टोरेज…</string>
     <string name="storage_preparing_desc">Encrypting and securing your क्लिपबोर्ड स्टोरेज. Please wait a moment.</string>

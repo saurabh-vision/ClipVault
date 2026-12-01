@@ -13,6 +13,9 @@ data class OnboardingUiState(
     val currentPage: Int = 0,
     val isKeyboardEnabled: Boolean = false,
     val isKeyboardSelected: Boolean = false,
+    val isVaultSetUp: Boolean = false,
+    val isOemBatteryPromptNeeded: Boolean = false,
+    val oemName: String = "",
     val isChecking: Boolean = false,
     val isReplay: Boolean = false,
 ) {
@@ -21,6 +24,12 @@ data class OnboardingUiState(
      */
     val isBothDone: Boolean
         get() = isKeyboardEnabled && isKeyboardSelected
+
+    /**
+     * True when keyboard setup and vault lock are both completed.
+     */
+    val isAllStepsDone: Boolean
+        get() = isKeyboardEnabled && isKeyboardSelected && isVaultSetUp
 
     companion object {
         const val PAGE_WELCOME = 0

@@ -123,10 +123,12 @@ class QuickPanelViewModelTest {
     }
 
     private fun createDummyDatabase(): AppDatabase {
-        val field = sun.misc.Unsafe::class.java.getDeclaredField("theUnsafe")
+        val unsafeClass = Class.forName("sun.misc.Unsafe")
+        val field = unsafeClass.getDeclaredField("theUnsafe")
         field.isAccessible = true
-        val unsafe = field.get(null) as sun.misc.Unsafe
-        return unsafe.allocateInstance(DummyAppDatabase::class.java) as AppDatabase
+        val unsafe = field.get(null)
+        val allocateMethod = unsafeClass.getMethod("allocateInstance", Class::class.java)
+        return allocateMethod.invoke(unsafe, DummyAppDatabase::class.java) as AppDatabase
     }
 
     private class DummyAppDatabase : AppDatabase() {

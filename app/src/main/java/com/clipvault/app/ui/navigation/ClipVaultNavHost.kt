@@ -123,6 +123,7 @@ fun ClipVaultNavHost(
         composable<NavDestination.Clips> {
             ClipboardRoute(
                 onNavigateToScan = { navController.navigate(NavDestination.Scan) },
+                onNavigateToVault = { navController.navigate(NavDestination.Vault) },
             )
         }
 
@@ -464,6 +465,9 @@ fun ClipVaultNavHost(
             val onboardingRoute = backStackEntry.toRoute<NavDestination.Onboarding>()
             OnboardingRoute(
                 isReplay = onboardingRoute.isReplay,
+                onSetVaultLockClick = {
+                    navController.navigate(NavDestination.Vault)
+                },
                 onFinish = {
                     if (onboardingRoute.isReplay) {
                         navController.popBackStack()

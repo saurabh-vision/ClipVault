@@ -1,5 +1,6 @@
 package com.clipvault.app.features.clips
 
+import android.content.Intent
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -20,6 +21,7 @@ import com.clipvault.app.features.folders.Folder
 import com.clipvault.app.features.folders.FolderRepository
 import com.clipvault.app.features.folders.FolderScope
 import com.clipvault.app.features.folders.FolderWithCount
+import com.clipvault.app.features.keyboard.KeyboardStatusChecker
 import com.clipvault.app.features.tools.LaunchResult
 import com.clipvault.app.features.tools.MergeConfig
 import com.clipvault.app.features.tools.MergeOrder
@@ -35,6 +37,7 @@ import com.clipvault.app.features.tools.ToolsEngine
 import com.clipvault.app.features.tools.UpiPaymentInfo
 import com.clipvault.app.features.tools.UrlAssessment
 import com.clipvault.app.features.tools.UrlTools
+import com.clipvault.app.security.VaultKeyManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.currentCoroutineContext
@@ -96,6 +99,8 @@ class ClipboardViewModel(
     val toolsEngine: ToolsEngine = ToolsEngine(),
     private val smartActionLauncher: SmartActionLauncher? = null,
     private val clipboardHelper: ClipboardHelper? = null,
+    private val keyboardStatusChecker: KeyboardStatusChecker? = null,
+    private val vaultKeyManager: VaultKeyManager? = null,
 ) : ViewModel() {
 
     @Inject
@@ -112,6 +117,8 @@ class ClipboardViewModel(
         toolsEngine: ToolsEngine,
         smartActionLauncher: SmartActionLauncher,
         clipboardHelper: ClipboardHelper,
+        keyboardStatusChecker: KeyboardStatusChecker,
+        vaultKeyManager: VaultKeyManager,
     ) : this(
         clipRepository = clipRepository,
         searchPreferences = searchPreferences,
@@ -126,6 +133,8 @@ class ClipboardViewModel(
         toolsEngine = toolsEngine,
         smartActionLauncher = smartActionLauncher,
         clipboardHelper = clipboardHelper,
+        keyboardStatusChecker = keyboardStatusChecker,
+        vaultKeyManager = vaultKeyManager,
     )
 
     private val currentFilter = MutableStateFlow(ClipFilter.ALL)
@@ -135,6 +144,7 @@ class ClipboardViewModel(
     private val userMessage = MutableStateFlow<UiMessage?>(null)
     private val pendingUpiState = MutableStateFlow<PendingUpi?>(null)
     private val pendingLookalikeState = MutableStateFlow<PendingLookalike?>(null)
+    private val setupStatusState = MutableStateFlow(SetupStatus())
 
     private var lastTrashedIds: List<Long> = emptyList()
     private var lastMarkedClipId: Long? = null
@@ -266,11 +276,19 @@ class ClipboardViewModel(
         ::Triple,
     )
 
+    private data class ToolsAndSetupState(
+        val toolsSettings: ToolsSettings,
+        val pendingUpi: PendingUpi?,
+        val pendingLookalike: PendingLookalike?,
+        val setupStatus: SetupStatus,
+    )
+
     private val toolsUiFlow = combine(
         toolsPreferences?.toolsSettingsFlow ?: flowOf(ToolsSettings()),
         pendingUpiState,
         pendingLookalikeState,
-        ::Triple,
+        setupStatusState,
+        ::ToolsAndSetupState,
     )
 
     val uiState: StateFlow<ClipboardUiState> = combine(
@@ -284,7 +302,6 @@ class ClipboardViewModel(
         val (filter, selected, message) = coreUi
         val (retentionSettings, now) = ticker
         val (folders, foldersMap, folderId) = foldersUi
-        val (toolsSettings, pendingUpi, pendingLookalike) = toolsUi
         val isSearching = search.rawQuery.isNotBlank() || search.dateFilter != DateFilter.ANY
         val matchedTerms = if (search.effectiveQuery.isNotBlank()) {
             SearchQueryBuilder.extractSearchTerms(search.effectiveQuery)
@@ -310,15 +327,34 @@ class ClipboardViewModel(
             selectedFolderId = folderId,
             folders = folders,
             foldersMap = foldersMap,
-            toolsSettings = toolsSettings,
-            pendingUpiConfirm = pendingUpi?.info,
-            pendingLookalikeConfirm = pendingLookalike?.assessment,
+            toolsSettings = toolsUi.toolsSettings,
+            pendingUpiConfirm = toolsUi.pendingUpi?.info,
+            pendingLookalikeConfirm = toolsUi.pendingLookalike?.assessment,
+            setupStatus = toolsUi.setupStatus,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
         initialValue = ClipboardUiState(isLoading = true),
     )
+
+    fun refreshSetupStatus() {
+        val checker = keyboardStatusChecker
+        val vault = vaultKeyManager
+        if (checker == null && vault == null) return
+        setupStatusState.value = SetupStatus(
+            isKeyboardEnabled = checker?.isEnabled() ?: true,
+            isKeyboardSelected = checker?.isSelected() ?: true,
+            isVaultSetUp = vault?.isVaultSetUp() ?: true,
+        )
+    }
+
+    fun createInputMethodSettingsIntent(): Intent? =
+        keyboardStatusChecker?.createInputMethodSettingsIntent()
+
+    fun showInputMethodPicker() {
+        keyboardStatusChecker?.showInputMethodPicker()
+    }
 
     fun onSelectFolderId(id: Long?) {
         selectedFolderId.value = id

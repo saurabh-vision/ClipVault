@@ -158,12 +158,17 @@ internal fun ValuePropositionRow(
 }
 
 @Composable
-@Suppress("LongMethod")
+@Suppress("LongMethod", "LongParameterList")
 internal fun EnableKeyboardPageContent(
     isKeyboardEnabled: Boolean,
     isKeyboardSelected: Boolean,
+    isVaultSetUp: Boolean,
+    isOemBatteryPromptNeeded: Boolean,
+    oemName: String,
     onEnableClick: () -> Unit,
     onSelectClick: () -> Unit,
+    onSetVaultLockClick: () -> Unit,
+    onOpenBatterySettingsClick: () -> Unit,
 ) {
     val spacing = ClipVaultTheme.spacing
 
@@ -192,7 +197,7 @@ internal fun EnableKeyboardPageContent(
 
     Spacer(modifier = Modifier.height(spacing.lg))
 
-    // Step A
+    // Step A: Enable ClipVault Keyboard
     StepChecklistCard(
         title = stringResource(R.string.onboarding_step_a_title),
         description = stringResource(R.string.onboarding_step_a_desc),
@@ -205,7 +210,7 @@ internal fun EnableKeyboardPageContent(
 
     Spacer(modifier = Modifier.height(spacing.sm))
 
-    // Step B
+    // Step B: Select ClipVault Keyboard
     StepChecklistCard(
         title = stringResource(R.string.onboarding_step_b_title),
         description = stringResource(R.string.onboarding_step_b_desc),
@@ -220,6 +225,36 @@ internal fun EnableKeyboardPageContent(
         },
         onClick = onSelectClick,
     )
+
+    Spacer(modifier = Modifier.height(spacing.sm))
+
+    // Step C: Set Vault Lock (Biometric / PIN)
+    StepChecklistCard(
+        title = stringResource(R.string.onboarding_step_c_title),
+        description = stringResource(R.string.onboarding_step_c_desc),
+        actionText = stringResource(R.string.onboarding_step_c_action),
+        doneText = stringResource(R.string.onboarding_step_c_done),
+        isDone = isVaultSetUp,
+        isEnabled = true,
+        onClick = onSetVaultLockClick,
+    )
+
+    // Optional OEM Autostart & Battery "No restrictions" Guide
+    if (isOemBatteryPromptNeeded) {
+        Spacer(modifier = Modifier.height(spacing.sm))
+        StepChecklistCard(
+            title = stringResource(
+                R.string.onboarding_oem_title,
+                oemName.ifBlank { "Android" },
+            ),
+            description = stringResource(R.string.onboarding_oem_desc),
+            actionText = stringResource(R.string.onboarding_oem_action),
+            doneText = stringResource(R.string.onboarding_oem_action),
+            isDone = false,
+            isEnabled = true,
+            onClick = onOpenBatterySettingsClick,
+        )
+    }
 
     Spacer(modifier = Modifier.height(spacing.md))
 

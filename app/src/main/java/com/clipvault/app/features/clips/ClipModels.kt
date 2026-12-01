@@ -114,7 +114,20 @@ data class ClipboardUiState(
     val toolsSettings: ToolsSettings = ToolsSettings(),
     val pendingUpiConfirm: UpiPaymentInfo? = null,
     val pendingLookalikeConfirm: UrlAssessment? = null,
+    val setupStatus: SetupStatus = SetupStatus(),
 )
+
+/**
+ * First-run setup completeness state displayed on the home screen if any step is unfinished.
+ */
+data class SetupStatus(
+    val isKeyboardEnabled: Boolean = true,
+    val isKeyboardSelected: Boolean = true,
+    val isVaultSetUp: Boolean = true,
+) {
+    val isComplete: Boolean
+        get() = isKeyboardEnabled && isKeyboardSelected && isVaultSetUp
+}
 
 /**
  * Recency sections for grouping clipboard history.
