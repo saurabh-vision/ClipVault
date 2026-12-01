@@ -1,0 +1,66 @@
+# Gradle files
+.gradle/
+build/
+app/build/
+
+# Local configuration
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin compiler daemon
+.kotlin/
+
+# Scratch & development notes
+scratch/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary & backup files
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+*.log
+nohup.out
+hs_err_pid*
+*.hprof
+
+# Environment & secrets
+.env
+.env.*
+
+# Binaries & packages
+*.apk
+*.aab
+node_modules/
+.venv/
+venv/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Keystore files
+*.jks
+*.keystore
+keystore.properties
+
+# Lint / Detekt / Test outputs
+lint-results*
+reports/
+
+# VS Code
+.vscode/

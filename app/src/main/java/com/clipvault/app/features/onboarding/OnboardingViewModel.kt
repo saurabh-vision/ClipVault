@@ -1,0 +1,167 @@
+package com.clipvault.app.features.onboarding
+
+import android.content.Intent
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.clipvault.app.data.local.OnboardingPreferences
+import com.clipvault.app.di.IoDispatcher
+import com.clipvault.app.features.keyboard.KeyboardStatusChecker
+import com.clipvault.app.features.keyboard.KeyboardStatusObserver
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/**
+ * ViewModel governing the 3-step first-run onboarding sequence.
+ *
+ * Preserves the active page index across process death and configuration changes via [SavedStateHandle].
+ * Owns lifecycle-aware polling for keyboard enablement without leaky composable side effects.
+ */
+@HiltViewModel
+@Suppress("TooManyFunctions")
+class OnboardingViewModel @Inject constructor(
+    private val keyboardStatusChecker: KeyboardStatusChecker,
+    private val keyboardStatusObserver: KeyboardStatusObserver,
+    private val onboardingPreferences: OnboardingPreferences,
+    private val savedStateHandle: SavedStateHandle,
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) : ViewModel() {
+
+    private val initialPage = savedStateHandle.get<Int>(KEY_CURRENT_PAGE) ?: OnboardingUiState.PAGE_WELCOME
+
+    private val pageFlow: StateFlow<Int> = savedStateHandle.getStateFlow(
+        key = KEY_CURRENT_PAGE,
+        initialValue = initialPage,
+    )
+
+    private val _keyboardStatus = MutableStateFlow(
+        Pair(first = false, second = false),
+    )
+
+    private val _isChecking = MutableStateFlow(false)
+    private val _isReplay = MutableStateFlow(false)
+
+    private var pollingJob: Job? = null
+
+    val uiState: StateFlow<OnboardingUiState> = combine(
+        pageFlow,
+        _keyboardStatus,
+        _isChecking,
+        _isReplay,
+    ) { page, (enabled, selected), isChecking, isReplay ->
+        OnboardingUiState(
+            currentPage = page,
+            isKeyboardEnabled = enabled,
+            isKeyboardSelected = selected,
+            isChecking = isChecking,
+            isReplay = isReplay,
+        )
+    }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
+            initialValue = OnboardingUiState(currentPage = initialPage),
+        )
+
+    init {
+        refreshKeyboardStatus()
+    }
+
+    fun initReplay(isReplay: Boolean) {
+        _isReplay.value = isReplay
+    }
+
+    fun setPage(page: Int) {
+        val clamped = page.coerceIn(OnboardingUiState.PAGE_WELCOME, OnboardingUiState.PAGE_ALL_SET)
+        savedStateHandle[KEY_CURRENT_PAGE] = clamped
+        if (clamped != OnboardingUiState.PAGE_ENABLE_KEYBOARD) {
+            stopPolling()
+        }
+    }
+
+    fun nextPage() {
+        val next = (pageFlow.value + 1).coerceAtMost(OnboardingUiState.PAGE_ALL_SET)
+        setPage(next)
+    }
+
+    fun previousPage() {
+        val prev = (pageFlow.value - 1).coerceAtLeast(OnboardingUiState.PAGE_WELCOME)
+        setPage(prev)
+    }
+
+    fun refreshKeyboardStatus() {
+        viewModelScope.launch(ioDispatcher) {
+            _isChecking.value = true
+            try {
+                val enabled = keyboardStatusChecker.isEnabled()
+                val selected = keyboardStatusChecker.isSelected()
+                _keyboardStatus.value = Pair(enabled, selected)
+            } finally {
+                _isChecking.value = false
+            }
+        }
+    }
+
+    fun startPolling(pollIntervalMillis: Long = KeyboardStatusObserver.DEFAULT_POLL_INTERVAL_MILLIS) {
+        if (pollingJob?.isActive == true) return
+
+        pollingJob = viewModelScope.launch(ioDispatcher) {
+            keyboardStatusObserver.observeStatus(pollIntervalMillis).collect { status ->
+                _keyboardStatus.value = Pair(status.isEnabled, status.isSelected)
+            }
+        }
+    }
+
+    fun stopPolling() {
+        pollingJob?.cancel()
+        pollingJob = null
+    }
+
+    fun createInputMethodSettingsIntent(): Intent {
+        return keyboardStatusChecker.createInputMethodSettingsIntent()
+    }
+
+    fun showInputMethodPicker() {
+        keyboardStatusChecker.showInputMethodPicker()
+    }
+
+    fun skipOnboarding(onFinished: () -> Unit) {
+        stopPolling()
+        viewModelScope.launch {
+            if (!_isReplay.value) {
+                onboardingPreferences.setOnboardingCompleted(true)
+            }
+            onFinished()
+        }
+    }
+
+    fun finishOnboarding(onFinished: () -> Unit) {
+        stopPolling()
+        viewModelScope.launch {
+            if (!_isReplay.value) {
+                onboardingPreferences.setOnboardingCompleted(true)
+            }
+            onFinished()
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        stopPolling()
+    }
+
+    companion object {
+        const val KEY_CURRENT_PAGE = "onboarding_current_page"
+        private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5_000L
+    }
+}
+

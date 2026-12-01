@@ -1,0 +1,48 @@
+build:
+  maxIssues: 0
+  excludeCorrectable: false
+
+naming:
+  FunctionNaming:
+    active: true
+    functionPattern: '([a-zA-Z][a-zA-Z0-9]*)|(`.*`)'
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    active: false
+
+style:
+  MagicNumber:
+    active: false
+  WildcardImport:
+    active: true
+    excludeImports: ['java.util.*']
+  ForbiddenComment:
+    active: false
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated: ['Preview']
+  ReturnCount:
+    active: true
+    max: 10
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludeCommentStatements: true
+
+complexity:
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 25
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    active: true
+    threshold: 120
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    active: true
+    functionThreshold: 8
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 15
+    ignoreAnnotated: ['Composable']

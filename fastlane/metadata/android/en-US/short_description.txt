@@ -1,0 +1,1 @@
+Private clipboard manager & encrypted vault. 100% offline.

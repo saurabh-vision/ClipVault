@@ -1,0 +1,4 @@
+folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp
+DevTools,1,login,Synthetic Repo,Repo note,"Token Hint: test-hint",0,https://code.example.org,dev@example.org,synthetic-BwCsv-Pass!9,JBSWY3DPEHPK3PXP
+Personal,0,note,WiFi Guest Note,"Fake guest info line",,0,,,,
+

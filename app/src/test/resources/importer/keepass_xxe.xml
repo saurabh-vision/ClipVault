@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE foo [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<KeePassFile>
+  <Root>
+    <Group>
+      <Name>Evil</Name>
+      <Entry>
+        <String>
+          <Key>Title</Key>
+          <Value>&xxe;</Value>
+        </String>
+      </Entry>
+    </Group>
+  </Root>
+</KeePassFile>
+

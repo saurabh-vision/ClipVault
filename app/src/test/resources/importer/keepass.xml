@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<KeePassFile>
+  <Meta>
+    <RecycleBinEnabled>True</RecycleBinEnabled>
+    <RecycleBinUUID>AAAAAAAAAAAAAAAAAAAAAA==</RecycleBinUUID>
+    <MemoryProtection>
+      <ProtectPassword>True</ProtectPassword>
+    </MemoryProtection>
+  </Meta>
+  <Root>
+    <Group>
+      <Name>Root</Name>
+      <Group>
+        <Name>SysAdmin</Name>
+        <Entry>
+          <Times>
+            <CreationTime>2025-01-01T00:00:00Z</CreationTime>
+            <LastModificationTime>2025-02-01T00:00:00Z</LastModificationTime>
+          </Times>
+          <String>
+            <Key>Title</Key>
+            <Value>Bastion Host</Value>
+          </String>
+          <String>
+            <Key>UserName</Key>
+            <Value>admin@example.internal</Value>
+          </String>
+          <String>
+            <Key>Password</Key>
+            <Value Protected="True">synthetic-KeePass-Pass#7</Value>
+          </String>
+          <String>
+            <Key>URL</Key>
+            <Value>https://bastion.example.internal</Value>
+          </String>
+          <String>
+            <Key>Notes</Key>
+            <Value>Staging host</Value>
+          </String>
+          <String>
+            <Key>PIN</Key>
+            <Value Protected="True">9988</Value>
+          </String>
+          <String>
+            <Key>otp</Key>
+            <Value>otpauth://totp/Bastion:admin%40example.internal?secret=JBSWY3DPEHPK3PXP&amp;issuer=Bastion</Value>
+          </String>
+          <Binary>
+            <Key>keyfile.bin</Key>
+            <Value>AAAA</Value>
+          </Binary>
+          <History>
+            <Entry>
+              <String>
+                <Key>Title</Key>
+                <Value>Old Bastion History</Value>
+              </String>
+              <String>
+                <Key>Password</Key>
+                <Value>old-stale-password</Value>
+              </String>
+            </Entry>
+          </History>
+        </Entry>
+      </Group>
+      <Group>
+        <UUID>AAAAAAAAAAAAAAAAAAAAAA==</UUID>
+        <Name>Recycle Bin</Name>
+        <Entry>
+          <String>
+            <Key>Title</Key>
+            <Value>Deleted Legacy Account</Value>
+          </String>
+          <String>
+            <Key>UserName</Key>
+            <Value>olduser</Value>
+          </String>
+          <String>
+            <Key>Password</Key>
+            <Value>deleted-pass</Value>
+          </String>
+        </Entry>
+      </Group>
+    </Group>
+  </Root>
+</KeePassFile>
+

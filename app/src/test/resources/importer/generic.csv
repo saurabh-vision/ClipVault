@@ -1,0 +1,4 @@
+Service,Account,Secret,Link,Comment,Category
+Demo Hosting,host@example.org,synthetic-Gen-Pass!4,https://host.example.org,"Main web host",Infra
+Demo Domain,dom@example.org,synthetic-Gen-Pass!5,https://dom.example.org,"Registrar login",Infra
+

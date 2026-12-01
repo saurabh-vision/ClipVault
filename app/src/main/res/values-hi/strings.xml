@@ -1,0 +1,1757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipVault</string>
+    <string name="home_ready_message">ClipVault तैयार है</string>
+    <string name="app_version_label">संस्करण %s</string>
+
+    <!-- Bottom Navigation Labels -->
+    <string name="nav_clips">क्लिप्स</string>
+    <string name="nav_vault">वॉल्ट</string>
+    <string name="nav_templates">टेम्पलेट्स</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Screen Titles & Descriptions -->
+    <string name="title_clips">क्लिप्स</string>
+    <string name="title_clipboard">क्लिपबोर्ड इतिहास</string>
+    <string name="desc_clipboard">Your कॉपी किया गया क्लिप्स will be securely stored ऑफ़लाइन here.</string>
+
+    <string name="title_vault">सुरक्षित वॉल्ट</string>
+    <string name="desc_vault">लॉक किया गया, एन्क्रिप्टेड credentials and sensitive items will live here.</string>
+
+    <string name="title_templates">क्लिप टेम्पलेट्स</string>
+    <string name="desc_templates">Pre-configured snippets and quick-paste टेम्पलेट्स will be managed here.</string>
+
+    <string name="title_generator">पासवर्ड जनरेटर</string>
+    <string name="desc_generator">100% ऑफ़लाइन, cryptographically secure पासवर्ड and पासफ़्रेज़ जनरेटर.</string>
+
+    <!-- Generator Screen & Sheet -->
+    <string name="generator_mode_password">पासवर्ड</string>
+    <string name="generator_mode_passphrase">पासफ़्रेज़</string>
+    <string name="generator_action_regenerate">Regenerate</string>
+    <string name="generator_action_copy">कॉपी पासवर्ड</string>
+    <string name="generator_action_copy_passphrase">कॉपी पासफ़्रेज़</string>
+    <string name="generator_action_read_characters">Read characters</string>
+    <string name="generator_action_use_password">Use this पासवर्ड</string>
+    <string name="generator_action_use_passphrase">Use this पासफ़्रेज़</string>
+    <string name="generator_entropy_bits">के बारे में %1$d bits</string>
+    <string name="generator_length_label">Length: %1$d</string>
+    <string name="generator_length_slider_cd">पासवर्ड length slider</string>
+    <string name="generator_action_decrease_length">Decrease length</string>
+    <string name="generator_action_increase_length">Increase length</string>
+    <string name="generator_option_uppercase">Uppercase (A-Z)</string>
+    <string name="generator_option_lowercase">Lowercase (a-z)</string>
+    <string name="generator_option_digits">Numbers (0-9)</string>
+    <string name="generator_option_symbols">Symbols (!@#$)</string>
+    <string name="generator_option_exclude_ambiguous">Exclude ambiguous (0, O, 1, l, I, |)</string>
+    <string name="generator_option_advanced">Advanced options</string>
+    <string name="generator_option_min_digits">Minimum digits: %1$d</string>
+    <string name="generator_option_min_symbols">Minimum symbols: %1$d</string>
+    <string name="generator_option_exclude_similar_symbols">Exclude brackets and quotes</string>
+    <string name="generator_option_custom_excluded">कस्टम characters to exclude</string>
+    <string name="generator_passphrase_words">Words: %1$d</string>
+    <string name="generator_passphrase_separator">Separator</string>
+    <string name="generator_passphrase_sep_hyphen">Hyphen (-)</string>
+    <string name="generator_passphrase_sep_period">Period (.)</string>
+    <string name="generator_passphrase_sep_underscore">Underscore (_)</string>
+    <string name="generator_passphrase_sep_space">Space</string>
+    <string name="generator_passphrase_sep_none">कोई नहीं</string>
+    <string name="generator_passphrase_capitalize">Capitalize words</string>
+    <string name="generator_passphrase_include_number">Include a number</string>
+    <string name="generator_error_no_charsets">चुनें at least one character type</string>
+    <string name="generator_error_length_too_short">Length must be at least %1$d for minimum requirements</string>
+    <string name="generator_error_pool_empty">सभी चयनित characters are excluded</string>
+    <string name="generator_error_wordlist_failed">विफल to load ऑफ़लाइन wordlist</string>
+    <string name="generator_action_reset_defaults">Reset to defaults</string>
+    <string name="vault_setup_suggest_passphrase">Suggest a पासफ़्रेज़</string>
+    <string name="vault_setup_passphrase_write_down_note">Write this पासफ़्रेज़ down and keep it somewhere safe.</string>
+    <string name="vault_action_generate">उत्पन्न करें पासवर्ड</string>
+    <string name="generator_sheet_title">उत्पन्न करें पासवर्ड</string>
+    <string name="generator_sheet_passphrase_title">Suggest पासफ़्रेज़</string>
+
+    <string name="title_folders">फ़ोल्डर्स &amp; Tags</string>
+    <string name="desc_folders">Organize क्लिप्स and vaulted items into कस्टम categories.</string>
+
+    <string name="title_stats">Local आंकड़े</string>
+    <string name="desc_stats">Private on-डिवाइस usage metrics and क्लिपबोर्ड आंकड़े.</string>
+
+    <string name="title_scan">स्कैन to टेक्स्ट</string>
+    <string name="desc_scan">Extract टेक्स्ट from छवियां using ऑफ़लाइन on-डिवाइस OCR.</string>
+
+    <string name="title_support">समर्थन ClipVault</string>
+    <string name="desc_support">ClipVault is free and open-source. Tip jar and contribution लिंक will be available here.</string>
+
+    <string name="title_about">के बारे में ClipVault</string>
+    <string name="about_app_description">100% ऑफ़लाइन क्लिपबोर्ड manager and सुरक्षित वॉल्ट.</string>
+    <string name="about_offline_promise">100% ऑफ़लाइन। कोई इंटरनेट अनुमति नहीं।</string>
+    <string name="about_license">GNU General Public License v3.0 (GPL-3.0) के तहत लाइसेंस प्राप्त</string>
+    <string name="about_open_source_tag">फ्री और ओपन सोर्स सॉफ्टवेयर (FOSS)</string>
+
+    <!-- Settings Sections & Items -->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_title">थीम</string>
+    <string name="settings_theme_subtitle">Customize display mode, color accent, and AMOLED black</string>
+
+    <string name="settings_section_tools">टूल्स</string>
+    <string name="settings_section_support">समर्थन</string>
+    <string name="settings_section_about">के बारे में</string>
+    <string name="settings_section_developer">Developer / Debug</string>
+
+    <string name="settings_theme_preview_title">Design सिस्टम Preview</string>
+    <string name="settings_theme_preview_subtitle">Inspect color swatches, typography scale, and components</string>
+
+    <!-- Content Descriptions & Accessibility -->
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_theme_options">थीम options</string>
+    <string name="cd_close">बंद करें</string>
+    <string name="cd_more_actions">More options</string>
+    <string name="cd_reveal_sensitive">Reveal sensitive content</string>
+    <string name="cd_hide_sensitive">Hide sensitive content</string>
+    <string name="cd_selected">चयनित</string>
+    <string name="cd_not_selected">Not चयनित</string>
+    <string name="cd_type_text">टेक्स्ट क्लिप</string>
+    <string name="cd_type_otp">Verification code</string>
+    <string name="cd_type_url">Web लिंक</string>
+    <string name="cd_type_phone">फ़ोन number</string>
+    <string name="cd_type_email">ईमेल पता</string>
+    <string name="cd_type_upi">UPI payment ID</string>
+    <string name="cd_type_other">क्लिप</string>
+    <string name="cd_sensitive_masked">Sensitive content, masked. Double tap to reveal.</string>
+
+    <!-- Filter Labels -->
+    <string name="filter_all">सभी</string>
+    <string name="filter_favorites">पसंदीदा</string>
+    <string name="filter_otp">OTP</string>
+    <string name="filter_url">लिंक</string>
+    <string name="filter_phone">फ़ोन</string>
+    <string name="filter_email">ईमेल</string>
+    <string name="filter_upi">UPI</string>
+    <string name="filter_trash">ट्रैश</string>
+
+    <!-- Actions & Contextual Bar -->
+    <string name="action_add_clip">Add क्लिप</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_pin">पिन</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="action_favorite">पसंदीदा</string>
+    <string name="action_unfavorite">Unfavorite</string>
+    <string name="action_copy">कॉपी करें</string>
+    <string name="action_share">साझा करें</string>
+    <string name="action_trash">Move to ट्रैश</string>
+    <string name="action_restore">पुनर्स्थापित करें</string>
+    <string name="action_delete_forever">हटाएं स्थायी रूप से</string>
+    <string name="action_empty_trash">Empty ट्रैश</string>
+    <string name="action_select_all">चुनें सभी</string>
+    <string name="action_clear_selection">साफ़ करें selection</string>
+
+    <!-- Add Clip Sheet -->
+    <string name="add_clip_title">Add क्लिप</string>
+    <string name="add_clip_hint">Type or paste क्लिप content…</string>
+
+    <!-- Confirmation Dialogs -->
+    <string name="dialog_delete_permanent_title">हटाएं स्थायी रूप से?</string>
+    <string name="dialog_delete_permanent_message">This क्लिप will be स्थायी रूप से removed. This कार्रवाई cannot be undone.</string>
+    <string name="dialog_empty_trash_title">Empty ट्रैश?</string>
+    <string name="dialog_empty_trash_message">सभी items in ट्रैश will be स्थायी रूप से हटाया गया. This कार्रवाई cannot be undone.</string>
+
+    <!-- Trash Banner & Relative Times -->
+    <string name="trash_retention_banner">Items in ट्रैश are हटाया गया automatically after %1$d दिन.</string>
+    <string name="trash_banner_never">Items stay in ट्रैश until you empty it manually.</string>
+    <string name="trash_deletes_never">Stays until you empty ट्रैश</string>
+    <string name="trash_deletes_today">Deletes today</string>
+    <string name="trash_deletes_overdue">Deletes soon</string>
+    <string name="section_pinned">पिन किए गए</string>
+    <string name="section_today">आज</string>
+    <string name="section_yesterday">कल</string>
+    <string name="section_earlier">पहले</string>
+    <string name="time_just_now">अभी-अभी</string>
+    <string name="time_min_ago">%1$d min ago</string>
+    <string name="time_hours_ago">%1$d घंटे ago</string>
+    <string name="time_yesterday">कल</string>
+    <string name="time_deleted_prefix">हटाया गया %1$s</string>
+    <string name="badge_sensitive">संवेदनशील</string>
+
+    <!-- Empty States -->
+    <string name="empty_history_title">No क्लिप्स yet</string>
+    <string name="empty_history_desc">क्लिप्स you कॉपी or add will appear here ऑफ़लाइन. Automatic कीबोर्ड capture will be available in an upcoming update.</string>
+    <string name="empty_favorites_title">No पसंदीदा yet</string>
+    <string name="empty_favorites_desc">Star क्लिप्स to keep them accessible at a glance.</string>
+    <string name="empty_trash_title">ट्रैश is empty</string>
+    <string name="empty_trash_desc">Items moved to ट्रैश will be held here before being स्थायी रूप से removed.</string>
+    <string name="empty_filter_title">No matching क्लिप्स</string>
+    <string name="empty_filter_desc">No क्लिप्स found for this category.</string>
+
+    <!-- IME / Keyboard Service -->
+    <string name="ime_service_label">ClipVault कीबोर्ड</string>
+    <string name="ime_subtype_en_us">ClipVault</string>
+
+    <!-- Keyboard Settings -->
+    <string name="settings_section_keyboard">कीबोर्ड</string>
+    <string name="keyboard_status_title">कीबोर्ड status</string>
+    <string name="keyboard_status_not_enabled">Not सक्षम</string>
+    <string name="keyboard_status_enabled_not_selected">सक्षम, not सक्रिय</string>
+    <string name="keyboard_status_active">सक्रिय</string>
+    <string name="action_enable_keyboard">सक्षम करें कीबोर्ड</string>
+    <string name="action_switch_keyboard">Switch to ClipVault</string>
+    <string name="keyboard_privacy_notice">Android shows a standard सिस्टम चेतावनी when enabling any कीबोर्ड. ClipVault has no इंटरनेट अनुमति, never logs keystrokes, never reads your typed टेक्स्ट, and is 100% ऑफ़लाइन.</string>
+    <string name="keyboard_password_field_warning">क्लिपबोर्ड hidden in पासवर्ड fields</string>
+    <string name="settings_keyboard_mode_title">कीबोर्ड layout mode</string>
+    <string name="settings_keyboard_mode_desc">Choose how the कीबोर्ड appears</string>
+    <string name="keyboard_mode_clips_only">क्लिप्स only (recommended)</string>
+    <string name="keyboard_mode_full">Full कीबोर्ड (keys + क्लिप्स)</string>
+    <string name="keyboard_mode_full_coming_soon">Full कीबोर्ड (keys + क्लिप्स) — Coming soon</string>
+    <string name="settings_keyboard_haptics_title">कीबोर्ड haptic feedback</string>
+    <string name="settings_keyboard_haptics_desc">Vibrate slightly on tap and paste</string>
+    <string name="settings_key_previews_title">Key preview popups</string>
+    <string name="settings_key_previews_desc">Show popup bubble above pressed keys (hidden in पासवर्ड fields)</string>
+    <string name="settings_auto_capitalize_title">Auto-capitalization</string>
+    <string name="settings_auto_capitalize_desc">Capitalize the first letter of sentences based on cursor position</string>
+    <string name="settings_number_row_title">Number row</string>
+    <string name="settings_number_row_desc">Show a dedicated number row above letter keys</string>
+    <string name="settings_double_space_period_title">Double-space period</string>
+    <string name="settings_double_space_period_desc">Tap spacebar twice to insert a period followed by a space</string>
+    <string name="settings_key_height_title">कीबोर्ड height</string>
+    <string name="settings_key_height_desc">Adjust the vertical size of key rows</string>
+    <string name="key_height_small">Small (42 dp)</string>
+    <string name="key_height_medium">Medium (46 dp, डिफ़ॉल्ट)</string>
+    <string name="key_height_large">Large (52 dp)</string>
+    <string name="settings_try_keyboard_title">Try कीबोर्ड</string>
+    <string name="settings_try_keyboard_hint">Tap here to test typing with ClipVault</string>
+    <string name="cd_expand_clips">Expand क्लिपबोर्ड क्लिप्स</string>
+    <string name="cd_collapse_clips">Collapse to कीबोर्ड</string>
+    <string name="cd_shift">Shift</string>
+    <string name="cd_caps_lock">Caps लॉक</string>
+
+    <!-- Keyboard UI -->
+    <string name="keyboard_tab_clips">क्लिप्स</string>
+    <string name="keyboard_tab_templates">टेम्पलेट्स</string>
+    <string name="keyboard_tab_vault">वॉल्ट</string>
+    <string name="keyboard_tab_tools">टूल्स</string>
+    <string name="keyboard_chip_recent">हालिया</string>
+    <string name="keyboard_chip_pinned">पिन किए गए</string>
+    <string name="keyboard_chip_favorites">पसंदीदा</string>
+    <string name="keyboard_chip_otp">OTP</string>
+    <string name="keyboard_chip_links">लिंक</string>
+    <string name="keyboard_empty_clips_title">No क्लिप्स available</string>
+    <string name="keyboard_empty_clips_desc">कॉपी टेक्स्ट or add क्लिप्स in ClipVault to paste here</string>
+    <string name="action_open_app">Open ClipVault</string>
+    <string name="keyboard_incognito_badge">Incognito field</string>
+    <string name="keyboard_sensitive_masked">•••• Sensitive</string>
+    <string name="action_paste_anyway">Paste anyway</string>
+    <string name="tab_coming_soon_title">%1$s coming soon</string>
+    <string name="tab_coming_soon_desc">This tab will be available in an upcoming update.</string>
+
+    <!-- Content Descriptions for Keyboard -->
+    <string name="cd_switch_keyboard">Switch कीबोर्ड</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_space">Space</string>
+    <string name="cd_enter">Enter</string>
+    <string name="cd_open_app">Open ClipVault</string>
+    <string name="cd_tab_clips">क्लिप्स tab</string>
+    <string name="cd_tab_templates">टेम्पलेट्स tab</string>
+    <string name="cd_tab_vault">वॉल्ट tab</string>
+    <string name="cd_tab_tools">टूल्स tab</string>
+
+    <!-- Snackbar Messages -->
+    <string name="msg_copied">कॉपी किया गया to क्लिपबोर्ड</string>
+    <string name="msg_trash_emptied">ट्रैश emptied</string>
+
+    <!-- Search & Filters -->
+    <string name="action_search">खोजें</string>
+    <string name="cd_search">खोज क्लिप्स</string>
+    <string name="search_hint">खोज क्लिप्स…</string>
+    <string name="action_clear_search">साफ़ करें खोज</string>
+    <string name="cd_clear_search">साफ़ करें खोज query</string>
+    <string name="empty_search_title">No क्लिप्स found</string>
+    <string name="empty_search_desc">Try different keywords or फ़िल्टर</string>
+    <string name="recent_searches_title">हालिया searches</string>
+    <string name="action_clear_recent_searches">सभी साफ़ करें</string>
+    <string name="cd_remove_recent_search">Remove %1$s from हालिया searches</string>
+    <string name="filter_date_any">Any time</string>
+    <string name="filter_date_today">आज</string>
+    <string name="filter_date_7_days">Last 7 दिन</string>
+    <string name="filter_date_30_days">Last 30 दिन</string>
+
+    <!-- Storage & Cleanup Settings -->
+    <string name="settings_section_storage">स्टोरेज and सफ़ाई</string>
+    <string name="settings_trash_retention_title">ट्रैश अवधारण</string>
+    <string name="settings_trash_retention_desc">हटाएं items soft-हटाया गया in ट्रैश</string>
+    <string name="retention_days_7">7 दिन</string>
+    <string name="retention_days_30">30 दिन (डिफ़ॉल्ट)</string>
+    <string name="retention_days_90">90 दिन</string>
+    <string name="retention_never">Never (empty manually)</string>
+    <string name="settings_history_retention_title">इतिहास auto-हटाएं</string>
+    <string name="settings_history_retention_desc">Move older सक्रिय क्लिप्स to ट्रैश</string>
+    <string name="history_retention_forever">Keep forever (डिफ़ॉल्ट)</string>
+    <string name="history_retention_days_30">After 30 दिन</string>
+    <string name="history_retention_days_90">After 90 दिन</string>
+    <string name="history_retention_days_180">After 180 दिन</string>
+    <string name="history_retention_days_365">After 365 दिन</string>
+    <string name="settings_auto_delete_expired_title">Auto-हटाएं expired क्लिप्स</string>
+    <string name="settings_auto_delete_expired_desc">Remove temporary क्लिप्स like OTPs after they expire</string>
+    <string name="settings_empty_trash_title">Empty ट्रैश now</string>
+    <string name="settings_empty_trash_desc">स्थायी रूप से हटाएं सभी items currently in ट्रैश</string>
+    <string name="settings_run_cleanup_title">Run सफ़ाई now</string>
+    <string name="settings_run_cleanup_desc">Perform maintenance, हटाएं expired, and enforce अवधारण</string>
+    <string name="settings_storage_used_title">स्टोरेज used</string>
+    <string name="settings_storage_used_desc">%1$s (%2$s)</string>
+    <string name="dialog_history_retention_confirm_title">Change इतिहास अवधारण?</string>
+    <string name="dialog_history_retention_confirm_message">Changing इतिहास अवधारण to %1$s will move %2$d सक्रिय क्लिप्स to ट्रैश right now. पिन किया गया, पसंदीदा, and foldered क्लिप्स will be kept.</string>
+    <string name="dialog_empty_trash_count_message">Are you sure you want to स्थायी रूप से हटाएं %1$d क्लिप्स from ट्रैश? This cannot be undone.</string>
+    <string name="msg_cleanup_result">Cleaned: %1$d expired, %2$d from ट्रैश, %3$d moved to ट्रैश</string>
+
+    <!-- Plurals -->
+    <plurals name="trash_deletes_in_days">
+        <item quantity="one">Deletes in %1$d day</item>
+        <item quantity="other">Deletes in %1$d दिन</item>
+    </plurals>
+    <plurals name="clips_count">
+        <item quantity="one">%1$d क्लिप</item>
+        <item quantity="other">%1$d क्लिप्स</item>
+    </plurals>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$d result found</item>
+        <item quantity="other">%1$d results found</item>
+    </plurals>
+    <plurals name="selected_count">
+        <item quantity="one">%1$d चयनित</item>
+        <item quantity="other">%1$d चयनित</item>
+    </plurals>
+    <plurals name="msg_moved_to_trash">
+        <item quantity="one">Moved %1$d क्लिप to ट्रैश</item>
+        <item quantity="other">Moved %1$d क्लिप्स to ट्रैश</item>
+    </plurals>
+    <plurals name="msg_restored">
+        <item quantity="one">Restored %1$d क्लिप</item>
+        <item quantity="other">Restored %1$d क्लिप्स</item>
+    </plurals>
+    <plurals name="msg_deleted_permanently">
+        <item quantity="one">स्थायी रूप से हटाया गया %1$d क्लिप</item>
+        <item quantity="other">स्थायी रूप से हटाया गया %1$d क्लिप्स</item>
+    </plurals>
+
+    <!-- Auto-save Settings & Feedback -->
+    <string name="settings_section_auto_save">Auto-सहेजें</string>
+    <string name="settings_auto_save_title">Auto-सहेजें कॉपी किया गया टेक्स्ट</string>
+    <string name="settings_auto_save_desc">सहेजें टेक्स्ट कॉपी किया गया while using ClipVault कीबोर्ड</string>
+    <string name="settings_auto_save_status_title">Capture status</string>
+    <string name="settings_auto_save_status_active">सक्रिय</string>
+    <string name="settings_auto_save_status_paused_until">रोका गया until %1$s</string>
+    <string name="settings_auto_save_status_paused_indefinitely">रोका गया until turned back on</string>
+    <string name="settings_auto_save_status_off">बंद</string>
+    <string name="settings_auto_save_status_keyboard_not_active">कीबोर्ड not चयनित (requires ClipVault कीबोर्ड)</string>
+    <string name="dialog_pause_capture_title">रोकें auto-सहेजें</string>
+    <string name="pause_capture_15m">15 मिनट</string>
+    <string name="pause_capture_1h">1 hour</string>
+    <string name="pause_capture_indefinitely">Until turned back on</string>
+    <string name="action_resume_capture">पुनः शुरू करें</string>
+    <string name="action_pause_capture">रोकें…</string>
+    <string name="settings_save_system_sensitive_title">सहेजें सिस्टम-sensitive copies</string>
+    <string name="settings_save_system_sensitive_desc">सहेजें क्लिप्स marked as sensitive by other apps (e.g. पासवर्ड managers)</string>
+    <string name="settings_skip_incognito_title">रोकें in private / incognito fields</string>
+    <string name="settings_skip_incognito_desc">Do not capture when typing in incognito or private browsing fields</string>
+    <string name="settings_sensitive_handling_title">Sensitive content handling</string>
+    <string name="settings_sensitive_handling_mask">सहेजें masked (कार्ड, Aadhaar, PAN)</string>
+    <string name="settings_sensitive_handling_dont_save">Do not सहेजें sensitive content</string>
+    <string name="settings_show_saved_indicator_title">Show सहेजा गया feedback</string>
+    <string name="settings_show_saved_indicator_desc">Display a brief indicator on the कीबोर्ड when a क्लिप is सहेजा गया</string>
+    <string name="settings_auto_save_privacy_notice">ClipVault only captures टेक्स्ट कॉपी किया गया while ClipVault कीबोर्ड is सक्रिय. Never runs background listeners when another कीबोर्ड is सक्रिय. Zero इंटरनेट access. URIs and non-टेक्स्ट data are never inspected.</string>
+    <string name="capture_indicator_saved">सहेजा गया</string>
+    <string name="capture_indicator_updated">Updated</string>
+    <string name="capture_indicator_paused">रोका गया</string>
+    <string name="cd_capture_paused">क्लिपबोर्ड auto-सहेजें रोका गया</string>
+    <string name="cd_capture_saved">क्लिप सहेजा गया to इतिहास</string>
+    <string name="cd_capture_updated">क्लिप updated in इतिहास</string>
+
+    <!-- Share Target & Process Text -->
+    <string name="action_process_text_label">सहेजें to ClipVault</string>
+    <string name="share_saved">सहेजा गया to ClipVault</string>
+    <string name="share_empty">Nothing to सहेजें</string>
+    <string name="share_failed">Couldn\'t सहेजें</string>
+    <string name="settings_section_share_target">सहेजें from other apps</string>
+    <string name="settings_save_from_apps_info">चुनें टेक्स्ट in any ऐप and tap सहेजें to ClipVault, or use Share > ClipVault. Works even if ClipVault कीबोर्ड is not your सक्रिय कीबोर्ड.</string>
+    <string name="settings_process_text_oem_note">नोट: On some devices, सहेजें to ClipVault may appear under the More (⋮) टेक्स्ट selection menu.</string>
+    <string name="settings_show_share_confirmation_title">Show confirmation after saving</string>
+    <string name="settings_show_share_confirmation_desc">Display a brief सूचना when टेक्स्ट is सहेजा गया from Share or टेक्स्ट selection</string>
+
+    <plurals name="share_merged">
+        <item quantity="one">Already सहेजा गया (%1$d time)</item>
+        <item quantity="other">Already सहेजा गया (x%1$d)</item>
+    </plurals>
+
+    <!-- Onboarding Flow -->
+    <string name="onboarding_welcome_title">Welcome to ClipVault</string>
+    <string name="onboarding_welcome_subtitle">Your ऑफ़लाइन क्लिपबोर्ड manager</string>
+    <string name="onboarding_value_history_title">Automatic क्लिपबोर्ड इतिहास</string>
+    <string name="onboarding_value_history_desc">Saves what you कॉपी while using ClipVault कीबोर्ड, neatly organized.</string>
+    <string name="onboarding_value_privacy_title">100% private &amp; ऑफ़लाइन</string>
+    <string name="onboarding_value_privacy_desc">Zero इंटरनेट अनुमति. Your कॉपी किया गया टेक्स्ट never leaves your डिवाइस.</string>
+    <string name="onboarding_value_search_title">Fast खोज &amp; फ़िल्टर</string>
+    <string name="onboarding_value_search_desc">Find any सहेजा गया क्लिप in milliseconds by keyword, date, or category.</string>
+    <string name="onboarding_action_get_started">Get started</string>
+    <string name="onboarding_action_skip_setup">Skip setup</string>
+
+    <string name="onboarding_enable_title">सक्षम करें कीबोर्ड</string>
+    <string name="onboarding_enable_desc">Starting in Android 10, apps can only read कॉपी किया गया टेक्स्ट when they are your सक्रिय कीबोर्ड.</string>
+    <string name="onboarding_step_a_title">Step 1: सक्षम करें ClipVault कीबोर्ड</string>
+    <string name="onboarding_step_a_desc">Turn on ClipVault in सिस्टम language &amp; input सेटिंग्स.</string>
+    <string name="onboarding_step_a_action">सक्षम करें</string>
+    <string name="onboarding_step_a_done">सक्षम</string>
+    <string name="onboarding_step_b_title">Step 2: चुनें ClipVault कीबोर्ड</string>
+    <string name="onboarding_step_b_desc">Switch your सक्रिय input method to ClipVault.</string>
+    <string name="onboarding_step_b_action">चुनें</string>
+    <string name="onboarding_step_b_done">चयनित</string>
+    <string name="onboarding_step_b_disabled_hint">Complete Step 1 first to चुनें the कीबोर्ड.</string>
+    <string name="onboarding_android_warning_note">Android displays a standard चेतावनी whenever you सक्षम करें any कीबोर्ड. ClipVault has no इंटरनेट अनुमति, so it cannot transmit keystrokes or क्लिपबोर्ड data anywhere.</string>
+    <string name="onboarding_action_continue">Continue</string>
+    <string name="onboarding_action_not_now">Not now</string>
+    <string name="onboarding_skip_keyboard_disclaimer">Skipping कीबोर्ड setup means auto-सहेजें won\'t capture automatically, but you can still सहेजें क्लिप्स using the Share sheet and manual add.</string>
+    <string name="onboarding_oem_settings_fallback">Could not open कीबोर्ड सेटिंग्स directly. Opening general सेटिंग्स.</string>
+
+    <string name="onboarding_all_set_active_title">You\'re सभी set!</string>
+    <string name="onboarding_all_set_active_subtitle">ClipVault कीबोर्ड is सक्रिय and ready to capture your क्लिप्स.</string>
+    <string name="onboarding_try_it_title">Try it out</string>
+    <string name="onboarding_try_it_placeholder">Type here to test ClipVault कीबोर्ड…</string>
+    <string name="onboarding_tip_copy_paste">Tip: कॉपी any टेक्स्ट in another ऐप—it appears in क्लिप्स automatically.</string>
+    <string name="onboarding_all_set_inactive_title">Setup complete</string>
+    <string name="onboarding_all_set_inactive_subtitle">You can still capture टेक्स्ट without the कीबोर्ड using these methods:</string>
+    <string name="onboarding_alt_share_title">सिस्टम Share Sheet</string>
+    <string name="onboarding_alt_share_desc">Tap Share in any ऐप and choose ClipVault to सहेजें टेक्स्ट.</string>
+    <string name="onboarding_alt_process_text_title">टेक्स्ट Selection Menu</string>
+    <string name="onboarding_alt_process_text_desc">चुनें टेक्स्ट and tap \"सहेजें to ClipVault\" in the popup toolbar.</string>
+    <string name="onboarding_alt_manual_title">Manual Add</string>
+    <string name="onboarding_alt_manual_desc">Create new क्लिप्स directly using the + button in the क्लिप्स tab.</string>
+    <string name="onboarding_alt_keyboard_later_note">You can सक्षम करें ClipVault कीबोर्ड at any time from सेटिंग्स.</string>
+    <string name="onboarding_action_open_app">Open ClipVault</string>
+    <string name="onboarding_action_back_to_settings">Back to सेटिंग्स</string>
+
+    <string name="settings_replay_onboarding_title">Replay setup guide</string>
+    <string name="settings_replay_onboarding_desc">Review the welcome guide and कीबोर्ड configuration steps</string>
+    <string name="cd_onboarding_page_indicator">Page %1$d of %2$d</string>
+    <string name="cd_onboarding_step_pending">Pending</string>
+    <string name="cd_onboarding_step_done">Completed</string>
+
+    <!-- Storage & Encryption Gate -->
+    <string name="storage_preparing_title">Preparing secure स्टोरेज…</string>
+    <string name="storage_preparing_desc">Encrypting and securing your क्लिपबोर्ड स्टोरेज. Please wait a moment.</string>
+    <string name="storage_error_title">स्टोरेज Unavailable</string>
+    <string name="storage_error_key_unavailable">सुरक्षा keys could not be accessed from the डिवाइस Keystore.</string>
+    <string name="storage_error_key_invalidated">सुरक्षा keys were invalidated by डिवाइस सुरक्षा changes.</string>
+    <string name="storage_error_wrong_key_corrupt">The डेटाबेस एन्क्रिप्शन key is invalid or the डेटाबेस फ़ाइल is corrupted.</string>
+    <string name="storage_error_native_failed">सुरक्षा एन्क्रिप्शन components विफल to load on this डिवाइस.</string>
+    <string name="storage_error_migration_failed">Automatic एन्क्रिप्शन of your क्लिपबोर्ड स्टोरेज विफल.</string>
+    <string name="storage_error_disk_full">Not enough free स्टोरेज space to secure the डेटाबेस. Please free up space and try again.</string>
+    <string name="storage_error_unknown">An unexpected त्रुटि occurred while accessing secure स्टोरेज.</string>
+    <string name="storage_action_try_again">Try again</string>
+    <string name="storage_action_reset_db">Reset डेटाबेस</string>
+    <string name="storage_reset_dialog_title">हटाएं and reset स्टोरेज?</string>
+    <string name="storage_reset_dialog_message">This will स्थायी रूप से हटाएं सभी सहेजा गया क्लिपबोर्ड इतिहास and create a fresh एन्क्रिप्टेड डेटाबेस. This कार्रवाई cannot be undone.</string>
+    <string name="storage_reset_dialog_confirm">हटाएं and Reset</string>
+
+    <!-- Keyboard Storage State -->
+    <string name="keyboard_storage_unavailable_title">ClipVault स्टोरेज unavailable</string>
+    <string name="keyboard_storage_unavailable_message">ClipVault स्टोरेज unavailable. Open ClipVault.</string>
+    <string name="keyboard_storage_open_app">Open ClipVault</string>
+
+    <!-- Vault Lock & Security -->
+    <string name="vault_setup_title">Set up वॉल्ट</string>
+    <string name="vault_setup_step_explain_title">Your Private वॉल्ट</string>
+    <string name="vault_setup_step_explain_desc">Store sensitive नोट्स, passwords, recovery phrases, and confidential data एन्क्रिप्टेड with your master पासफ़्रेज़.</string>
+    <string name="vault_setup_ack_text">I understand ClipVault has no cloud recovery. If I forget my master पासफ़्रेज़, my वॉल्ट data cannot be recovered.</string>
+    <string name="vault_setup_continue">Continue</string>
+    <string name="vault_setup_create_passphrase_title">Create Master पासफ़्रेज़</string>
+    <string name="vault_setup_create_passphrase_desc">Choose a strong पासफ़्रेज़. This पासफ़्रेज़ encrypts your वॉल्ट Master Key.</string>
+    <string name="vault_setup_passphrase_label">Master पासफ़्रेज़</string>
+    <string name="vault_setup_confirm_passphrase_label">Confirm master पासफ़्रेज़</string>
+    <string name="vault_setup_passphrase_mismatch">Passphrases do not match</string>
+    <string name="vault_setup_strength_label">Strength: %s</string>
+    <string name="vault_setup_strength_very_weak">Very Weak</string>
+    <string name="vault_setup_strength_weak">Weak</string>
+    <string name="vault_setup_strength_fair">Fair</string>
+    <string name="vault_setup_strength_good">Good</string>
+    <string name="vault_setup_strength_strong">Strong</string>
+    <string name="vault_setup_strength_min_length">At least 10 characters required</string>
+    <string name="vault_setup_create_button">Create वॉल्ट</string>
+    <string name="vault_setup_deriving">Deriving master key…</string>
+    <string name="vault_setup_biometric_title">सक्षम करें बायोमेट्रिक अनलॉक?</string>
+    <string name="vault_setup_biometric_desc">अनलॉक your वॉल्ट quickly using your फ़िंगरप्रिंट or face recognition.</string>
+    <string name="vault_setup_biometric_enable_button">सक्षम करें बायोमेट्रिक</string>
+    <string name="vault_setup_biometric_skip_button">Skip for now</string>
+    <string name="vault_setup_biometric_none_enrolled">No बायोमेट्रिक credentials enrolled on this डिवाइस. You can सक्षम करें this later in सेटिंग्स.</string>
+
+    <string name="vault_unlock_title">अनलॉक वॉल्ट</string>
+    <string name="vault_unlock_desc">Enter your master पासफ़्रेज़ to अनलॉक your वॉल्ट.</string>
+    <string name="vault_unlock_passphrase_label">Master पासफ़्रेज़</string>
+    <string name="vault_unlock_button">अनलॉक</string>
+    <string name="vault_unlock_biometric_button">Use बायोमेट्रिक</string>
+    <string name="vault_unlock_biometric_prompt_title">अनलॉक ClipVault</string>
+    <string name="vault_unlock_biometric_prompt_subtitle">Confirm your बायोमेट्रिक credential to अनलॉक your वॉल्ट</string>
+    <string name="vault_unlock_throttled_message">Too many विफल attempts. Try again in %d सेकंड.</string>
+    <string name="vault_unlock_error_wrong_passphrase">Incorrect master पासफ़्रेज़</string>
+    <string name="vault_unlock_error_key_invalidated">बायोमेट्रिक credentials were changed or invalidated. Please अनलॉक with your master पासफ़्रेज़ to re-सक्षम करें.</string>
+    <string name="vault_unlock_error_lockout">बायोमेट्रिक लॉक किया गया out due to too many attempts. Please अनलॉक with your पासफ़्रेज़.</string>
+
+    <string name="vault_home_title">वॉल्ट अनलॉक किया गया</string>
+    <string name="vault_home_status">Your वॉल्ट is currently अनलॉक किया गया and accessible.</string>
+    <string name="vault_home_autolock_info">Auto-लॉक timeout: %s</string>
+    <string name="vault_home_upcoming_notice">वॉल्ट items, categories, and credentials management will be available in the upcoming update.</string>
+    <string name="vault_home_lock_now_button">लॉक वॉल्ट Now</string>
+
+    <!-- Keyboard Vault Tab -->
+    <string name="keyboard_vault_setup_required_title">वॉल्ट not set up</string>
+    <string name="keyboard_vault_setup_required_desc">Set up your private वॉल्ट in ClipVault to store and access sensitive credentials.</string>
+    <string name="keyboard_vault_locked_title">वॉल्ट is लॉक किया गया</string>
+    <string name="keyboard_vault_locked_desc">Open ClipVault to authenticate and अनलॉक your वॉल्ट.</string>
+    <string name="keyboard_vault_unlocked_title">वॉल्ट is अनलॉक किया गया</string>
+    <string name="keyboard_vault_unlocked_desc">वॉल्ट items will be available here in the next update.</string>
+    <string name="keyboard_vault_action_open">Open ClipVault</string>
+    <string name="keyboard_vault_msg_setup_required">Set up your वॉल्ट in ClipVault</string>
+    <string name="keyboard_vault_msg_locked">वॉल्ट is लॉक किया गया. Open ClipVault to अनलॉक.</string>
+    <string name="keyboard_vault_open_app">Open ऐप</string>
+    <string name="keyboard_vault_chip_all">सभी</string>
+    <string name="keyboard_vault_chip_favorites">पसंदीदा</string>
+    <string name="keyboard_vault_chip_logins">लॉगिन</string>
+    <string name="keyboard_vault_chip_wifi">Wi-Fi</string>
+    <string name="keyboard_vault_action_username">Username</string>
+    <string name="keyboard_vault_action_password">पासवर्ड</string>
+    <string name="keyboard_vault_empty">No वॉल्ट entries found</string>
+    <string name="keyboard_vault_empty_filter">No matching entries in this category</string>
+
+    <!-- Settings Vault Security Section -->
+    <string name="settings_section_vault_security">वॉल्ट सुरक्षा</string>
+    <string name="settings_vault_autolock_title">Auto-लॉक timeout</string>
+    <string name="settings_vault_autolock_immediate">Immediately</string>
+    <string name="settings_vault_autolock_30s">30 सेकंड</string>
+    <string name="settings_vault_autolock_1m">1 minute</string>
+    <string name="settings_vault_autolock_5m">5 मिनट</string>
+    <string name="settings_vault_autolock_15m">15 मिनट</string>
+    <string name="settings_vault_screen_off_title">लॉक when screen turns off</string>
+    <string name="settings_vault_screen_off_desc">Automatically लॉक the वॉल्ट whenever your डिवाइस screen turns off</string>
+    <string name="settings_vault_biometric_title">बायोमेट्रिक अनलॉक</string>
+    <string name="settings_vault_biometric_desc">Use फ़िंगरप्रिंट or face recognition to अनलॉक your वॉल्ट</string>
+    <string name="settings_vault_biometric_unavailable">बायोमेट्रिक authentication is not supported or not set up on this डिवाइस</string>
+    <string name="settings_vault_change_passphrase_title">Change master पासफ़्रेज़</string>
+    <string name="settings_vault_change_passphrase_desc">Update your master पासफ़्रेज़ without losing any vaulted data</string>
+    <string name="settings_vault_block_screenshots_title">Block screenshots everywhere</string>
+    <string name="settings_vault_block_screenshots_desc">Prevent screen captures and हालिया thumbnails across the entire ऐप</string>
+    <string name="settings_vault_lock_now_title">लॉक वॉल्ट now</string>
+    <string name="settings_vault_lock_now_desc">Immediately लॉक the वॉल्ट and साफ़ करें एन्क्रिप्शन keys from memory</string>
+    <string name="settings_vault_change_passphrase_dialog_title">Change Master पासफ़्रेज़</string>
+    <string name="settings_vault_current_passphrase_label">Current पासफ़्रेज़</string>
+    <string name="settings_vault_new_passphrase_label">New master पासफ़्रेज़</string>
+    <string name="settings_vault_confirm_new_passphrase_label">Confirm new पासफ़्रेज़</string>
+    <string name="settings_vault_passphrase_changed_success">Master पासफ़्रेज़ updated successfully</string>
+
+    <!-- Clipboard Safety / Auto-clear Settings -->
+    <string name="settings_section_clipboard_safety">क्लिपबोर्ड Safety</string>
+    <string name="settings_autoclear_title">Auto-साफ़ करें क्लिपबोर्ड</string>
+    <string name="settings_autoclear_desc">साफ़ करें कॉपी किया गया secrets automatically after delay</string>
+    <string name="settings_autoclear_dialog_title">Auto-साफ़ करें delay</string>
+    <string name="settings_autoclear_off">बंद</string>
+    <string name="settings_autoclear_15s">15 सेकंड</string>
+    <string name="settings_autoclear_30s">30 सेकंड (डिफ़ॉल्ट)</string>
+    <string name="settings_autoclear_60s">60 सेकंड</string>
+    <string name="settings_autoclear_2m">2 मिनट</string>
+    <string name="settings_autoclear_on_lock_title">साफ़ करें when वॉल्ट locks</string>
+    <string name="settings_autoclear_on_lock_desc">Immediately साफ़ करें pending secret if वॉल्ट locks</string>
+    <string name="settings_autoclear_sensitive_clips_title">Also auto-साफ़ करें sensitive क्लिप्स</string>
+    <string name="settings_autoclear_sensitive_clips_desc">Apply auto-साफ़ करें to क्लिप्स marked sensitive in इतिहास</string>
+    <string name="settings_autoclear_explanation">Android may limit when apps can साफ़ करें the क्लिपबोर्ड; ClipVault कीबोर्ड paste avoids the क्लिपबोर्ड entirely.</string>
+
+    <!-- Auto-clear Snackbars -->
+    <string name="snackbar_copied">कॉपी किया गया</string>
+    <string name="snackbar_copied_clears_15s">कॉपी किया गया. क्लिपबोर्ड clears in 15 s</string>
+    <string name="snackbar_copied_clears_30s">कॉपी किया गया. क्लिपबोर्ड clears in 30 s</string>
+    <string name="snackbar_copied_clears_60s">कॉपी किया गया. क्लिपबोर्ड clears in 60 s</string>
+    <string name="snackbar_copied_clears_2m">कॉपी किया गया. क्लिपबोर्ड clears in 2 min</string>
+
+    <!-- Vault UI Screen Titles & Labels -->
+    <string name="vault_list_title">वॉल्ट</string>
+    <string name="vault_detail_title">वॉल्ट Entry</string>
+    <string name="vault_add_title">New Entry</string>
+    <string name="vault_edit_title">Edit Entry</string>
+    <string name="vault_trash_title">वॉल्ट ट्रैश</string>
+
+    <!-- Vault Entry Types -->
+    <string name="vault_type_all">सभी</string>
+    <string name="vault_type_favorites">पसंदीदा</string>
+    <string name="vault_type_login">लॉगिन</string>
+    <string name="vault_type_secure_note">नोट्स</string>
+    <string name="vault_type_card">कार्ड</string>
+    <string name="vault_type_wifi">Wi-Fi</string>
+    <string name="vault_type_identity">IDs</string>
+    <string name="vault_type_login_desc">Passwords, usernames, and account credentials</string>
+    <string name="vault_type_secure_note_desc">Private टेक्स्ट नोट्स and sensitive documents</string>
+    <string name="vault_type_card_desc">Credit, debit कार्ड, PINs, and सुरक्षा codes</string>
+    <string name="vault_type_wifi_desc">Network SSIDs, passwords, and सुरक्षा types</string>
+    <string name="vault_type_identity_desc">Passports, IDs, and personal documents</string>
+
+    <!-- Vault Actions & Menus -->
+    <string name="vault_action_add_entry">Add entry</string>
+    <string name="vault_action_lock_now">लॉक वॉल्ट now</string>
+    <string name="vault_action_trash">वॉल्ट ट्रैश</string>
+    <string name="vault_action_empty_trash">Empty ट्रैश</string>
+    <string name="vault_action_restore">पुनर्स्थापित करें</string>
+    <string name="vault_action_delete_permanently">हटाएं स्थायी रूप से</string>
+    <string name="vault_action_move_to_trash">Move to ट्रैश</string>
+    <string name="vault_action_favorite">पसंदीदा</string>
+    <string name="vault_action_unfavorite">Unfavorite</string>
+    <string name="vault_action_edit">संपादित करें</string>
+    <string name="vault_action_save">सहेजें</string>
+    <string name="vault_action_discard">Discard</string>
+    <string name="vault_action_keep_editing">Keep editing</string>
+    <string name="vault_action_reveal">Reveal %1$s</string>
+    <string name="vault_action_hide">Hide %1$s</string>
+    <string name="vault_action_copy">कॉपी %1$s</string>
+    <string name="vault_action_generate_placeholder">Available soon</string>
+    <string name="vault_action_open_url">Open URL in browser</string>
+    <string name="vault_action_add_field">Add कस्टम field</string>
+    <string name="vault_action_remove_field">Remove field</string>
+    <string name="vault_action_add_url">Add URL</string>
+    <string name="vault_action_remove_url">Remove URL</string>
+
+    <!-- Vault Fields -->
+    <string name="vault_field_title">Title</string>
+    <string name="vault_field_title_hint">Don\'t put secrets in the title; titles are visible in the वॉल्ट list</string>
+    <string name="vault_field_username">Username / ईमेल</string>
+    <string name="vault_field_password">पासवर्ड</string>
+    <string name="vault_field_urls">Websites / URLs</string>
+    <string name="vault_field_url">URL</string>
+    <string name="vault_field_totp_secret">Authenticator key</string>
+    <string name="vault_field_totp_note">Code generation coming later</string>
+    <string name="vault_field_notes">नोट्स</string>
+    <string name="vault_field_note_body">नोट content</string>
+    <string name="vault_field_cardholder">Cardholder name</string>
+    <string name="vault_field_card_number">कार्ड number</string>
+    <string name="vault_field_card_expiry">Expiration date</string>
+    <string name="vault_field_card_expiry_month">Month</string>
+    <string name="vault_field_card_expiry_year">Year</string>
+    <string name="vault_field_card_cvv">सुरक्षा code (CVV)</string>
+    <string name="vault_field_card_pin">कार्ड पिन</string>
+    <string name="vault_field_wifi_ssid">Wi-Fi Network (SSID)</string>
+    <string name="vault_field_wifi_password">Wi-Fi पासवर्ड</string>
+    <string name="vault_field_wifi_security">सुरक्षा type</string>
+    <string name="vault_field_identity_label">Document type</string>
+    <string name="vault_field_identity_fullname">Full name</string>
+    <string name="vault_field_identity_id_number">ID / Document number</string>
+    <string name="vault_field_identity_dob">Date of birth</string>
+    <string name="vault_field_custom_label">Field name</string>
+    <string name="vault_field_custom_value">Value</string>
+    <string name="vault_field_custom_hidden">Mask value</string>
+    <string name="vault_field_custom_fields">कस्टम fields</string>
+
+    <!-- Vault Metadata -->
+    <string name="vault_meta_created">Created: %1$s</string>
+    <string name="vault_meta_updated">Updated: %1$s</string>
+    <string name="vault_meta_last_used">Last used: %1$s</string>
+    <string name="vault_meta_never_used">Never</string>
+
+    <!-- Vault UI States & Dialogs -->
+    <string name="vault_empty_title">Your वॉल्ट is empty</string>
+    <string name="vault_empty_desc">Securely store लॉगिन, नोट्स, कार्ड, and credentials completely ऑफ़लाइन.</string>
+    <string name="vault_empty_add_first">Add your first entry</string>
+    <string name="vault_search_hint">खोज वॉल्ट titles…</string>
+    <string name="vault_search_empty_title">No entries found</string>
+    <string name="vault_search_empty_desc">No entries match \'%1$s\'</string>
+    <string name="vault_corrupted_badge">Corrupted</string>
+    <string name="vault_corrupted_dialog_title">This entry can\'t be read</string>
+    <string name="vault_corrupted_dialog_message">This entry\'s एन्क्रिप्टेड data cannot be decrypted or is corrupted. You can हटाएं it to remove it from your वॉल्ट.</string>
+    <string name="vault_discard_dialog_title">Discard changes?</string>
+    <string name="vault_discard_dialog_message">You have unsaved changes. If you discard now, your changes will be lost.</string>
+    <string name="vault_empty_trash_dialog_title">Empty वॉल्ट ट्रैश?</string>
+    <string name="vault_empty_trash_dialog_message">Are you sure you want to स्थायी रूप से हटाएं सभी %1$d items from the वॉल्ट ट्रैश? This cannot be undone.</string>
+    <string name="vault_delete_permanently_dialog_title">हटाएं स्थायी रूप से?</string>
+    <string name="vault_delete_permanently_dialog_message">स्थायी रूप से हटाएं \'%1$s\'? This कार्रवाई cannot be undone.</string>
+    <string name="vault_trash_empty_title">ट्रैश is empty</string>
+    <string name="vault_trash_empty_desc">हटाया गया वॉल्ट items will appear here before permanent removal.</string>
+    <string name="vault_toast_copied">कॉपी किया गया to क्लिपबोर्ड</string>
+    <string name="vault_toast_saved">Entry सहेजा गया</string>
+    <string name="vault_toast_trashed">Moved to ट्रैश</string>
+    <string name="vault_toast_restored">Entry restored</string>
+    <string name="vault_toast_deleted">स्थायी रूप से हटाया गया</string>
+    <string name="vault_validation_title_required">Title is required</string>
+    <string name="vault_validation_title_too_long">Title cannot exceed 200 characters</string>
+    <string name="vault_validation_wifi_ssid_too_long">Wi-Fi SSID is too long (max 32 bytes)</string>
+    <string name="vault_validation_luhn_warning">कार्ड number appears invalid (checksum चेतावनी)</string>
+    <string name="vault_accessibility_hidden_field">Hidden value</string>
+    <string name="vault_accessibility_revealed_field">Revealed %1$s: %2$s</string>
+    <string name="vault_accessibility_favorite">Toggle पसंदीदा</string>
+    <string name="cd_overflow_menu">More options</string>
+    <string name="vault_trash_cannot_view_hint">पुनर्स्थापित entry to view details</string>
+    <string name="vault_save_failed_retry">विफल to सहेजें entry. Please try again.</string>
+    <string name="vault_load_failed">विफल to load entry.</string>
+
+    <!-- Vault Plurals -->
+    <plurals name="vault_trash_count">
+        <item quantity="one">%1$d item in ट्रैश</item>
+        <item quantity="other">%1$d items in ट्रैश</item>
+    </plurals>
+    <plurals name="vault_entries_count">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+
+    <!-- Vault Health & Security Check -->
+    <string name="vault_health_title">सुरक्षा Check</string>
+    <string name="vault_health_scan_again">स्कैन again</string>
+    <string name="vault_health_checking_progress">Checking %1$d of %2$d credentials…</string>
+    <string name="vault_health_score_label">सुरक्षा Score</string>
+    <string name="vault_health_score_empty">Nothing to check yet</string>
+    <string name="vault_health_status_excellent">Excellent</string>
+    <string name="vault_health_status_good">Good</string>
+    <string name="vault_health_status_needs_attention">Needs attention</string>
+    <string name="vault_health_status_at_risk">At risk</string>
+    <string name="vault_health_offline_notice">This check works ऑफ़लाइन. It cannot tell whether a पासवर्ड appeared in a public data breach.</string>
+    <string name="vault_health_empty_title">No issues found</string>
+    <string name="vault_health_empty_desc">सभी scanned passwords and credentials meet सुरक्षा guidelines.</string>
+    <string name="vault_health_no_logins_title">No credentials to check</string>
+    <string name="vault_health_no_logins_desc">Add लॉगिन or Wi-Fi passwords to your वॉल्ट to run सुरक्षा checks.</string>
+    <string name="vault_health_fix">Fix</string>
+    <string name="vault_health_ignore">Ignore</string>
+    <string name="vault_health_restore">पुनर्स्थापित करें</string>
+    <string name="vault_health_undo">Undo</string>
+    <string name="vault_health_issue_ignored">Issue ignored</string>
+    <string name="vault_health_issue_weak">Weak पासवर्ड</string>
+    <string name="vault_health_issue_weak_desc">पासवर्ड is short or easily guessable.</string>
+    <string name="vault_health_issue_common">Common पासवर्ड</string>
+    <string name="vault_health_issue_common_desc">पासवर्ड appears in public dictionary wordlists.</string>
+    <string name="vault_health_issue_reused">Reused पासवर्ड</string>
+    <string name="vault_health_issue_reused_desc">Reused across %1$d वॉल्ट entries</string>
+    <string name="vault_health_issue_duplicate">Duplicate entry</string>
+    <string name="vault_health_issue_duplicate_desc">Exact duplicate of another वॉल्ट item</string>
+    <string name="vault_health_issue_old">Old पासवर्ड</string>
+    <string name="vault_health_issue_old_desc">पासवर्ड is %1$d दिन old</string>
+    <string name="vault_health_issue_old_approx_desc">पासवर्ड is approximately %1$d दिन old</string>
+    <string name="vault_health_issue_insecure_url">Insecure URL</string>
+    <string name="vault_health_issue_insecure_url_desc">Transmits credentials over unencrypted HTTP: %1$s</string>
+    <string name="vault_health_issue_no_totp">No two-factor code</string>
+    <string name="vault_health_issue_no_totp_desc">Consider adding a two-factor (TOTP) authenticator secret</string>
+    <string name="vault_health_filter_all">सभी</string>
+    <string name="vault_health_filter_weak">Weak</string>
+    <string name="vault_health_filter_common">Common</string>
+    <string name="vault_health_filter_reused">Reused</string>
+    <string name="vault_health_filter_old">Old</string>
+    <string name="vault_health_filter_insecure_url">HTTP</string>
+    <string name="vault_health_filter_ignored">Ignored</string>
+    <string name="vault_health_reused_other_entries">Also used in: %1$s</string>
+    <string name="vault_health_summary_card_title">सुरक्षा Check</string>
+    <string name="vault_health_summary_card_action">Run check</string>
+    <string name="vault_health_summary_card_clean">वॉल्ट is secure • Score %1$d</string>
+
+    <plurals name="vault_health_issues_count">
+        <item quantity="one">%1$d issue</item>
+        <item quantity="other">%1$d issues</item>
+    </plurals>
+    <plurals name="vault_health_unreadable_count">
+        <item quantity="one">%1$d corrupted entry could not be checked</item>
+        <item quantity="other">%1$d corrupted entries could not be checked</item>
+    </plurals>
+
+    <!-- Health Settings -->
+    <string name="settings_health_old_password_title">Flag passwords older than</string>
+    <string name="settings_health_old_90">90 दिन</string>
+    <string name="settings_health_old_180">180 दिन</string>
+    <string name="settings_health_old_1y">1 year</string>
+    <string name="settings_health_old_2y">2 वर्ष</string>
+    <string name="settings_health_old_never">Never</string>
+    <string name="settings_health_suggest_totp_title">Suggest authenticator (TOTP) for sites</string>
+    <string name="settings_health_suggest_totp_desc">Recommend adding two-factor authentication when websites are सहेजा गया</string>
+    <string name="settings_health_clear_ignored_title">साफ़ करें ignored सुरक्षा issues</string>
+    <string name="settings_health_clear_ignored_desc">पुनर्स्थापित सभी previously ignored health warnings</string>
+    <string name="settings_health_clear_ignored_dialog_title">पुनर्स्थापित सभी ignored issues?</string>
+    <string name="settings_health_clear_ignored_dialog_desc">सभी previously dismissed सुरक्षा warnings will reappear on your next स्कैन.</string>
+    <string name="settings_health_clear_ignored_confirm">पुनर्स्थापित सभी</string>
+    <string name="settings_health_ignored_cleared">Ignored issues restored</string>
+
+    <!-- Backup & Restore -->
+    <string name="settings_section_backup">बैकअप and पुनर्स्थापित</string>
+    <string name="settings_backup_create_title">Create बैकअप</string>
+    <string name="settings_backup_create_desc">निर्यात करें एन्क्रिप्टेड बैकअप of क्लिप्स and वॉल्ट</string>
+    <string name="settings_backup_restore_title">पुनर्स्थापित from बैकअप</string>
+    <string name="settings_backup_restore_desc">आयात करें क्लिप्स and वॉल्ट entries from a बैकअप फ़ाइल</string>
+    <string name="settings_backup_last_title">Last बैकअप</string>
+    <string name="settings_backup_last_never">Never</string>
+    <string name="settings_backup_last_date">Last बैकअप: %1$s</string>
+    <string name="settings_backup_info_card">बैकअप्स are एन्क्रिप्टेड with a पासफ़्रेज़ you choose. ClipVault cannot recover a lost पासफ़्रेज़. Keep the फ़ाइल somewhere safe; ClipVault never uploads anything.</string>
+    <string name="settings_backup_banner_title">Back up your data</string>
+    <string name="settings_backup_banner_desc">You haven\'t backed up recently. Protect your क्लिपबोर्ड इतिहास and वॉल्ट with an एन्क्रिप्टेड ऑफ़लाइन बैकअप.</string>
+
+    <string name="backup_export_title">Create बैकअप</string>
+    <string name="backup_export_options_title">What to include</string>
+    <string name="backup_export_include_clips">Include क्लिप्स (%1$d सक्रिय)</string>
+    <string name="backup_export_include_vault">Include वॉल्ट entries (%1$d items)</string>
+    <string name="backup_export_vault_locked_desc">अनलॉक वॉल्ट first to include वॉल्ट entries</string>
+    <string name="backup_export_vault_unlock_action">अनलॉक वॉल्ट</string>
+    <string name="backup_export_include_trash">Include ट्रैश</string>
+    <string name="backup_export_include_sensitive">Include sensitive क्लिप्स</string>
+    <string name="backup_export_include_sensitive_note">Sensitive क्लिप्स are stored inside the एन्क्रिप्टेड बैकअप.</string>
+    <string name="backup_export_passphrase_title">बैकअप पासफ़्रेज़</string>
+    <string name="backup_export_passphrase_desc">Choose a पासफ़्रेज़ to encrypt this बैकअप. Without it, the फ़ाइल cannot be opened.</string>
+    <string name="backup_export_passphrase_label">बैकअप पासफ़्रेज़</string>
+    <string name="backup_export_confirm_passphrase_label">Confirm पासफ़्रेज़</string>
+    <string name="backup_export_suggest_passphrase">Suggest a पासफ़्रेज़</string>
+    <string name="backup_export_suggest_note">Write this पासफ़्रेज़ down. Without it the बैकअप cannot be opened.</string>
+    <string name="backup_export_ack_checkbox">I understand that ClipVault cannot recover this पासफ़्रेज़ if lost.</string>
+    <string name="backup_export_button">निर्यात करें बैकअप</string>
+    <string name="backup_export_progress">Encrypting बैकअप… (%1$d / %2$d)</string>
+    <string name="backup_export_verifying">Verifying बैकअप integrity…</string>
+    <string name="backup_export_success_title">बैकअप created and verified</string>
+    <string name="backup_export_success_desc">Successfully एन्क्रिप्टेड and exported %1$d क्लिप्स and %2$d वॉल्ट entries.</string>
+
+    <string name="backup_restore_title">पुनर्स्थापित बैकअप</string>
+    <string name="backup_restore_pick_button">Choose बैकअप फ़ाइल</string>
+    <string name="backup_restore_change_file_button">Change फ़ाइल</string>
+    <string name="backup_restore_passphrase_title">Enter बैकअप पासफ़्रेज़</string>
+    <string name="backup_restore_passphrase_desc">Enter the पासफ़्रेज़ that was chosen when this बैकअप was created.</string>
+    <string name="backup_restore_unlock_button">अनलॉक &amp; Preview</string>
+    <string name="backup_restore_deriving">Deriving एन्क्रिप्शन key…</string>
+    <string name="backup_restore_preview_title">बैकअप Preview</string>
+    <string name="backup_restore_preview_date">Created: %1$s</string>
+    <string name="backup_restore_preview_app_version">ऐप v%1$d • Schema v%2$d</string>
+    <string name="backup_restore_preview_size">Size: %1$s</string>
+    <string name="backup_restore_preview_clips">%1$d क्लिप्स</string>
+    <string name="backup_restore_preview_vault">%1$d वॉल्ट entries</string>
+    <string name="backup_restore_parts_title">Parts to पुनर्स्थापित</string>
+    <string name="backup_restore_part_clips">क्लिप्स (%1$d items)</string>
+    <string name="backup_restore_part_vault">वॉल्ट entries (%1$d items)</string>
+    <string name="backup_restore_vault_locked_desc">वॉल्ट must be अनलॉक किया गया to पुनर्स्थापित वॉल्ट entries</string>
+    <string name="backup_restore_mode_title">पुनर्स्थापित Mode</string>
+    <string name="backup_restore_mode_merge">Merge (recommended)</string>
+    <string name="backup_restore_mode_merge_desc">Adds new items and updates duplicates without deleting current data.</string>
+    <string name="backup_restore_mode_replace">Replace</string>
+    <string name="backup_restore_mode_replace_desc">स्थायी रूप से deletes existing items and replaces them with the बैकअप.</string>
+    <string name="backup_restore_replace_confirm_title">Replace existing data?</string>
+    <string name="backup_restore_replace_confirm_desc">This will स्थायी रूप से हटाएं %1$d existing क्लिप्स and %2$d existing वॉल्ट entries. This cannot be undone.</string>
+    <string name="backup_restore_replace_type_word_instruction">Type पुनर्स्थापित to confirm:</string>
+    <string name="backup_restore_replace_confirm_word">पुनर्स्थापित</string>
+    <string name="backup_restore_replace_backup_first_button">Back up current data first</string>
+    <string name="backup_restore_button">Start पुनर्स्थापित</string>
+    <string name="backup_restore_progress">Restoring records… (%1$d / %2$d)</string>
+    <string name="backup_restore_success_title">पुनर्स्थापित Complete</string>
+    <string name="backup_restore_summary_clips_added">क्लिप्स added: %1$d</string>
+    <string name="backup_restore_summary_clips_merged">क्लिप्स updated/merged: %1$d</string>
+    <string name="backup_restore_summary_clips_skipped">क्लिप्स skipped: %1$d</string>
+    <string name="backup_restore_summary_pins_limited">Pins converted to unpinned: %1$d (limit reached)</string>
+    <string name="backup_restore_summary_expired_skipped">Expired क्लिप्स skipped: %1$d</string>
+    <string name="backup_restore_summary_vault_added">वॉल्ट entries added: %1$d</string>
+    <string name="backup_restore_summary_vault_skipped">Duplicate वॉल्ट entries skipped: %1$d</string>
+    <string name="backup_restore_summary_vault_renamed">Conflicting वॉल्ट entries renamed: %1$d</string>
+    <string name="backup_restore_done_button">पूर्ण</string>
+
+    <string name="backup_error_wrong_passphrase_or_corrupt">Wrong पासफ़्रेज़ or the फ़ाइल is damaged.</string>
+    <string name="backup_error_unsupported_version">This बैकअप format संस्करण is not supported.</string>
+    <string name="backup_error_too_new">This बैकअप was created by a newer संस्करण of ClipVault. Please update the ऐप.</string>
+    <string name="backup_error_malformed">The बैकअप फ़ाइल is corrupt or invalid.</string>
+    <string name="backup_error_too_large">The बैकअप फ़ाइल exceeds safe size limits.</string>
+    <string name="backup_error_vault_locked">The वॉल्ट लॉक किया गया during the operation. Operation cancelled.</string>
+    <string name="backup_error_vault_not_set_up">The वॉल्ट is not set up on this डिवाइस.</string>
+    <string name="backup_error_io">An I/O त्रुटि occurred while reading or writing the बैकअप फ़ाइल.</string>
+    <string name="backup_error_disk_full">डिवाइस स्टोरेज is full.</string>
+    <string name="backup_error_cancelled">Operation cancelled.</string>
+    <string name="backup_error_unknown">An unexpected त्रुटि occurred during बैकअप.</string>
+
+    <string name="backup_cancel_dialog_title">रद्द करें operation?</string>
+    <string name="backup_cancel_dialog_desc">Are you sure you want to रद्द करें? Any incomplete progress will be discarded.</string>
+    <string name="backup_cancel_confirm">Yes, रद्द करें</string>
+
+    <plurals name="backup_clips_count">
+        <item quantity="one">%1$d क्लिप</item>
+        <item quantity="other">%1$d क्लिप्स</item>
+    </plurals>
+    <plurals name="backup_vault_count">
+        <item quantity="one">%1$d वॉल्ट entry</item>
+        <item quantity="other">%1$d वॉल्ट entries</item>
+    </plurals>
+
+    <!-- Folders Management & Categorization -->
+    <string name="folders_scope_clips">क्लिप्स</string>
+    <string name="folders_scope_templates">टेम्पलेट्स</string>
+    <string name="folders_scope_vault">वॉल्ट</string>
+    <string name="folders_vault_locked_title">वॉल्ट is लॉक किया गया</string>
+    <string name="folders_vault_locked_desc">अनलॉक your वॉल्ट to view and manage वॉल्ट फ़ोल्डर्स.</string>
+    <string name="folders_unlock_button">अनलॉक वॉल्ट</string>
+    <string name="folders_empty_title">No फ़ोल्डर्स yet</string>
+    <string name="folders_empty_desc">Create फ़ोल्डर्स to organize your items.</string>
+    <string name="folders_new_folder">New फ़ोल्डर</string>
+    <string name="folders_edit_folder">Edit फ़ोल्डर</string>
+    <string name="folders_delete_folder">हटाएं फ़ोल्डर</string>
+    <string name="folders_name_label">फ़ोल्डर name</string>
+    <string name="folders_name_hint">Enter फ़ोल्डर name</string>
+    <string name="folders_color_label">Color</string>
+    <string name="folders_color_custom">कस्टम Hex</string>
+    <string name="folders_icon_label">Icon</string>
+    <string name="folders_contrast_warning">This color has low contrast (%1$.1f:1). It will be auto-adjusted for readability.</string>
+    <string name="folders_preview_label">Preview</string>
+    <string name="folders_move_up">Move up</string>
+    <string name="folders_move_down">Move down</string>
+    <string name="folders_no_folder">No फ़ोल्डर</string>
+    <string name="folders_all_items">सभी</string>
+    <string name="folders_move_to_folder">Move to फ़ोल्डर</string>
+    <string name="folders_delete_dialog_title">हटाएं फ़ोल्डर \"%1$s\"?</string>
+    <string name="folders_delete_dialog_message_clips">क्लिप्स inside this फ़ोल्डर will move to \"No फ़ोल्डर\" and will not be हटाया गया.</string>
+    <string name="folders_delete_dialog_warning_unprotected">चेतावनी: %1$d unprotected क्लिप(s) will no longer be protected from इतिहास auto-हटाएं.</string>
+    <string name="folders_delete_dialog_message_general">Items inside this फ़ोल्डर will move to \"No फ़ोल्डर\" and will not be हटाया गया.</string>
+    <string name="folders_delete_confirm">हटाएं</string>
+    <string name="folders_limit_reached">Maximum 50 फ़ोल्डर्स reached for this category</string>
+    <string name="folders_error_name_empty">फ़ोल्डर name cannot be empty</string>
+    <string name="folders_error_name_too_long">फ़ोल्डर name must be 40 characters or fewer</string>
+    <string name="folders_error_name_duplicate">A फ़ोल्डर with this name already exists in this category</string>
+    <string name="folders_error_hex_invalid">Invalid hex color format (use #RGB or #RRGGBB)</string>
+    <string name="folders_moved_success">Moved to %1$s</string>
+    <string name="folders_moved_no_folder">Removed from फ़ोल्डर</string>
+
+    <plurals name="folders_item_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+
+    <plurals name="folders_delete_dialog_warning_rules">
+        <item quantity="one">1 क्लिप नियम moves items to this फ़ोल्डर. That नियम will keep pointing to a missing फ़ोल्डर.</item>
+        <item quantity="other">%1$d क्लिप नियम move items to this फ़ोल्डर. Those नियम will keep pointing to a missing फ़ोल्डर.</item>
+    </plurals>
+
+    <!-- Rules, Excluded Apps & Expiry -->
+    <string name="keyboard_excluded_app_hidden_title">क्लिप्स hidden in this ऐप</string>
+    <string name="keyboard_excluded_app_hidden_desc">Capture is skipped while typing in excluded apps.</string>
+
+    <string name="action_expire_in">Expire in…</string>
+    <string name="action_remove_expiry">Remove expiry</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_add">Add</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_clear">साफ़ करें</string>
+    <string name="action_delete">हटाएं</string>
+
+    <string name="msg_expiry_updated">Expiry updated</string>
+    <string name="msg_expiry_removed">Expiry removed</string>
+
+    <string name="expiry_preset_15m">15 min</string>
+    <string name="expiry_preset_1h">1 hour</string>
+    <string name="expiry_preset_1d">1 day</string>
+    <string name="expiry_preset_7d">7 दिन</string>
+    <string name="expiry_preset_custom">कस्टम</string>
+
+    <string name="otp_expiry_5m">5 मिनट</string>
+    <string name="otp_expiry_10m">10 मिनट (डिफ़ॉल्ट)</string>
+    <string name="otp_expiry_30m">30 मिनट</string>
+    <string name="otp_expiry_1h">1 hour</string>
+    <string name="otp_expiry_never">Never</string>
+
+    <string name="settings_clip_rules_title">क्लिप नियम</string>
+    <string name="settings_clip_rules_desc">Skip, auto-expire, mask, or sort क्लिप्स automatically</string>
+    <string name="settings_excluded_apps_title">Excluded apps</string>
+    <string name="settings_excluded_apps_desc">Skip कीबोर्ड capture when typing in चयनित apps</string>
+    <string name="settings_otp_expiry_title">OTP auto-expiry</string>
+    <string name="settings_hide_clips_excluded_title">Hide क्लिप्स tab in excluded apps</string>
+    <string name="settings_hide_clips_excluded_desc">Show a neutral hidden state on the कीबोर्ड क्लिप्स tab while leaving वॉल्ट and टेम्पलेट्स available</string>
+    <string name="settings_rules_excluded_summary">%1$s, %2$s</string>
+
+    <plurals name="settings_rules_count">
+        <item quantity="one">%1$d नियम</item>
+        <item quantity="other">%1$d नियम</item>
+    </plurals>
+    <plurals name="settings_excluded_apps_count">
+        <item quantity="one">%1$d excluded ऐप</item>
+        <item quantity="other">%1$d excluded apps</item>
+    </plurals>
+
+    <string name="rules_screen_title">क्लिप नियम</string>
+    <string name="rules_presets_button">Presets</string>
+    <string name="rules_add_cd">Create नियम</string>
+    <string name="rules_corrupted_title">सहेजा गया नियम couldn\'t be read</string>
+    <string name="rules_corrupted_desc">Your नियम configuration appears damaged or from an unsupported format. Existing नियम are kept safely on disk until you reset them.</string>
+    <string name="rules_reset_button">Reset नियम</string>
+    <string name="rules_reset_dialog_title">Reset क्लिप नियम?</string>
+    <string name="rules_reset_dialog_message">This clears the damaged नियम data so you can create fresh नियम.</string>
+    <string name="rules_reset_confirm">Reset</string>
+    <string name="rules_otp_expiry_helper">डिफ़ॉल्ट expiration time applied to newly detected OTPs unless overridden by a नियम.</string>
+    <string name="rules_list_header">नियम (%1$d/20, evaluated top-to-bottom)</string>
+    <string name="rules_move_up">Move up</string>
+    <string name="rules_move_down">Move down</string>
+    <string name="rules_folder_missing_badge">फ़ोल्डर missing</string>
+    <string name="rules_deleted_snackbar">हटाया गया नियम \"%1$s\"</string>
+
+    <string name="rules_test_title">Test नियम (not सहेजा गया)</string>
+    <string name="rules_test_disclaimer">Sample टेक्स्ट stays in memory only and is cleared when you leave.</string>
+    <string name="rules_test_source_keyboard">कीबोर्ड</string>
+    <string name="rules_test_source_share">साझा करें</string>
+    <string name="rules_test_input_label">Sample क्लिपबोर्ड टेक्स्ट</string>
+    <string name="rules_test_detected">Detected: %1$s (%2$s)</string>
+    <string name="rules_test_no_match">Matched नियम: कोई नहीं</string>
+    <string name="rules_test_matched">Matched नियम: %1$s</string>
+    <string name="rules_test_outcome_dont_save">Outcome: Would NOT सहेजें (कीबोर्ड capture)</string>
+    <string name="rules_test_outcome_overridden">Outcome: Would सहेजें (Don\'t सहेजें ignored for Share/Manual)</string>
+    <string name="rules_test_outcome_save">Outcome: Would सहेजें</string>
+    <string name="rules_test_folder">Target फ़ोल्डर: %1$s</string>
+    <string name="rules_test_expiry">Auto-expire after: %1$s</string>
+    <string name="rules_test_sensitive">Sensitivity: Marked sensitive</string>
+
+    <string name="rules_empty_title">No क्लिप नियम yet</string>
+    <string name="rules_empty_desc">नियम let you automatically skip unwanted क्लिप्स, expire temporary codes, mark sensitive items, or sort into क्लिप्स फ़ोल्डर्स.</string>
+    <string name="rules_create_button">Create नियम</string>
+
+    <string name="rules_presets_title">Starter नियम presets</string>
+    <string name="rules_presets_subtitle">Tap any preset to add an editable नियम.</string>
+    <string name="rules_preset_skip_reset_title">Skip पासवर्ड-reset लिंक</string>
+    <string name="rules_preset_skip_reset_desc">Don\'t सहेजें URLs containing \"reset\" during कीबोर्ड capture.</string>
+    <string name="rules_preset_mask_financial_title">Always mask payment &amp; ID numbers</string>
+    <string name="rules_preset_mask_financial_desc">Mark detected कार्ड, Aadhaar, or PAN numbers sensitive.</string>
+    <string name="rules_preset_tracking_title">Expire tracking numbers after 7 दिन</string>
+    <string name="rules_preset_tracking_desc">Automatically expire courier tracking numbers after 7d.</string>
+    <string name="rules_preset_finance_title">Move UPI &amp; IFSC to Finance</string>
+    <string name="rules_preset_finance_desc">Moves UPI IDs and IFSC codes into your Finance क्लिप्स फ़ोल्डर (creates it if needed).</string>
+
+    <string name="rules_editor_new_title">New नियम</string>
+    <string name="rules_editor_edit_title">Edit नियम</string>
+    <string name="rules_editor_name_label">नियम name</string>
+    <string name="rules_editor_enabled_label">नियम सक्षम</string>
+    <string name="rules_editor_conditions_header">Conditions (सभी must match)</string>
+    <string name="rules_editor_add_condition">Add condition</string>
+    <string name="rules_editor_remove_condition">Remove condition</string>
+    <string name="rules_editor_actions_header">कार्रवाइयां</string>
+
+    <string name="rules_condition_type">क्लिप type is</string>
+    <string name="rules_condition_sensitivity">Sensitivity hint is</string>
+    <string name="rules_condition_contains">Contains literal टेक्स्ट</string>
+    <string name="rules_condition_starts_with">Starts with literal टेक्स्ट</string>
+    <string name="rules_condition_length_min">Minimum length</string>
+    <string name="rules_condition_length_max">Maximum length</string>
+    <string name="rules_length_bound_label">Character गिनती (1–100000)</string>
+    <string name="rules_text_match_label">Literal टेक्स्ट (no regex)</string>
+    <string name="rules_ignore_case">Ignore case</string>
+
+    <string name="rules_action_dont_save">Don\'t सहेजें</string>
+    <string name="rules_action_dont_save_note">Applies to automatic कीबोर्ड capture only. Manual saves and Share/टेक्स्ट Selection always सहेजें.</string>
+    <string name="rules_action_mark_sensitive">Mark sensitive</string>
+    <string name="rules_action_expire_after">Expire after…</string>
+    <string name="rules_action_move_folder">Move to क्लिप्स फ़ोल्डर</string>
+    <string name="rules_no_clips_folders">No क्लिप्स फ़ोल्डर्स created yet.</string>
+    <string name="rules_custom_minutes_label">Duration in मिनट (1–43200)</string>
+
+    <string name="rules_error_no_conditions">Add at least one condition.</string>
+    <string name="rules_error_no_actions">चुनें at least one कार्रवाई.</string>
+    <string name="rules_error_empty_types">चुनें at least one क्लिप type.</string>
+    <string name="rules_error_empty_sensitivity">चुनें at least one sensitivity type.</string>
+    <string name="rules_error_text_length">टेक्स्ट must be between 1 and 100 characters.</string>
+    <string name="rules_error_expire_range">Duration must be between 1 minute and 30 दिन.</string>
+    <string name="rules_error_blank_name">नियम name cannot be empty.</string>
+    <string name="rules_error_name_too_long">नियम name must be 40 characters or fewer.</string>
+    <string name="rules_error_control_chars">नियम name cannot contain control characters.</string>
+    <string name="rules_error_generic">Invalid नियम setting.</string>
+
+    <string name="rules_discard_title">Discard changes?</string>
+    <string name="rules_discard_message">Unsaved changes to this नियम will be lost.</string>
+    <string name="rules_discard_confirm">Discard</string>
+
+    <string name="excluded_apps_title">Excluded apps</string>
+    <string name="excluded_apps_info_banner">Android does not tell ClipVault which ऐप कॉपी किया गया टेक्स्ट to the क्लिपबोर्ड. Instead, while ClipVault कीबोर्ड is open in an excluded ऐप, क्लिपबोर्ड capture (including catch-up reads) is रोका गया and the क्लिप्स tab can be hidden.</string>
+    <string name="excluded_apps_hide_clips_title">Hide क्लिप्स tab in excluded apps</string>
+    <string name="excluded_apps_hide_clips_desc">Shows a neutral hidden state on क्लिप्स while keeping वॉल्ट and टेम्पलेट्स working.</string>
+    <string name="excluded_apps_add_header">Add an ऐप</string>
+    <string name="excluded_apps_package_hint">Package name (e.g. com.example.bank)</string>
+    <string name="excluded_apps_browse_installed">Browse installed apps</string>
+    <string name="excluded_apps_suggested_header">Suggested (installed on this डिवाइस)</string>
+    <string name="excluded_apps_list_header">Excluded apps (%1$d/100)</string>
+    <string name="excluded_apps_empty">No apps are excluded yet.</string>
+    <string name="excluded_apps_removed_snackbar">Removed %1$s from excluded apps</string>
+    <string name="excluded_apps_picker_title">Choose an ऐप</string>
+    <string name="excluded_apps_picker_search">खोज installed apps</string>
+    <string name="excluded_apps_picker_empty">No matching apps found.</string>
+    <string name="excluded_apps_error_blank">Package name cannot be empty.</string>
+    <string name="excluded_apps_error_invalid">Enter a valid Android package name (e.g. com.example.ऐप).</string>
+    <string name="excluded_apps_error_self">ClipVault cannot be added to excluded apps.</string>
+    <string name="excluded_apps_error_duplicate">This ऐप is already excluded.</string>
+    <string name="excluded_apps_error_limit">Maximum 100 excluded apps reached.</string>
+
+    <!-- Smart Actions & Link Safety -->
+    <string name="smart_action_open_link">Open लिंक</string>
+    <string name="smart_action_copy_clean_link">कॉपी लिंक without tracking</string>
+    <string name="smart_action_dial">Dial</string>
+    <string name="smart_action_send_sms">Send SMS</string>
+    <string name="smart_action_send_email">Send ईमेल</string>
+    <string name="smart_action_upi_pay">Pay via UPI ऐप</string>
+    <string name="smart_action_track_ups">Track package (UPS)</string>
+    <string name="smart_action_open_coordinates">Open coordinates in Maps</string>
+    <string name="smart_action_search_maps">खोज in Maps</string>
+    <string name="smart_action_text_tools">टेक्स्ट टूल्स…</string>
+    <string name="smart_action_more_title">More कार्रवाइयां</string>
+    <string name="smart_action_upi_chooser_title">Pay with UPI ऐप</string>
+    <string name="smart_action_maps_chooser_title">Open with Maps</string>
+    <string name="smart_action_upi_confirm_title">Confirm UPI payment details</string>
+    <string name="smart_action_upi_payee_id">Payee UPI ID: %1$s</string>
+    <string name="smart_action_upi_payee_name">Payee name: %1$s</string>
+    <string name="smart_action_upi_amount">Amount: %1$s %2$s</string>
+    <string name="smart_action_upi_amount_none">No amount pre-filled — your UPI ऐप will ask you.</string>
+    <string name="smart_action_upi_confirm_cta">Open UPI ऐप</string>
+    <string name="smart_action_lookalike_title">Unusual लिंक format</string>
+    <string name="smart_action_lookalike_intro">This लिंक matched local formatting heuristics (this is not proof of harm):</string>
+    <string name="smart_action_lookalike_host">Host: %1$s</string>
+    <string name="smart_action_lookalike_open">Open anyway</string>
+    <string name="smart_action_risk_punycode">• Punycode internationalized hostname (xn-- label)</string>
+    <string name="smart_action_risk_mixed_script">• Mixed Unicode scripts in hostname (e.g. Cyrillic + Latin)</string>
+    <string name="smart_action_risk_userinfo">• Contains userinfo (@) before the hostname</string>
+    <string name="smart_action_risk_ip_host">• Uses a raw IP पता instead of a domain name</string>
+    <string name="smart_action_risk_non_standard_port">• Uses a non-standard port</string>
+    <string name="smart_action_error_no_app">No compatible ऐप installed on this डिवाइस.</string>
+    <string name="smart_action_error_unsupported">Blocked unsupported or unsafe लिंक scheme.</string>
+    <string name="smart_action_error_failed">Could not open external ऐप.</string>
+
+    <!-- Settings: Clipboard Actions & Text Tools -->
+    <string name="settings_section_clipboard">क्लिपबोर्ड</string>
+    <string name="settings_show_action_button_title">Show quick कार्रवाई button</string>
+    <string name="settings_show_action_button_desc">Show one-tap Open, Dial, ईमेल, or Pay buttons on सक्रिय non-sensitive क्लिप्स.</string>
+    <string name="settings_strip_tracking_title">Clean tracking parameters before opening लिंक</string>
+    <string name="settings_strip_tracking_desc">Removes known ad and campaign parameters (such as utm_* and fbclid) locally before opening लिंक.</string>
+    <string name="settings_warn_lookalike_title">Warn before opening lookalike लिंक</string>
+    <string name="settings_warn_lookalike_desc">Checks punycode and mixed character scripts locally, never via remote lookups.</string>
+    <string name="title_text_tools">टेक्स्ट टूल्स</string>
+    <string name="desc_text_tools">Transform, clean, format JSON, encode/decode, and inspect टेक्स्ट ऑफ़लाइन.</string>
+
+    <!-- Offline Text Tools -->
+    <string name="tools_cat_case">Case</string>
+    <string name="tools_cat_cleanup">सफ़ाई</string>
+    <string name="tools_cat_lines">Lines</string>
+    <string name="tools_cat_links">लिंक</string>
+    <string name="tools_cat_encode_decode">Encode &amp; Decode</string>
+    <string name="tools_cat_json">JSON</string>
+    <string name="tools_cat_extract">Extract</string>
+
+    <string name="tool_uppercase">UPPERCASE</string>
+    <string name="tool_lowercase">lowercase</string>
+    <string name="tool_title_case">Title Case</string>
+    <string name="tool_sentence_case">Sentence case</string>
+    <string name="tool_trim">Trim</string>
+    <string name="tool_collapse_whitespace">Collapse whitespace</string>
+    <string name="tool_remove_line_breaks">Remove line breaks</string>
+    <string name="tool_remove_blank_lines">Remove blank lines</string>
+    <string name="tool_straighten_quotes">Straighten quotes</string>
+    <string name="tool_strip_invisible_chars">Strip invisible chars</string>
+    <string name="tool_sort_lines_asc">Sort A–Z</string>
+    <string name="tool_sort_lines_desc">Sort Z–A</string>
+    <string name="tool_remove_duplicate_lines">Remove duplicates</string>
+    <string name="tool_reverse_lines">Reverse lines</string>
+    <string name="tool_case_sensitive_dedupe">Case-sensitive</string>
+    <string name="tool_strip_tracking_params">Remove tracking parameters</string>
+    <string name="tool_base64_encode">Base64 encode</string>
+    <string name="tool_base64_url_encode">Base64 URL encode</string>
+    <string name="tool_base64_decode">Base64 decode</string>
+    <string name="tool_url_encode">URL encode</string>
+    <string name="tool_url_decode">URL decode</string>
+    <string name="tool_json_pretty">Pretty-print</string>
+    <string name="tool_json_minify">Minify</string>
+    <string name="tool_json_validate">Validate</string>
+    <string name="tool_extract_emails">Emails</string>
+    <string name="tool_extract_urls">URLs</string>
+    <string name="tool_extract_numbers">Numbers</string>
+
+    <string name="tools_screen_privacy_note">Nothing you type here is सहेजा गया.</string>
+    <string name="tools_input_label">Input टेक्स्ट</string>
+    <string name="tools_input_hint">Type or paste टेक्स्ट to transform ऑफ़लाइन…</string>
+    <string name="tools_paste">Paste</string>
+    <string name="tools_paste_empty">सिस्टम क्लिपबोर्ड is empty.</string>
+    <string name="tools_before_label">Before</string>
+    <string name="tools_after_label">After</string>
+    <string name="tools_show_full">Show full (%1$d chars)</string>
+    <string name="tools_show_less">Show preview</string>
+    <string name="tools_use_result_as_input">Use result as input</string>
+    <string name="tools_save_as_new_clip">सहेजें as new क्लिप</string>
+    <string name="tools_saved_new_clip">सहेजा गया result as a new क्लिप.</string>
+    <string name="tools_select_prompt">चुनें a tool below to preview the ऑफ़लाइन result.</string>
+    <string name="tools_valid_json">Valid JSON</string>
+    <string name="tools_stats_summary">%1$d chars · %2$d code points · %3$d words · %4$d lines · %5$d bytes · %6$s read</string>
+    <string name="tools_reading_seconds">%1$ds</string>
+    <string name="tools_reading_minutes">%1$dm</string>
+    <string name="tools_url_decode_note">URL decode uses strict percent decoding and keeps + literal.</string>
+    <string name="tool_error_empty_input">Enter or paste टेक्स्ट first.</string>
+    <string name="tool_error_too_large">Input exceeds 100,000 characters.</string>
+    <string name="tool_error_output_too_large">Result exceeds 200,000 characters.</string>
+    <string name="tool_error_invalid_base64">Invalid Base64 input.</string>
+    <string name="tool_error_invalid_utf8">Decoded bytes are not valid UTF-8 टेक्स्ट.</string>
+    <string name="tool_error_invalid_url_encoding">Invalid percent-encoding (%XX).</string>
+    <string name="tool_error_invalid_json">Invalid JSON.</string>
+    <string name="tool_error_invalid_json_loc">Invalid JSON (line %1$d, column %2$d).</string>
+    <string name="tool_error_too_deep">JSON nesting exceeds maximum depth of 64.</string>
+    <string name="tool_error_nothing_found">No matching items found.</string>
+
+    <!-- Multi-Select Merge & Bulk Actions -->
+    <string name="action_merge">Merge</string>
+    <string name="action_copy_all">कॉपी सभी</string>
+    <string name="merge_sheet_title">Merge क्लिप्स</string>
+    <string name="merge_order_label">Order</string>
+    <string name="merge_order_selection">Selection order</string>
+    <string name="merge_order_newest">Newest first</string>
+    <string name="merge_order_oldest">Oldest first</string>
+    <string name="merge_separator_label">Separator</string>
+    <string name="merge_sep_newline">New line</string>
+    <string name="merge_sep_double_newline">Blank line</string>
+    <string name="merge_sep_space">Space</string>
+    <string name="merge_sep_comma">Comma</string>
+    <string name="merge_sep_custom">कस्टम</string>
+    <string name="merge_custom_sep_hint">कस्टम (max 10)</string>
+    <string name="merge_trim_each">Trim each क्लिप</string>
+    <string name="merge_remove_duplicates">Remove duplicate क्लिप्स</string>
+    <string name="merge_preview_label">Preview</string>
+    <string name="merge_limit_warning">Merge limit reached (%1$d क्लिप्स / 100,000 chars); output truncated.</string>
+    <string name="merge_nothing_to_merge">No non-sensitive सक्रिय क्लिप्स चयनित.</string>
+    <string name="msg_merged_saved">सहेजा गया merged क्लिप.</string>
+    <plurals name="merge_sensitive_skipped">
+        <item quantity="one">1 sensitive क्लिप was skipped</item>
+        <item quantity="other">%1$d sensitive क्लिप्स were skipped</item>
+    </plurals>
+    <plurals name="msg_copied_count">
+        <item quantity="one">कॉपी किया गया 1 क्लिप</item>
+        <item quantity="other">कॉपी किया गया %1$d क्लिप्स</item>
+    </plurals>
+    <plurals name="msg_copied_count_skipped_sensitive">
+        <item quantity="one">कॉपी किया गया %1$d क्लिप्स; 1 sensitive क्लिप skipped</item>
+        <item quantity="other">कॉपी किया गया %1$d क्लिप्स; %2$d sensitive क्लिप्स skipped</item>
+    </plurals>
+
+    <!-- Keyboard Tools Tab -->
+    <string name="keyboard_tools_recent_clips">हालिया क्लिप्स</string>
+    <string name="keyboard_tools_transforms">Quick transforms</string>
+    <string name="keyboard_tools_preview_label">Preview</string>
+    <string name="keyboard_tools_paste">Paste</string>
+    <string name="keyboard_tools_paste_too_long">Transformed result exceeds 10,000 character कीबोर्ड limit.</string>
+    <string name="keyboard_tools_empty">कॉपी a क्लिप first to apply quick transforms.</string>
+    <string name="keyboard_tools_error_prefix">Transform विफल</string>
+
+    <!-- TOTP Authenticator -->
+    <string name="vault_action_authenticator">Authenticator</string>
+    <string name="totp_section_title">Two-factor code</string>
+    <string name="totp_authenticator_title">Authenticator</string>
+    <string name="totp_authenticator_search_hint">खोज accounts…</string>
+    <string name="totp_authenticator_info">Codes are generated on this डिवाइस. Check that your फ़ोन\'s time is correct.</string>
+    <string name="totp_authenticator_empty_title">No authenticator codes yet</string>
+    <string name="totp_authenticator_empty_desc">Add a two-factor key or otpauth लिंक inside any लॉगिन entry to उत्पन्न करें ऑफ़लाइन codes here.</string>
+    <string name="totp_authenticator_empty_button">Open वॉल्ट entries</string>
+    <plurals name="totp_corrupted_skipped">
+        <item quantity="one">1 corrupted entry could not be loaded</item>
+        <item quantity="other">%1$d corrupted entries could not be loaded</item>
+    </plurals>
+    <string name="totp_field_secret_or_link">Secret key or otpauth:// लिंक</string>
+    <string name="totp_field_secret_placeholder">Paste Base32 key or otpauth://totp/…</string>
+    <string name="totp_action_paste_clipboard">Paste from क्लिपबोर्ड</string>
+    <string name="totp_paste_empty">क्लिपबोर्ड is empty or unreadable</string>
+    <string name="totp_imported_from_link">Imported from लिंक</string>
+    <string name="totp_offer_fill_title">Use "%1$s" as entry title</string>
+    <string name="totp_issuer_label">Authenticator issuer: %1$s</string>
+    <string name="totp_advanced_toggle">Advanced options</string>
+    <string name="totp_algorithm_label">Algorithm</string>
+    <string name="totp_digits_label">Digits</string>
+    <string name="totp_period_label">Period (सेकंड)</string>
+    <string name="totp_period_hint">15–120 (डिफ़ॉल्ट 30)</string>
+    <string name="totp_reset_defaults">Reset to defaults</string>
+    <string name="totp_test_preview_label">Live preview</string>
+    <string name="totp_action_remove">Remove authenticator</string>
+    <string name="totp_remove_dialog_title">Remove authenticator?</string>
+    <string name="totp_remove_dialog_message">This will remove the stored two-factor key from this entry when सहेजा गया.</string>
+    <string name="totp_warning_short_secret">Key is shorter than 16 bytes; consider a longer key if your service supports it.</string>
+    <string name="totp_error_invalid_base32">Enter a valid Base32 secret key (letters A–Z and digits 2–7).</string>
+    <string name="totp_error_secret_too_short">Secret key must decode to at least 10 bytes (16 Base32 characters).</string>
+    <string name="totp_error_secret_too_long">Secret key cannot exceed 128 decoded bytes.</string>
+    <string name="totp_error_unsupported_digits">Digits must be 6, 7, or 8.</string>
+    <string name="totp_error_unsupported_period">Period must be between 15 and 120 सेकंड.</string>
+    <string name="totp_error_hotp_unsupported">Counter-based HOTP keys aren\'t supported; ClipVault supports time-based TOTP keys only.</string>
+    <string name="totp_error_migration_not_supported_yet">Google Authenticator निर्यात करें आयात करें arrives with the आयात करें feature.</string>
+    <string name="totp_error_not_otpauth">Not a valid otpauth:// लिंक.</string>
+    <string name="totp_error_missing_secret">This लिंक is missing its secret parameter.</string>
+    <string name="totp_error_duplicate_secret">This लिंक contains duplicate secret parameters.</string>
+    <string name="totp_error_too_long">लिंक exceeds 2,000 character safety limit.</string>
+    <string name="totp_error_too_many_params">लिंक has too many query parameters.</string>
+    <string name="totp_error_unsupported_algorithm">Only SHA-1, SHA-256, and SHA-512 algorithms are supported.</string>
+    <string name="totp_error_invalid_uri">Could not parse this otpauth:// लिंक.</string>
+    <string name="totp_seconds_remaining_short">%1$ds</string>
+    <string name="totp_next_code_preview">Next: %1$s</string>
+    <string name="totp_hidden_placeholder">Tap to reveal code</string>
+    <string name="totp_cd_tap_to_copy">Tap to कॉपी verification code</string>
+    <string name="totp_cd_countdown">Code refreshes in %1$d सेकंड</string>
+    <string name="totp_a11y_read_code">Read code</string>
+    <string name="totp_time_warning_title">Automatic time is off</string>
+    <string name="totp_time_warning_body">Two-factor codes depend on your फ़ोन\'s clock. Turn on automatic network time if codes aren\'t accepted.</string>
+    <string name="totp_time_warning_action">Date सेटिंग्स</string>
+    <string name="keyboard_vault_code_button">Code (%1$ds)</string>
+    <string name="keyboard_vault_code_cd">Paste current verification code, %1$d सेकंड remaining</string>
+    <string name="settings_totp_hide_codes_title">Hide authenticator codes</string>
+    <string name="settings_totp_hide_codes_desc">Mask codes until tapped. Codes depend on your फ़ोन\'s clock.</string>
+    <string name="settings_totp_group_digits_title">Group code digits</string>
+    <string name="settings_totp_group_digits_desc">Display verification codes with a middle space (e.g. 123 456)</string>
+    <string name="settings_totp_time_warning_title">Time सिंक चेतावनी</string>
+    <string name="settings_totp_time_warning_desc">Warn in Authenticator when automatic network time is turned off</string>
+
+    <!-- Offline Vault Import (Prompt 30) -->
+    <string name="import_screen_title">आयात करें passwords &amp; 2FA</string>
+    <string name="vault_overflow_import">आयात करें passwords</string>
+    <string name="settings_vault_import_title">आयात करें from other apps</string>
+    <string name="settings_vault_import_desc">आयात करें Bitwarden, browser CSV, KeePass XML/CSV, Google Authenticator, or CSV ऑफ़लाइन</string>
+    <string name="import_offline_badge">100% ऑफ़लाइन • एन्क्रिप्टेड directly into your वॉल्ट</string>
+    <string name="import_choose_source_heading">Choose where you exported from</string>
+    <string name="import_source_bitwarden_title">Bitwarden</string>
+    <string name="import_source_bitwarden_desc">Unencrypted JSON (with फ़ोल्डर्स &amp; 2FA) or CSV</string>
+    <string name="import_source_chrome_title">Chrome / Edge / Brave</string>
+    <string name="import_source_chrome_desc">Browser सहेजा गया passwords CSV</string>
+    <string name="import_source_firefox_title">Firefox</string>
+    <string name="import_source_firefox_desc">लॉगिन CSV निर्यात करें</string>
+    <string name="import_source_keepass_title">KeePass / KeePassXC</string>
+    <string name="import_source_keepass_desc">KeePass XML 2.x or KeePassXC CSV (.kdbx not supported)</string>
+    <string name="import_source_ga_title">Google Authenticator</string>
+    <string name="import_source_ga_desc">Paste exported otpauth-migration लिंक(s)</string>
+    <string name="import_source_generic_title">Other / Generic CSV</string>
+    <string name="import_source_generic_desc">Match spreadsheet columns manually</string>
+
+    <string name="import_guide_bitwarden">निर्यात करें an unencrypted .json or .csv फ़ाइल from Bitwarden. JSON preserves फ़ोल्डर्स, कार्ड, नोट्स, and 2FA codes.</string>
+    <string name="import_guide_chrome">In Chrome, Edge, or Brave सेटिंग्स, choose Passwords &gt; निर्यात करें passwords to सहेजें a .csv फ़ाइल.</string>
+    <string name="import_guide_firefox">In Firefox सेटिंग्स &gt; Passwords, choose निर्यात करें लॉगिन to सहेजें a .csv फ़ाइल.</string>
+    <string name="import_guide_keepass">In KeePass or KeePassXC, निर्यात करें as KeePass XML (2.x) or CSV. Binary .kdbx डेटाबेस फ़ाइलें cannot be opened directly.</string>
+    <string name="import_guide_ga">In Google Authenticator, निर्यात करें accounts and कॉपी or स्कैन the migration लिंक (otpauth-migration://ऑफ़लाइन?data=…), then paste one or more lines below.</string>
+    <string name="import_guide_generic">Pick any UTF-8 CSV फ़ाइल. You will choose which columns map to Title, Username, पासवर्ड, URL, नोट्स, 2FA, or फ़ोल्डर.</string>
+
+    <string name="import_action_choose_file">Choose निर्यात करें फ़ाइल</string>
+    <string name="import_action_change_file">Choose a different फ़ाइल</string>
+    <string name="import_selected_file">चयनित फ़ाइल: %1$s</string>
+    <string name="import_format_override_label">Format detection</string>
+    <string name="import_format_auto">Auto-detect</string>
+    <string name="import_format_bitwarden_json">Bitwarden JSON</string>
+    <string name="import_format_bitwarden_csv">Bitwarden CSV</string>
+    <string name="import_format_chrome_csv">Chrome / Edge / Brave CSV</string>
+    <string name="import_format_firefox_csv">Firefox CSV</string>
+    <string name="import_format_keepass_xml">KeePass XML 2.x</string>
+    <string name="import_format_keepassxc_csv">KeePassXC CSV</string>
+    <string name="import_format_google_migration">Google Authenticator</string>
+    <string name="import_format_generic_csv">Generic CSV</string>
+
+    <string name="import_ga_input_label">Migration लिंक(s)</string>
+    <string name="import_ga_input_placeholder">otpauth-migration://ऑफ़लाइन?data=…</string>
+    <string name="import_ga_paste_clipboard">Paste from क्लिपबोर्ड</string>
+    <string name="import_ga_toggle_visibility">Toggle लिंक visibility</string>
+    <string name="import_ga_analyze_action">Inspect 2FA accounts</string>
+
+    <string name="import_map_heading">Match CSV columns</string>
+    <string name="import_map_subtitle">Choose which वॉल्ट field each column maps to. Passwords stay masked below.</string>
+    <string name="import_map_sample_heading">Sample rows (first 5)</string>
+    <string name="import_map_continue">Continue to preview</string>
+    <string name="import_target_ignore">Ignore</string>
+    <string name="import_target_title">Title</string>
+    <string name="import_target_username">Username</string>
+    <string name="import_target_password">पासवर्ड</string>
+    <string name="import_target_url">URL</string>
+    <string name="import_target_notes">नोट्स</string>
+    <string name="import_target_totp">TOTP / 2FA</string>
+    <string name="import_target_folder">फ़ोल्डर</string>
+    <string name="import_target_type">Entry type</string>
+
+    <string name="import_preview_heading">Review before importing</string>
+    <string name="import_preview_total_importable">Ready to आयात करें: %1$d</string>
+    <string name="import_preview_total_parsed">Parsed from निर्यात करें: %1$d</string>
+    <string name="import_preview_duplicates_count">Duplicates found: %1$d</string>
+    <string name="import_preview_duplicates_policy_title">Duplicate handling</string>
+    <string name="import_policy_skip">Skip duplicates</string>
+    <string name="import_policy_import_all">आयात करें सभी</string>
+    <string name="import_option_create_folders">Create missing फ़ोल्डर्स</string>
+    <string name="import_option_include_recycle_bin">Include KeePass Recycle Bin</string>
+    <string name="import_option_import_favorites">Preserve पसंदीदा</string>
+    <string name="import_option_import_totp">आयात करें 2FA codes</string>
+    <string name="import_option_always_create_totp">Always create separate 2FA entries</string>
+    <string name="import_preview_folders_summary">फ़ोल्डर्स: %1$d new to create, %2$d existing reused</string>
+    <string name="import_preview_folder_cap_warning">%1$d new फ़ोल्डर(s) exceed ClipVault\'s 50-फ़ोल्डर limit and will be placed at the वॉल्ट root.</string>
+    <string name="import_preview_totp_summary">2FA codes: %1$d attached to existing लॉगिन, %2$d new entries</string>
+    <string name="import_preview_sample_titles">Preview titles (first %1$d)</string>
+    <string name="import_preview_warnings_title">Warnings &amp; skipped items</string>
+    <string name="import_preview_missing_batches_title">Missing migration QR batches</string>
+    <string name="import_preview_wrong_format">Wrong format? Switch format</string>
+    <string name="import_action_start">आयात करें %1$d items</string>
+    <string name="import_type_logins">लॉगिन: %1$d</string>
+    <string name="import_type_notes">Secure नोट्स: %1$d</string>
+    <string name="import_type_cards">कार्ड: %1$d</string>
+    <string name="import_type_identities">पहचान: %1$d</string>
+    <string name="import_type_wifi">Wi-Fi: %1$d</string>
+
+    <string name="import_stage_parsing">Reading निर्यात करें securely…</string>
+    <string name="import_stage_deduping">Checking for duplicates…</string>
+    <string name="import_stage_writing">Encrypting and saving to वॉल्ट…</string>
+    <string name="import_progress_counter">%1$d / %2$d</string>
+    <string name="import_cancel_button">रद्द करें</string>
+    <string name="import_cancel_dialog_title">रद्द करें आयात करें?</string>
+    <string name="import_cancel_dialog_body">If you रद्द करें now, this entire आयात करें will be rolled back and no items will be added to your वॉल्ट.</string>
+    <string name="import_cancel_dialog_confirm">Stop &amp; roll back</string>
+    <string name="import_cancel_dialog_continue">Keep importing</string>
+
+    <string name="import_result_heading">आयात करें complete</string>
+    <string name="import_result_total">%1$d items imported into your एन्क्रिप्टेड वॉल्ट</string>
+    <string name="import_result_duplicates_skipped">Skipped %1$d duplicates</string>
+    <string name="import_result_folders_created">Created %1$d new फ़ोल्डर(s)</string>
+    <string name="import_result_totp_summary">2FA: %1$d attached, %2$d standalone entries created</string>
+    <string name="import_result_delete_card_title">Protect your plaintext निर्यात करें</string>
+    <string name="import_result_delete_card_body">निर्यात करें फ़ाइलें contain unencrypted passwords. Deleting the original फ़ाइल reduces risk.</string>
+    <string name="import_result_delete_action">हटाएं original फ़ाइल</string>
+    <string name="import_result_delete_unsupported">Your स्टोरेज provider does not allow ClipVault to हटाएं this फ़ाइल automatically. Remove it manually from फ़ाइलें or Downloads.</string>
+    <string name="import_result_deleted_ok">Original निर्यात करें फ़ाइल हटाया गया.</string>
+    <string name="import_result_delete_failed">Could not हटाएं the फ़ाइल automatically. Please remove it manually from फ़ाइलें or Downloads.</string>
+    <string name="import_delete_confirm_title">हटाएं original निर्यात करें फ़ाइल?</string>
+    <string name="import_delete_confirm_body">This स्थायी रूप से removes the plaintext निर्यात करें फ़ाइल you चयनित from डिवाइस स्टोरेज.</string>
+    <string name="import_delete_confirm_action">हटाएं फ़ाइल</string>
+    <string name="import_result_done">पूर्ण</string>
+
+    <string name="import_error_unsupported_kdbx_or_format">Unsupported format. Binary .kdbx फ़ाइलें cannot be opened directly — please निर्यात करें KeePass XML 2.x or CSV instead.</string>
+    <string name="import_error_encrypted_export">एन्क्रिप्टेड Bitwarden exports cannot be decrypted here. निर्यात करें an unencrypted JSON or CSV फ़ाइल instead.</string>
+    <string name="import_error_invalid_encoding">फ़ाइल is not valid UTF-8 टेक्स्ट.</string>
+    <string name="import_error_malformed">Could not parse this निर्यात करें. Check that the फ़ाइल is complete and not corrupted.</string>
+    <string name="import_error_too_large">निर्यात करें exceeds the 20 MiB safety limit.</string>
+    <string name="import_error_too_many_entries">निर्यात करें exceeds the 5,000-entry safety limit. Split it into smaller exports.</string>
+    <string name="import_error_empty">No importable entries were found in this input.</string>
+    <string name="import_error_unknown">Unable to read or process the चयनित input.</string>
+
+    <string name="import_banner_clipboard_empty">क्लिपबोर्ड is empty or protected.</string>
+    <string name="import_banner_clipboard_pasted">Pasted लिंक from क्लिपबोर्ड.</string>
+    <string name="import_banner_cancelled">आयात करें cancelled. No changes were सहेजा गया.</string>
+    <string name="import_banner_process_reset">Previous आयात करें session was cleared from memory after ऐप restart. Please choose your फ़ाइल again.</string>
+    <string name="import_banner_no_columns">Map at least one field (Title, Username, पासवर्ड, URL, नोट्स, or TOTP) before continuing.</string>
+
+    <string name="import_warn_truncated">%1$d long field(s) were trimmed to fit वॉल्ट limits.</string>
+    <string name="import_warn_hotp">%1$d HOTP counter-based item(s) were skipped (only TOTP is supported).</string>
+    <string name="import_warn_steam">%1$d Steam Guard token(s) were skipped.</string>
+    <string name="import_warn_md5">%1$d MD5 2FA code(s) were skipped because MD5 is unsupported.</string>
+    <string name="import_warn_unsupported_totp">%1$d invalid or unsupported 2FA secret(s) were ignored.</string>
+    <string name="import_warn_no_password">%1$d लॉगिन(s) had an empty पासवर्ड.</string>
+    <string name="import_warn_ragged_csv">%1$d CSV row(s) had uneven column counts and were normalized.</string>
+    <string name="import_warn_missing_batch">Some Google Authenticator batches appear missing — valid entries from present batches are still included.</string>
+    <string name="import_warn_recycle_bin">%1$d Recycle Bin item(s) excluded.</string>
+
+    <!-- Autofill service & Settings -->
+    <string name="autofill_settings_title">Autofill service</string>
+    <string name="autofill_settings_subtitle">Fill लॉगिन directly into apps and browsers without opening ClipVault</string>
+    <string name="autofill_status_active">सक्रिय</string>
+    <string name="autofill_status_not_setup">Not set up</string>
+    <string name="autofill_enable_button">Set ClipVault as autofill service</string>
+    <string name="autofill_info_notice">ClipVault fills credentials in apps and supporting browsers. Some browsers require third-party autofill to be सक्षम in their सेटिंग्स. ClipVault never reads your screen outside the लॉगिन fields of the ऐप you tap in.</string>
+    <string name="autofill_matching_mode_title">Domain matching</string>
+    <string name="autofill_matching_mode_base">Base domain (recommended)</string>
+    <string name="autofill_matching_mode_base_desc">Matches subdomains (e.g., लॉगिन.example.com matches example.com)</string>
+    <string name="autofill_matching_mode_exact">Exact host only</string>
+    <string name="autofill_matching_mode_exact_desc">Requires exact host matches (e.g., लॉगिन.example.com only)</string>
+    <string name="autofill_allow_non_https_title">Allow on non-HTTPS pages</string>
+    <string name="autofill_allow_non_https_desc">Only fills on unencrypted HTTP pages if the stored वॉल्ट entry itself uses HTTP</string>
+    <string name="autofill_offer_save_title">Offer to सहेजें new लॉगिन</string>
+    <string name="autofill_offer_save_desc">Prompt to सहेजें or update passwords after logging in</string>
+    <string name="autofill_show_unlock_title">Show prompt when वॉल्ट is लॉक किया गया</string>
+    <string name="autofill_show_unlock_desc">Show an \'अनलॉक ClipVault\' option in लॉगिन fields</string>
+    <string name="autofill_blocklist_title">Never-सहेजें and blocked list</string>
+    <string name="autofill_blocklist_subtitle">%1$d item(s) blocked</string>
+    <string name="autofill_blocklist_empty">No blocked domains or apps. लॉगिन on added domains and apps will never be suggested or सहेजा गया.</string>
+    <string name="autofill_blocklist_add">Add domain or package</string>
+    <string name="autofill_blocklist_add_dialog_title">Block domain or ऐप</string>
+    <string name="autofill_blocklist_input_hint">e.g. example.com or com.example.ऐप</string>
+    <string name="autofill_blocklist_remove">Remove</string>
+    <string name="autofill_blocklist_invalid_input">Enter a valid domain (e.g. example.com) or package name.</string>
+    <string name="autofill_blocklist_limit_reached">Blocklist limit reached (maximum 200 items).</string>
+    <string name="autofill_blocklist_added">Added to blocklist</string>
+    <string name="autofill_blocklist_removed">Removed from blocklist</string>
+
+    <!-- Autofill Service Datasets & RemoteViews -->
+    <string name="autofill_unlock_dataset_title">अनलॉक ClipVault</string>
+    <string name="autofill_unlock_dataset_subtitle">Tap to अनलॉक your वॉल्ट and autofill</string>
+    <string name="autofill_search_dataset_title">खोज वॉल्ट…</string>
+    <string name="autofill_search_dataset_subtitle">Find another लॉगिन</string>
+
+    <!-- Autofill Auth Activity / Screens -->
+    <string name="autofill_auth_title">Autofill with ClipVault</string>
+    <string name="autofill_chooser_title">चुनें लॉगिन</string>
+    <string name="autofill_search_title">खोज लॉगिन</string>
+    <string name="autofill_search_hint">खोज by title…</string>
+    <string name="autofill_no_matches_found">No matching लॉगिन found</string>
+    <string name="autofill_entry_not_found">चयनित लॉगिन is no longer available</string>
+    <string name="autofill_mismatch_warning_title">सुरक्षा चेतावनी: Domain Mismatch</string>
+    <string name="autofill_mismatch_warning_body">This लॉगिन is सहेजा गया for %1$s, but you are currently on %2$s. Filling credentials into an unexpected ऐप or site may expose them to phishing.</string>
+    <string name="autofill_mismatch_fill_anyway">Fill anyway</string>
+    <string name="autofill_mismatch_cancel">रद्द करें</string>
+    <string name="autofill_link_app_checkbox">Always use this लॉगिन for %1$s</string>
+
+    <!-- Autofill Save Confirmation Dialog -->
+    <string name="autofill_save_title">सहेजें लॉगिन to ClipVault?</string>
+    <string name="autofill_save_field_title">Title</string>
+    <string name="autofill_save_field_username">Username</string>
+    <string name="autofill_save_field_password">पासवर्ड</string>
+    <string name="autofill_save_choice_new">सहेजें as new</string>
+    <string name="autofill_save_choice_update">Update %1$s</string>
+    <string name="autofill_save_action_save">सहेजें</string>
+    <string name="autofill_save_action_not_now">Not now</string>
+    <string name="autofill_save_action_never">Never ask for this site</string>
+    <string name="autofill_save_action_never_app">Never ask for this ऐप</string>
+    <string name="autofill_save_already_saved">This लॉगिन is already सहेजा गया in your वॉल्ट.</string>
+    <string name="autofill_save_success_new">लॉगिन सहेजा गया to वॉल्ट</string>
+    <string name="autofill_save_success_update">लॉगिन updated</string>
+
+    <!-- Linked Apps in Vault Screens -->
+    <string name="vault_linked_apps_title">Linked apps</string>
+    <string name="vault_linked_apps_subtitle">Allow this लॉगिन to autofill in specific Android apps</string>
+    <string name="vault_linked_apps_empty">No linked apps. Autofill for apps matches by linked package names.</string>
+    <string name="vault_linked_apps_add_app">चुनें installed ऐप</string>
+    <string name="vault_linked_apps_add_package">Add by package name</string>
+    <string name="vault_linked_apps_dialog_title">Add package name</string>
+    <string name="vault_linked_apps_dialog_hint">e.g. com.example.ऐप</string>
+    <string name="vault_linked_apps_remove">Remove linked ऐप</string>
+    <string name="vault_linked_apps_invalid_package">Invalid Android package name</string>
+    <string name="vault_linked_apps_limit_reached">Maximum of 10 linked apps reached</string>
+    <string name="vault_linked_apps_duplicate">ऐप is already linked</string>
+
+    <!-- Prompt 32: Privacy Verification Screen -->
+    <string name="title_verify">Verify it yourself</string>
+    <string name="verify_top_card_desc">0 network अनुमतियां • 0 trackers • एन्क्रिप्टेड डेटाबेस</string>
+    <string name="verify_overall_pass">सभी सुरक्षा and गोपनीयता checks passed</string>
+    <string name="verify_overall_warning">%1$d checks need attention</string>
+    <string name="verify_subtitle">Inspect runtime proof and build evidence के बारे में ClipVault.</string>
+    <string name="verify_status_pass">PASS</string>
+    <string name="verify_status_info">INFO</string>
+    <string name="verify_status_warn">WARN</string>
+    <string name="verify_status_fail">FAIL</string>
+
+    <!-- Verify Categories -->
+    <string name="verify_category_network">Network</string>
+    <string name="verify_category_components">Components</string>
+    <string name="verify_category_build">Build &amp; Signing</string>
+    <string name="verify_category_data">Data Protection</string>
+
+    <!-- Verify Checks -->
+    <string name="check_no_internet_title">No इंटरनेट अनुमति</string>
+    <string name="check_no_internet_desc">The ऐप manifest omits android.अनुमति.इंटरनेट. Android prevents socket connections at the kernel and framework levels.</string>
+    <string name="check_no_internet_evidence_pass">android.अनुमति.इंटरनेट is NOT declared in package manifest.</string>
+    <string name="check_no_internet_evidence_fail">CRITICAL: android.अनुमति.इंटरनेट is declared in manifest!</string>
+    <string name="check_no_internet_verify">Run: adb shell dumpsys package com.clipvault.ऐप | grep -i अनुमति</string>
+
+    <string name="check_permissions_title">Declared अनुमतियां</string>
+    <string name="check_permissions_desc">Plain-language audit of सभी अनुमतियां requested by ClipVault and bundled libraries.</string>
+    <string name="check_permissions_verify">Run: aapt2 dump badging &lt;apk&gt; | grep uses-अनुमति</string>
+
+    <string name="check_no_analytics_title">No Tracker or Analytics Components</string>
+    <string name="check_no_analytics_desc">Zero components match known tracking, telemetry, ad, or crash reporting SDKs.</string>
+    <string name="check_no_analytics_verify">Run: apkanalyzer manifest components &lt;apk&gt;</string>
+
+    <string name="check_exported_surface_title">Exported Attack Surface</string>
+    <string name="check_exported_surface_desc">Only essential सिस्टम entry points (launcher, IME, autofill, share receiver) are exported.</string>
+    <string name="check_exported_surface_verify">Run: adb shell dumpsys package com.clipvault.ऐप | grep -A 10 \"Activity Provider Service Receiver\"</string>
+
+    <string name="check_not_debuggable_title">Non-Debuggable Build</string>
+    <string name="check_not_debuggable_desc">Debugging hooks and runtime process injection are अक्षम.</string>
+    <string name="check_not_debuggable_verify">Run: aapt2 dump badging &lt;apk&gt; | grep -i एप्लिकेशन-debuggable</string>
+
+    <string name="check_backup_disabled_title">सिस्टम बैकअप अक्षम</string>
+    <string name="check_backup_disabled_desc">android:allowBackup is false. Cloud and ADB बैकअप्स cannot extract डेटाबेस or सेटिंग्स.</string>
+    <string name="check_backup_disabled_verify">Run: aapt2 dump xmltree &lt;apk&gt; --फ़ाइल AndroidManifest.xml | grep -i allowBackup</string>
+
+    <string name="check_db_encrypted_title">SQLCipher डेटाबेस एन्क्रिप्शन</string>
+    <string name="check_db_encrypted_desc">डेटाबेस फ़ाइल is एन्क्रिप्टेड with SQLCipher. Raw फ़ाइल header is verified non-plain.</string>
+    <string name="check_db_encrypted_verify">Run: adb shell head -c 16 /data/data/com.clipvault.ऐप/databases/clipvault.db | xxd</string>
+
+    <string name="check_signature_title">Signing Certificate</string>
+    <string name="check_signature_desc">SHA-256 फ़िंगरप्रिंट of the APK signing certificate. Compare with official release फ़िंगरप्रिंट.</string>
+    <string name="check_signature_verify">Run: apksigner verify --print-certs &lt;apk&gt;</string>
+
+    <string name="check_install_source_title">Installation Source</string>
+    <string name="check_install_source_desc">Source package that installed or sideloaded ClipVault onto this डिवाइस.</string>
+    <string name="check_install_source_verify">Run: adb shell pm list packages -i com.clipvault.ऐप</string>
+
+    <string name="check_build_deps_title">Build-Time Dependency Audit</string>
+    <string name="check_build_deps_desc">Reproducible build-time dependency list verified against the tracker denylist.</string>
+    <string name="check_build_deps_verify">Run: ./gradlew checkNoTrackerDependencies or inspect assets/dependencies.txt</string>
+
+    <!-- Network Self-Test -->
+    <string name="network_test_title">Network Capability Self-Test</string>
+    <string name="network_test_desc">Attempts a single 1-second TCP connection to loopback (127.0.0.1:9). Proves OS-level socket denial.</string>
+    <string name="network_test_action">Run Self-Test</string>
+    <string name="network_test_running">Connecting to 127.0.0.1:9…</string>
+    <string name="network_test_blocked_by_os">PASS: Android OS blocked the socket attempt (अनुमति denied / EACCES). The kernel refuses socket creation.</string>
+    <string name="network_test_can_open">FAIL: Socket connection or socket creation succeeded. This build can open network sockets.</string>
+    <string name="network_test_inconclusive">INCONCLUSIVE: Connection timed out or was unreachable. Loopback test could not establish capability.</string>
+    <string name="network_test_limits">Honesty notice: This test probes local loopback socket creation capability only. It proves OS enforcement capability, not packet इतिहास.</string>
+
+    <!-- APK Checksum -->
+    <string name="apk_checksum_title">Installed APK Checksum (SHA-256)</string>
+    <string name="apk_checksum_compute">Calculate SHA-256</string>
+    <string name="apk_checksum_computing">Calculating checksum: %1$d%%</string>
+    <string name="apk_checksum_compare_notice">Compare with the checksum published on the official release page.</string>
+    <string name="apk_splits_label">Split APKs (%1$d):</string>
+
+    <!-- What this screen cannot prove -->
+    <string name="verify_disclaimer_title">What this screen cannot prove</string>
+    <string name="verify_disclaimer_p1">• It cannot prove what an older, uninstalled build did in the past.</string>
+    <string name="verify_disclaimer_p2">• It cannot detect OS-level spyware, malicious कस्टम ROMs, or root compromise.</string>
+    <string name="verify_disclaimer_p3">• It does not replace inspecting and compiling the open-source code yourself.</string>
+
+    <!-- Outside verification commands -->
+    <string name="verify_outside_title">Verify Outside the ऐप</string>
+    <string name="verify_outside_desc">Run these commands via ADB or terminal to independently verify ClipVault\'s claims without trusting the ऐप\'s UI.</string>
+    <string name="verify_cmd_permissions">adb shell dumpsys package com.clipvault.ऐप | grep -A 20 \"requested अनुमतियां:\"</string>
+    <string name="verify_cmd_apksigner">apksigner verify --print-certs ऐप-release.apk</string>
+    <string name="verify_cmd_checksum">sha256sum ऐप-release.apk</string>
+    <string name="verify_cmd_exported">adb shell dumpsys package com.clipvault.ऐप | grep -A 10 \"Activity Provider Service Receiver\"</string>
+    <string name="verify_cmd_apkanalyzer">apkanalyzer manifest अनुमतियां ऐप-release.apk</string>
+
+    <!-- Links & actions -->
+    <string name="action_source_code">Source Code</string>
+    <string name="action_report_issue">Report an Issue</string>
+    <string name="action_releases_checksums">Releases &amp; Checksums</string>
+    <string name="action_share_privacy_card">Share गोपनीयता कार्ड</string>
+    <string name="action_privacy_card_disabled">Share कार्ड is अक्षम because one or more सुरक्षा checks did not pass.</string>
+    <string name="action_view_dependencies">View Bundled Dependencies (%1$d)</string>
+
+    <!-- Permission explanations -->
+    <string name="perm_biometric_desc">बायोमेट्रिक authentication (फ़िंगरप्रिंट/face) for unlocking the सुरक्षित वॉल्ट.</string>
+    <string name="perm_fingerprint_desc">Legacy फ़िंगरप्रिंट hardware access for Android 9 and older.</string>
+    <string name="perm_wakelock_desc">Prevents डिवाइस sleeping during scheduled background maintenance.</string>
+    <string name="perm_boot_desc">Reschedules periodic maintenance after डिवाइस restart.</string>
+    <string name="perm_foreground_desc">Maintains सक्रिय क्लिपबोर्ड monitoring service.</string>
+    <string name="perm_unknown_desc">No explanation available.</string>
+    <string name="perm_bind_explanation">नोट: BIND_INPUT_METHOD and BIND_AUTOFILL_SERVICE protect ClipVault\'s own IME and Autofill services so only Android OS can bind to them; they are not अनुमतियां granted to the ऐप.</string>
+
+    <!-- Prompt 32: Local Stats Screen -->
+    <string name="stats_title">Local आंकड़े</string>
+    <string name="stats_subtitle">100% on-डिवाइस usage metrics and aggregates.</string>
+    <string name="stats_period_this_month">This month</string>
+    <string name="stats_period_last_month">Last month</string>
+    <string name="stats_period_all_time">सभी time</string>
+    <string name="stats_tile_captured">क्लिप्स सहेजा गया</string>
+    <string name="stats_tile_merged">Duplicates merged</string>
+    <string name="stats_tile_expired">OTPs auto-हटाया गया</string>
+    <string name="stats_tile_auto_cleared">क्लिपबोर्ड auto-cleared</string>
+    <string name="stats_tile_sensitive_blocked">Sensitive items kept out</string>
+    <string name="stats_tile_shared">सहेजा गया via share</string>
+    <string name="stats_section_db">स्टोरेज &amp; Collections</string>
+    <string name="stats_db_active">सक्रिय क्लिप्स</string>
+    <string name="stats_db_pinned">पिन किया गया क्लिप्स</string>
+    <string name="stats_db_favorites">पसंदीदा क्लिप्स</string>
+    <string name="stats_db_trash">In ट्रैश</string>
+    <string name="stats_db_templates">टेम्पलेट्स</string>
+    <string name="stats_db_storage">डेटाबेस size</string>
+    <string name="stats_type_distribution">क्लिप्स by Type</string>
+    <string name="stats_type_chart_description">Bar chart of क्लिप्स by type</string>
+    <string name="stats_type_table_description">Table of क्लिप्स by type</string>
+    <string name="stats_setting_keep_counters">Keep usage counters</string>
+    <string name="stats_setting_keep_counters_desc">Record monthly aggregate counts on this डिवाइस.</string>
+    <string name="stats_setting_reset_counters">Reset counters</string>
+    <string name="stats_setting_reset_counters_desc">साफ़ करें सभी recorded usage counts.</string>
+    <string name="stats_setting_delete_counters">हटाएं existing counters</string>
+    <string name="stats_dialog_reset_title">Reset usage counters?</string>
+    <string name="stats_dialog_reset_msg">सभी monthly aggregate counters will be reset to zero. This cannot be undone.</string>
+    <string name="stats_dialog_delete_title">हटाएं usage counters?</string>
+    <string name="stats_dialog_delete_msg">सभी stored monthly counter numbers will be हटाया गया from डिवाइस स्टोरेज.</string>
+    <string name="stats_empty_title">No आंकड़े recorded yet</string>
+    <string name="stats_empty_desc">कॉपी टेक्स्ट or सहेजें क्लिप्स to see local आंकड़े and क्लिपबोर्ड health.</string>
+    <string name="stats_counters_paused">Usage counters are रोका गया.</string>
+    <string name="action_share_stats_card">Share आंकड़े कार्ड</string>
+
+    <!-- Prompt 32: Share Cards -->
+    <string name="share_card_title_privacy">गोपनीयता Verification कार्ड</string>
+    <string name="share_card_title_stats">Local आंकड़े कार्ड</string>
+    <string name="share_card_theme_light">लाइट</string>
+    <string name="share_card_theme_dark">डार्क</string>
+    <string name="share_card_theme_amoled">AMOLED</string>
+    <string name="share_card_what_is_inside_title">What is in this छवि?</string>
+    <string name="share_card_what_is_inside_desc">This छवि contains only public verification facts and aggregate numbers. It contains no क्लिपबोर्ड content, titles, URLs, personal data, or वॉल्ट information.</string>
+    <string name="share_card_action_share">Share छवि</string>
+    <string name="share_card_action_save">सहेजें to डिवाइस</string>
+    <string name="share_card_saved_success">कार्ड छवि सहेजा गया successfully</string>
+    <string name="share_card_save_failed">विफल to सहेजें कार्ड छवि</string>
+    <string name="cd_card_preview">Share कार्ड preview</string>
+    <string name="card_theme_label">कार्ड थीम</string>
+    <string name="stats_period_label">Time Period</string>
+    <string name="share_card_included_items_header">Included items:</string>
+
+    <!-- Verified lines for Privacy Card -->
+    <string name="card_privacy_promise">100% ऑफ़लाइन &amp; Open Source</string>
+    <string name="card_privacy_line_no_internet">No इंटरनेट अनुमति in manifest</string>
+    <string name="card_privacy_line_no_trackers">No ads. No analytics libraries (build-checked)</string>
+    <string name="card_privacy_line_encrypted_db">Local डेटाबेस एन्क्रिप्टेड with SQLCipher</string>
+    <string name="card_privacy_line_no_backups">सिस्टम बैकअप्स अक्षम (data cannot leave डिवाइस)</string>
+    <string name="card_privacy_line_open_source">Open source licensed under GPL-3.0</string>
+    <string name="card_privacy_line_data_stays">Data stays on this डिवाइस</string>
+    <string name="card_privacy_repo">Source: %1$s</string>
+
+    <!-- Prompt 33: Offline OCR & QR Scanner -->
+    <string name="scan_mode_text">टेक्स्ट</string>
+    <string name="scan_mode_qr">QR कोड</string>
+    <string name="scan_use_camera">Use कैमरा</string>
+    <string name="scan_choose_image">Choose छवि</string>
+    <string name="scan_permission_rationale">कैमरा is used only on this screen. छवियां are processed on your डिवाइस and are never सहेजा गया.</string>
+    <string name="scan_permission_denied">कैमरा अनुमति was denied. You can choose an छवि from your डिवाइस instead.</string>
+    <string name="scan_permission_permanently_denied">कैमरा अनुमति is स्थायी रूप से अक्षम. You can सक्षम करें it in सिस्टम सेटिंग्स or choose an छवि.</string>
+    <string name="scan_permission_open_settings">Open ऐप सेटिंग्स</string>
+    <string name="scan_no_camera">No कैमरा detected on this डिवाइस. You can choose an छवि instead.</string>
+    <string name="scan_camera_error">Unable to start कैमरा preview. You can choose an छवि instead.</string>
+    <string name="scan_guide_text">Point कैमरा at टेक्स्ट</string>
+    <string name="scan_guide_qr">Align QR कोड inside frame</string>
+    <string name="scan_torch_on">Turn torch on</string>
+    <string name="scan_torch_off">Turn torch off</string>
+    <string name="scan_capture_shutter">Capture छवि</string>
+    <string name="scan_ocr_running">Extracting टेक्स्ट…</string>
+    <string name="scan_ocr_rescan">Re-स्कैन</string>
+    <string name="scan_ocr_low_confidence_warning">Low confidence स्कैन. Some characters may need correction.</string>
+    <string name="scan_ocr_single_block">Treat as one block</string>
+    <string name="scan_ocr_join_lines">Join lines</string>
+    <string name="scan_ocr_stats">%1$d words • %2$d characters</string>
+    <string name="scan_action_copy">कॉपी करें</string>
+    <string name="scan_action_save_clip">सहेजें as क्लिप</string>
+    <string name="scan_action_share">साझा करें</string>
+    <string name="scan_action_text_tools">टेक्स्ट टूल्स</string>
+    <string name="scan_action_scan_again">स्कैन again</string>
+    <string name="scan_lang_eng">English</string>
+    <string name="scan_lang_hin">Hindi</string>
+    <string name="scan_lang_both">English + Hindi</string>
+    <string name="scan_ocr_psm_auto">Automatic</string>
+    <string name="scan_ocr_psm_single_block">Single Block</string>
+    <string name="scan_ocr_error_empty">No टेक्स्ट detected in the छवि.</string>
+    <string name="scan_ocr_error_generic">टेक्स्ट extraction विफल (%1$s).</string>
+    <string name="scan_qr_secret_badge">Contains a secret</string>
+    <string name="scan_qr_action_open">Open लिंक</string>
+    <string name="scan_qr_action_create_login">Create new लॉगिन</string>
+    <string name="scan_qr_action_add_to_login">Add to existing लॉगिन</string>
+    <string name="scan_qr_action_save_wifi">सहेजें to वॉल्ट as Wi-Fi</string>
+    <string name="scan_qr_action_copy_password">कॉपी पासवर्ड</string>
+    <string name="scan_qr_action_pay_upi">Pay with UPI</string>
+    <string name="scan_qr_action_dial">Call number</string>
+    <string name="scan_qr_action_sms">Send SMS</string>
+    <string name="scan_qr_action_email">Send ईमेल</string>
+    <string name="scan_qr_action_map">Open map</string>
+    <string name="scan_qr_scan_next">स्कैन next QR</string>
+    <string name="scan_qr_migration_accumulated">%1$d migration QR कोड(s) scanned</string>
+    <string name="scan_qr_done">पूर्ण</string>
+    <string name="scan_qr_unsupported_steam">HOTP and Steam Guard codes are not supported.</string>
+    <string name="scan_qr_unsupported">Unsupported QR कोड format.</string>
+    <string name="scan_select_login_title">चुनें लॉगिन</string>
+    <string name="scan_select_login_empty">No सक्रिय लॉगिन without TOTP secrets found.</string>
+    <string name="action_scan_text">स्कैन टेक्स्ट</string>
+
+    <!-- Prompt 33: Quick Access, Tiles & Widgets -->
+    <string name="tile_clip_label">Quick क्लिप्स</string>
+    <string name="tile_scan_label">स्कैन टेक्स्ट</string>
+    <string name="quick_panel_title">Quick क्लिप्स</string>
+    <string name="quick_panel_empty">No हालिया क्लिप्स available.</string>
+    <string name="storage_locked_message">एन्क्रिप्टेड स्टोरेज is unavailable or लॉक किया गया.</string>
+    <string name="quick_panel_open_app">Open ClipVault</string>
+    <string name="quick_panel_add_clip">Add क्लिप</string>
+    <string name="quick_panel_copied">कॉपी किया गया to क्लिपबोर्ड</string>
+    <string name="widget_pinned_clips_name">पिन किया गया क्लिप्स</string>
+    <string name="widget_pinned_clips_desc">त्वरित पहुंच and tap-to-कॉपी for your पिन किया गया क्लिप्स.</string>
+    <string name="widget_pinned_clips_empty">पिन क्लिप्स in ClipVault to see them here.</string>
+    <string name="widget_quick_actions_name">Quick कार्रवाइयां</string>
+    <string name="widget_quick_actions_desc">Fast shortcuts to स्कैन टेक्स्ट, Add क्लिप, and open ClipVault.</string>
+    <string name="settings_quick_access_title">त्वरित पहुंच</string>
+    <string name="settings_quick_access_desc">Home-screen विजेट्स and Quick सेटिंग्स टाइल्स</string>
+    <string name="settings_widget_count_title">पिन किया गया क्लिप्स on विजेट</string>
+    <string name="settings_widget_count_desc">Show %1$d क्लिप्स</string>
+    <string name="settings_widget_include_favorites_title">Include पसंदीदा</string>
+    <string name="settings_widget_include_favorites_desc">Show favorited क्लिप्स after पिन किया गया क्लिप्स</string>
+    <string name="settings_widget_show_text_title">Show क्लिप टेक्स्ट on विजेट्स</string>
+    <string name="settings_widget_show_text_desc">क्लिप टेक्स्ट will be rendered on your home screen by the launcher process.</string>
+    <string name="settings_quick_access_help_title">Adding विजेट्स and टाइल्स</string>
+    <string name="settings_quick_access_help_desc">Long-press your home screen to add विजेट्स. Swipe down twice from the top of your screen and tap the edit pencil to add Quick सेटिंग्स टाइल्स.</string>
+    <string name="settings_tools_scan_desc">Scans are processed on this डिवाइस. छवियां are never सहेजा गया.</string>
+    <string name="settings_scan_enhance_contrast">Enhance स्कैन contrast</string>
+    <string name="settings_scan_enhance_contrast_desc">Apply adaptive contrast and binarization for better OCR accuracy.</string>
+    <string name="settings_scan_auto_copy">कॉपी result automatically</string>
+    <string name="settings_scan_auto_copy_desc">Automatically कॉपी recognized टेक्स्ट after scanning.</string>
+    <string name="settings_scan_language">डिफ़ॉल्ट OCR language</string>
+    <string name="pref_language">भाषा</string>
+    <string name="pref_language_subtitle">ऐप प्रदर्शन भाषा चुनें</string>
+</resources>

@@ -1,0 +1,9 @@
+Initial release candidate for ClipVault (1.0.0-rc.1):
+• 100% offline clipboard manager with dedicated keyboard.
+• Encrypted vault with Argon2id + SQLCipher.
+• Local password generator, health scanner, and TOTP support.
+• Offline OCR scan-to-text and QR classification.
+• Home screen widgets and Quick Settings tiles.
+• Full Material 3 design with AMOLED dark mode.
+• English and Hindi translations.
+

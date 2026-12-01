@@ -1,0 +1,19 @@
+ClipVault is a 100% offline, privacy-first clipboard manager and encrypted password vault for Android.
+
+ClipVault has NO internet permission in its manifest. Your clips, passwords, notes, and sensitive credentials never leave your device.
+
+Key Features:
+
+• 100% Offline by Design: Zero internet permission, zero network calls, zero tracking, zero telemetry.
+• Dedicated IME Keyboard: Seamlessly access your clipboard history, snippets, and credentials from any input field. Captures clips only when you type with ClipVault Keyboard.
+• Encrypted Vault: Store logins, TOTP two-factor authenticators, secure notes, credit cards, identities, and Wi-Fi credentials protected by SQLCipher (AES-256 GCM) and Argon2id key derivation.
+• Vault Health Scanner: Analyze password strength, detect reused credentials, and identify missing 2FA without external API calls.
+• On-Device OCR & QR Scanner: Extract text and scan QR codes locally without cloud processing.
+• Smart Actions: Automatic classification for OTP codes, UPI payment IDs, IFSC codes, phone numbers, and web links.
+• Flexible Auto-Save & Exclusions: Pause capture in incognito mode or exclude specific apps completely.
+• Offline Backup & Restore: Export encrypted backups protected by AES-GCM and a user-chosen passphrase.
+• Pure Material 3: Dynamic accent colors, AMOLED black mode, tablet layouts, home screen widgets, and Quick Settings tiles.
+
+ClipVault is free and open-source software licensed under GNU General Public License v3.0 (GPL-3.0).
+Requires Android 8.0 (API 26) or later.
+

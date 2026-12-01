@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clipboard Board Outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M39,32h30c2.2,0 4,1.8 4,4v42c0,2.2 -1.8,4 -4,4H39c-2.2,0 -4,-1.8 -4,-4V36c0,-2.2 1.8,-4 4,-4z" />
+    <!-- Clip Top Base -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,26h16c1.1,0 2,0.9 2,2v7H44v-7c0,-1.1 0.9,-2 2,-2z" />
+    <!-- Clip Inner Cutout -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="1.5"
+        android:pathData="M49,29h10v3H49z" />
+    <!-- Content Lines -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,44h24v3H42zM42,53h24v3H42zM42,62h16v3H42z" />
+</vector>
+

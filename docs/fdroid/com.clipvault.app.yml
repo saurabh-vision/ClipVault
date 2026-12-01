@@ -1,0 +1,48 @@
+# Draft F-Droid Recipe for ClipVault
+# Note: This recipe is a template for the fdroiddata repository.
+# Status: UNTESTED with fdroidserver locally. Verify before submission.
+
+Categories:
+  - Security
+  - System
+License: GPL-3.0-only
+SourceCode: https://github.com/saurabh-vision/clipvault
+IssueTracker: https://github.com/saurabh-vision/clipvault/issues
+Changelog: https://github.com/saurabh-vision/clipvault/blob/main/CHANGELOG.md
+
+AutoName: ClipVault
+Summary: Private offline clipboard manager and encrypted vault
+Description: |-
+  ClipVault is a 100% offline, privacy-first clipboard manager and secure password
+  vault for Android.
+
+  Features:
+  * 100% offline: No internet permission in AndroidManifest.xml.
+  * Dedicated IME keyboard for fast, secure pasting across all apps.
+  * Encrypted vault with SQLCipher (AES-256) and Argon2id key derivation.
+  * Local password generator, offline health scanner, and TOTP authenticator.
+  * On-device OCR and QR code scanning.
+  * Material 3 design with AMOLED dark mode and home screen widgets.
+
+RepoType: git
+Repo: https://github.com/saurabh-vision/clipvault.git
+
+Builds:
+  - versionName: 1.0.0-rc.1
+    versionCode: 1000001
+    commit: v1.0.0-rc.1
+    subdir: app
+    gradle:
+      - yes
+    prebuild:
+      - echo "VERSION_NAME=1.0.0-rc.1" > ../version.properties
+      - echo "VERSION_MAJOR=1" >> ../version.properties
+      - echo "VERSION_MINOR=0" >> ../version.properties
+      - echo "VERSION_PATCH=0" >> ../version.properties
+      - echo "VERSION_PRERELEASE=1" >> ../version.properties
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0-rc.1
+CurrentVersionCode: 1000001
+

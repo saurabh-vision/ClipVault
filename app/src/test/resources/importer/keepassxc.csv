@@ -1,0 +1,4 @@
+Group,Title,Username,Password,URL,Notes,TOTP,Icon,Last Modified,Created
+Root/Banking,Demo Bank,bankuser,synthetic-KpXc-Pass!3,https://bank.example.com,Savings login,otpauth://totp/DemoBank:bankuser?secret=JBSWY3DPEHPK3PXP&issuer=DemoBank,0,2025-02-01T10:00:00Z,2025-01-01T10:00:00Z
+Root/Recycle Bin,Archived Bank,oldbank,synthetic-OldBank!1,https://old.example.com,,,,2024-01-01T00:00:00Z,2024-01-01T00:00:00Z
+

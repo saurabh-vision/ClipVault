@@ -1,0 +1,5 @@
+name,url,username,password,note
+Example Mail,https://mail.example.com/inbox,user@example.com,synthetic-Chrome-Pass!1,Personal mailbox
+,https://cloud.example.net/auth,clouduser,synthetic-Chrome-Pass!2,
+NoPassBookmark,https://docs.example.org,reader,,Docs bookmark
+
