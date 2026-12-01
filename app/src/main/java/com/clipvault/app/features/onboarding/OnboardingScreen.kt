@@ -1,6 +1,8 @@
 package com.clipvault.app.features.onboarding
 
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -144,20 +146,14 @@ fun OnboardingRoute(
             viewModel.showInputMethodPicker()
         },
         onSetVaultLockClick = onSetVaultLockClick,
-        onOpenBatterySettingsClick = {
-            val appDetailsIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                data = Uri.fromParts("package", context.packageName, null)
-            }
-            try {
-                context.startActivity(appDetailsIntent)
-            } catch (_: ActivityNotFoundException) {
-                try {
-                    context.startActivity(Intent(Settings.ACTION_SETTINGS))
-                } catch (_: Exception) {
-                    // Fail closed silently
-                }
-            }
+        onOpenAutostartSettingsClick = {
+            openOemAutostartSettings(context)
         },
+        onOpenBatterySettingsClick = {
+            openBatteryOptimizationSettings(context)
+        },
+        onOemDoneClick = viewModel::markOemBatteryDone,
+        onOemSkipClick = viewModel::skipOemBatteryGuide,
         onSkipClick = {
             viewModel.skipOnboarding(onFinish)
         },
@@ -181,7 +177,10 @@ fun OnboardingScreen(
     onEnableKeyboardClick: () -> Unit,
     onSelectKeyboardClick: () -> Unit,
     onSetVaultLockClick: () -> Unit = {},
+    onOpenAutostartSettingsClick: () -> Unit = {},
     onOpenBatterySettingsClick: () -> Unit = {},
+    onOemDoneClick: () -> Unit = {},
+    onOemSkipClick: () -> Unit = {},
     onSkipClick: () -> Unit,
     onFinishClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -279,11 +278,16 @@ fun OnboardingScreen(
                             isKeyboardSelected = uiState.isKeyboardSelected,
                             isVaultSetUp = uiState.isVaultSetUp,
                             isOemBatteryPromptNeeded = uiState.isOemBatteryPromptNeeded,
+                            isOemBatteryDone = uiState.isOemBatteryDone,
+                            isOemBatterySkipped = uiState.isOemBatterySkipped,
                             oemName = uiState.oemName,
                             onEnableClick = onEnableKeyboardClick,
                             onSelectClick = onSelectKeyboardClick,
                             onSetVaultLockClick = onSetVaultLockClick,
+                            onOpenAutostartSettingsClick = onOpenAutostartSettingsClick,
                             onOpenBatterySettingsClick = onOpenBatterySettingsClick,
+                            onOemDoneClick = onOemDoneClick,
+                            onOemSkipClick = onOemSkipClick,
                         )
                         OnboardingUiState.PAGE_ALL_SET -> AllSetPageContent(
                             isKeyboardSelected = uiState.isKeyboardSelected,
@@ -416,6 +420,89 @@ private fun OnboardingBottomBar(
                     }
                 }
             }
+        }
+    }
+}
+
+private fun openOemAutostartSettings(context: Context) {
+    val oemIntents = listOf(
+        Intent().setComponent(
+            ComponentName(
+                "com.miui.securitycenter",
+                "com.miui.permcenter.autostart.AutoStartManagementActivity",
+            ),
+        ),
+        Intent().setComponent(
+            ComponentName(
+                "com.coloros.safecenter",
+                "com.coloros.safecenter.permission.startup.StartupAppListActivity",
+            ),
+        ),
+        Intent().setComponent(
+            ComponentName(
+                "com.oplus.safecenter",
+                "com.oplus.safecenter.permission.startup.StartupAppListActivity",
+            ),
+        ),
+        Intent().setComponent(
+            ComponentName(
+                "com.iqoo.secure",
+                "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity",
+            ),
+        ),
+        Intent().setComponent(
+            ComponentName(
+                "com.vivo.permissionmanager",
+                "com.vivo.permissionmanager.activity.BgStartUpManagerActivity",
+            ),
+        ),
+        Intent().setComponent(
+            ComponentName(
+                "com.huawei.systemmanager",
+                "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
+            ),
+        ),
+        Intent().setComponent(
+            ComponentName(
+                "com.samsung.android.lool",
+                "com.samsung.android.sm.battery.ui.BatteryActivity",
+            ),
+        ),
+    )
+
+    for (intent in oemIntents) {
+        try {
+            context.startActivity(intent)
+            return
+        } catch (_: Exception) {
+            // Try next OEM component
+        }
+    }
+
+    openAppDetailsFallback(context)
+}
+
+private fun openBatteryOptimizationSettings(context: Context) {
+    try {
+        context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        return
+    } catch (_: Exception) {
+        // Fallback to app details settings
+    }
+    openAppDetailsFallback(context)
+}
+
+private fun openAppDetailsFallback(context: Context) {
+    val appDetailsIntent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+        data = Uri.fromParts("package", context.packageName, null)
+    }
+    try {
+        context.startActivity(appDetailsIntent)
+    } catch (_: Exception) {
+        try {
+            context.startActivity(Intent(Settings.ACTION_SETTINGS))
+        } catch (_: Exception) {
+            // Fail closed silently
         }
     }
 }

@@ -15,6 +15,8 @@ data class OnboardingUiState(
     val isKeyboardSelected: Boolean = false,
     val isVaultSetUp: Boolean = false,
     val isOemBatteryPromptNeeded: Boolean = false,
+    val isOemBatteryDone: Boolean = false,
+    val isOemBatterySkipped: Boolean = false,
     val oemName: String = "",
     val isChecking: Boolean = false,
     val isReplay: Boolean = false,

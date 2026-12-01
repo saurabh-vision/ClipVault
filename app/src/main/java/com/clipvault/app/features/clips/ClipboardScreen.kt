@@ -613,13 +613,14 @@ fun ClipboardScreen(
                 )
             }
 
-            // Setup status card if keyboard or vault lock is incomplete
-            var setupCardDismissed by rememberSaveable { mutableStateOf(false) }
-            if (!uiState.setupStatus.isComplete && !isTrashView && !isSearchActive && !setupCardDismissed) {
+            // Setup status card if keyboard is not enabled or not selected (non-dismissible)
+            val isKeyboardIncomplete =
+                !uiState.setupStatus.isKeyboardEnabled || !uiState.setupStatus.isKeyboardSelected
+            if (isKeyboardIncomplete && !isTrashView && !isSearchActive) {
                 SetupStatusCard(
                     setupStatus = uiState.setupStatus,
                     onFixClick = onFixSetupClick,
-                    onDismiss = { setupCardDismissed = true },
+                    onDismiss = null,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                 )
             }
@@ -1143,14 +1144,14 @@ private fun createSampleUiState(): ClipboardUiState = ClipboardUiState(
 private fun SetupStatusCard(
     setupStatus: SetupStatus,
     onFixClick: () -> Unit,
-    onDismiss: () -> Unit,
+    onDismiss: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val (descriptionRes, actionRes) = when {
         !setupStatus.isKeyboardEnabled ->
-            R.string.setup_status_keyboard_enable to R.string.setup_status_fix_enable
+            R.string.setup_status_keyboard_enable to R.string.setup_status_fix_now
         !setupStatus.isKeyboardSelected ->
-            R.string.setup_status_keyboard_select to R.string.setup_status_fix_select
+            R.string.setup_status_keyboard_select to R.string.setup_status_fix_now
         else ->
             R.string.setup_status_vault_lock to R.string.setup_status_fix_vault
     }
@@ -1179,16 +1180,18 @@ private fun SetupStatusCard(
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.size(28.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = stringResource(R.string.cd_dismiss),
-                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.size(16.dp),
-                    )
+                if (onDismiss != null) {
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(28.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.cd_dismiss),
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(4.dp))

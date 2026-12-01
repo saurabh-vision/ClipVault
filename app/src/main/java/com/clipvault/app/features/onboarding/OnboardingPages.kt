@@ -32,9 +32,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -164,11 +166,16 @@ internal fun EnableKeyboardPageContent(
     isKeyboardSelected: Boolean,
     isVaultSetUp: Boolean,
     isOemBatteryPromptNeeded: Boolean,
+    isOemBatteryDone: Boolean,
+    isOemBatterySkipped: Boolean,
     oemName: String,
     onEnableClick: () -> Unit,
     onSelectClick: () -> Unit,
     onSetVaultLockClick: () -> Unit,
+    onOpenAutostartSettingsClick: () -> Unit,
     onOpenBatterySettingsClick: () -> Unit,
+    onOemDoneClick: () -> Unit,
+    onOemSkipClick: () -> Unit,
 ) {
     val spacing = ClipVaultTheme.spacing
 
@@ -267,19 +274,15 @@ internal fun EnableKeyboardPageContent(
     )
 
     // Optional OEM Autostart & Battery "No restrictions" Guide
-    if (isOemBatteryPromptNeeded) {
+    if (isOemBatteryPromptNeeded && !isOemBatterySkipped) {
         Spacer(modifier = Modifier.height(spacing.sm))
-        StepChecklistCard(
-            title = stringResource(
-                R.string.onboarding_oem_title,
-                oemName.ifBlank { "Android" },
-            ),
-            description = stringResource(R.string.onboarding_oem_desc),
-            actionText = stringResource(R.string.onboarding_oem_action),
-            doneText = stringResource(R.string.onboarding_oem_action),
-            isDone = false,
-            isEnabled = true,
-            onClick = onOpenBatterySettingsClick,
+        OemBatteryGuideCard(
+            oemName = oemName.ifBlank { "Android" },
+            isDone = isOemBatteryDone,
+            onOpenAutostartClick = onOpenAutostartSettingsClick,
+            onOpenBatteryClick = onOpenBatterySettingsClick,
+            onDoneClick = onOemDoneClick,
+            onSkipClick = onOemSkipClick,
         )
     }
 
@@ -295,6 +298,100 @@ internal fun EnableKeyboardPageContent(
     }
 
     Spacer(modifier = Modifier.height(spacing.md))
+}
+
+@Composable
+@Suppress("LongParameterList")
+internal fun OemBatteryGuideCard(
+    oemName: String,
+    isDone: Boolean,
+    onOpenAutostartClick: () -> Unit,
+    onOpenBatteryClick: () -> Unit,
+    onDoneClick: () -> Unit,
+    onSkipClick: () -> Unit,
+) {
+    val spacing = ClipVaultTheme.spacing
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isDone) {
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
+            } else {
+                MaterialTheme.colorScheme.surfaceContainer
+            },
+        ),
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Column(modifier = Modifier.padding(spacing.md)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.onboarding_oem_title, oemName),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                if (isDone) {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = stringResource(R.string.onboarding_oem_done_label),
+                        tint = Color(0xFF2E7D32),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(spacing.xxs))
+            Text(
+                text = stringResource(R.string.onboarding_oem_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(spacing.sm))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+            ) {
+                OutlinedButton(
+                    onClick = onOpenAutostartClick,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_oem_autostart_action),
+                        maxLines = 1,
+                    )
+                }
+                OutlinedButton(
+                    onClick = onOpenBatteryClick,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_oem_action),
+                        maxLines = 1,
+                    )
+                }
+            }
+            if (!isDone) {
+                Spacer(modifier = Modifier.height(spacing.xs))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                ) {
+                    TextButton(onClick = onSkipClick) {
+                        Text(stringResource(R.string.onboarding_action_skip))
+                    }
+                    Spacer(modifier = Modifier.width(spacing.xs))
+                    Button(onClick = onDoneClick) {
+                        Text(stringResource(R.string.onboarding_oem_done_action))
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable

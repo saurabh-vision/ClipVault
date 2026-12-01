@@ -437,15 +437,19 @@
     <string name="onboarding_step_c_action">Set lock</string>
     <string name="onboarding_step_c_done">Protected</string>
     <string name="onboarding_oem_title">Keep ClipVault working on %1$s</string>
-    <string name="onboarding_oem_desc">Allow Autostart and set Battery usage to \"No restrictions\" so your phone doesn\'t stop clipboard saving.</string>
+    <string name="onboarding_oem_desc">Your phone may stop ClipVault in the background. Two quick settings keep it working.</string>
+    <string name="onboarding_oem_autostart_action">Autostart settings</string>
     <string name="onboarding_oem_action">Battery settings</string>
+    <string name="onboarding_oem_done_action">I\'ve done this</string>
+    <string name="onboarding_oem_done_label">Done</string>
     <string name="onboarding_action_skip">Skip</string>
-    <string name="setup_status_title">Finish setting up ClipVault</string>
-    <string name="setup_status_keyboard_enable">Enable ClipVault Keyboard so it can save what you copy.</string>
-    <string name="setup_status_keyboard_select">Select ClipVault as your active keyboard to start auto-saving.</string>
+    <string name="setup_status_title">Setup incomplete</string>
+    <string name="setup_status_keyboard_enable">Setup incomplete: ClipVault keyboard is not enabled. Auto-save won\'t work.</string>
+    <string name="setup_status_keyboard_select">Setup incomplete: ClipVault keyboard is not selected. Auto-save won\'t work.</string>
     <string name="setup_status_vault_lock">Set a vault lock to safely store passwords and private notes.</string>
-    <string name="setup_status_fix_enable">Enable keyboard</string>
-    <string name="setup_status_fix_select">Select keyboard</string>
+    <string name="setup_status_fix_now">Fix now</string>
+    <string name="setup_status_fix_enable">Fix now</string>
+    <string name="setup_status_fix_select">Fix now</string>
     <string name="setup_status_fix_vault">Set vault lock</string>
     <string name="cd_dismiss">Dismiss</string>
 

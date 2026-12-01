@@ -69,6 +69,8 @@ class OnboardingViewModel @Inject constructor(
 
     private val _isChecking = MutableStateFlow(false)
     private val _isReplay = MutableStateFlow(false)
+    private val _isOemBatteryDone = MutableStateFlow(false)
+    private val _isOemBatterySkipped = MutableStateFlow(false)
 
     private var pollingJob: Job? = null
 
@@ -78,19 +80,36 @@ class OnboardingViewModel @Inject constructor(
         if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
     }
 
-    val uiState: StateFlow<OnboardingUiState> = combine(
-        pageFlow,
+    private val statusTripleFlow = combine(
         _keyboardStatus,
         _isVaultSetUp,
         _isChecking,
+    ) { keyboard, vaultSetUp, isChecking ->
+        Triple(keyboard, vaultSetUp, isChecking)
+    }
+
+    private val oemBatteryStateFlow = combine(_isOemBatteryDone, _isOemBatterySkipped) { done, skipped ->
+        done to skipped
+    }
+
+    val uiState: StateFlow<OnboardingUiState> = combine(
+        pageFlow,
+        statusTripleFlow,
         _isReplay,
-    ) { page, (enabled, selected), vaultSetUp, isChecking, isReplay ->
+        oemBatteryStateFlow,
+    ) { page, statusTriple, isReplay, oemState ->
+        val (enabled, selected) = statusTriple.first
+        val vaultSetUp = statusTriple.second
+        val isChecking = statusTriple.third
+        val (oemDone, oemSkipped) = oemState
         OnboardingUiState(
             currentPage = page,
             isKeyboardEnabled = enabled,
             isKeyboardSelected = selected,
             isVaultSetUp = vaultSetUp,
             isOemBatteryPromptNeeded = needsOemBatteryPrompt,
+            isOemBatteryDone = oemDone,
+            isOemBatterySkipped = oemSkipped,
             oemName = displayOemName,
             isChecking = isChecking,
             isReplay = isReplay,
@@ -167,6 +186,14 @@ class OnboardingViewModel @Inject constructor(
 
     fun showInputMethodPicker() {
         keyboardStatusChecker.showInputMethodPicker()
+    }
+
+    fun markOemBatteryDone() {
+        _isOemBatteryDone.value = true
+    }
+
+    fun skipOemBatteryGuide() {
+        _isOemBatterySkipped.value = true
     }
 
     fun skipOnboarding(onFinished: () -> Unit) {
