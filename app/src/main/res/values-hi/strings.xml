@@ -381,19 +381,19 @@
     </plurals>
 
     <!-- Onboarding Flow -->
-    <string name="onboarding_welcome_title">Welcome to ClipVault</string>
-    <string name="onboarding_welcome_subtitle">Your ऑफ़लाइन क्लिपबोर्ड manager</string>
-    <string name="onboarding_value_history_title">Automatic क्लिपबोर्ड इतिहास</string>
-    <string name="onboarding_value_history_desc">Saves what you कॉपी while using ClipVault कीबोर्ड, neatly organized.</string>
-    <string name="onboarding_value_privacy_title">100% private &amp; ऑफ़लाइन</string>
-    <string name="onboarding_value_privacy_desc">Zero इंटरनेट अनुमति. Your कॉपी किया गया टेक्स्ट never leaves your डिवाइस.</string>
-    <string name="onboarding_value_search_title">Fast खोज &amp; फ़िल्टर</string>
-    <string name="onboarding_value_search_desc">Find any सहेजा गया क्लिप in milliseconds by keyword, date, or category.</string>
+    <string name="onboarding_welcome_title">आइए 3 आसान चरणों में ClipVault सेट अप करें</string>
+    <string name="onboarding_welcome_subtitle">सब कुछ आपके फोन पर ही रहता है — कोई इंटरनेट अनुमति नहीं।</string>
+    <string name="onboarding_value_history_title">1. ClipVault कीबोर्ड चालू करें</string>
+    <string name="onboarding_value_history_desc">आप जो कॉपी करते हैं उसे सहेजने की अनुमति देता है।</string>
+    <string name="onboarding_value_privacy_title">2. इसे सक्रिय कीबोर्ड चुनें</string>
+    <string name="onboarding_value_privacy_desc">Android 10+ बैकग्राउंड में क्लिपबोर्ड पढ़ना रोकता है; केवल सक्रिय कीबोर्ड ही कॉपी देख सकता है।</string>
+    <string name="onboarding_value_search_title">3. अपना वॉल्ट सुरक्षित करें (वैकल्पिक)</string>
+    <string name="onboarding_value_search_desc">पासवर्ड को पिन या फिंगरप्रिंट से लॉक करें — आप इसे बाद में भी सेट कर सकते हैं।</string>
     <string name="onboarding_action_get_started">Get started</string>
     <string name="onboarding_action_skip_setup">Skip setup</string>
 
     <string name="onboarding_enable_title">सक्षम करें कीबोर्ड</string>
-    <string name="onboarding_enable_desc">Starting in Android 10, apps can only read कॉपी किया गया टेक्स्ट when they are your सक्रिय कीबोर्ड.</string>
+    <string name="onboarding_enable_desc">Android 10+ बैकग्राउंड में क्लिपबोर्ड पढ़ना रोकता है; केवल सक्रिय कीबोर्ड ही कॉपी देख सकता है।</string>
     <string name="onboarding_step_a_title">Step 1: सक्षम करें ClipVault कीबोर्ड</string>
     <string name="onboarding_step_a_desc">Turn on ClipVault in सिस्टम language &amp; input सेटिंग्स.</string>
     <string name="onboarding_step_a_action">सक्षम करें</string>

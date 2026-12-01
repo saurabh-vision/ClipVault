@@ -197,6 +197,33 @@ internal fun EnableKeyboardPageContent(
 
     Spacer(modifier = Modifier.height(spacing.lg))
 
+    // Reassurance note BEFORE Enable Keyboard button
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(spacing.md),
+            verticalAlignment = Alignment.Top,
+        ) {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+            )
+            Spacer(modifier = Modifier.width(spacing.sm))
+            Text(
+                text = stringResource(R.string.onboarding_android_warning_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+
+    Spacer(modifier = Modifier.height(spacing.md))
+
     // Step A: Enable ClipVault Keyboard
     StepChecklistCard(
         title = stringResource(R.string.onboarding_step_a_title),
@@ -254,33 +281,6 @@ internal fun EnableKeyboardPageContent(
             isEnabled = true,
             onClick = onOpenBatterySettingsClick,
         )
-    }
-
-    Spacer(modifier = Modifier.height(spacing.md))
-
-    // Honest Android Security Warning Note
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        shape = RoundedCornerShape(12.dp),
-    ) {
-        Row(
-            modifier = Modifier.padding(spacing.md),
-            verticalAlignment = Alignment.Top,
-        ) {
-            Icon(
-                imageVector = Icons.Default.Info,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp),
-            )
-            Spacer(modifier = Modifier.width(spacing.sm))
-            Text(
-                text = stringResource(R.string.onboarding_android_warning_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
     }
 
     if (!isKeyboardSelected) {
@@ -364,10 +364,14 @@ internal fun StepChecklistCard(
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
+                            tint = Color(0xFF2E7D32),
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(spacing.xxs))
-                        Text(doneText)
+                        Text(
+                            text = doneText,
+                            color = Color(0xFF2E7D32),
+                        )
                     }
                 } else {
                     Button(
@@ -395,6 +399,8 @@ internal fun StepChecklistCard(
 @Composable
 internal fun AllSetPageContent(
     isKeyboardSelected: Boolean,
+    isVaultSetUp: Boolean = false,
+    onSetVaultLockClick: () -> Unit = {},
 ) {
     val spacing = ClipVaultTheme.spacing
 
@@ -413,6 +419,19 @@ internal fun AllSetPageContent(
     } else {
         InactiveKeyboardContent()
     }
+
+    Spacer(modifier = Modifier.height(spacing.md))
+
+    // Final optional Vault setup step (skippable, can be done later)
+    StepChecklistCard(
+        title = stringResource(R.string.onboarding_step_c_title),
+        description = stringResource(R.string.onboarding_step_c_desc),
+        actionText = stringResource(R.string.onboarding_step_c_action),
+        doneText = stringResource(R.string.onboarding_step_c_done),
+        isDone = isVaultSetUp,
+        isEnabled = true,
+        onClick = onSetVaultLockClick,
+    )
 
     Spacer(modifier = Modifier.height(spacing.md))
 }

@@ -381,19 +381,19 @@
     </plurals>
 
     <!-- Onboarding Flow -->
-    <string name="onboarding_welcome_title">Welcome to ClipVault</string>
-    <string name="onboarding_welcome_subtitle">Your offline clipboard manager</string>
-    <string name="onboarding_value_history_title">Automatic clipboard history</string>
-    <string name="onboarding_value_history_desc">Saves what you copy while using ClipVault Keyboard, neatly organized.</string>
-    <string name="onboarding_value_privacy_title">100% private &amp; offline</string>
-    <string name="onboarding_value_privacy_desc">Zero internet permission. Your copied text never leaves your device.</string>
-    <string name="onboarding_value_search_title">Fast search &amp; filters</string>
-    <string name="onboarding_value_search_desc">Find any saved clip in milliseconds by keyword, date, or category.</string>
+    <string name="onboarding_welcome_title">Let\'s set up ClipVault in 3 quick steps</string>
+    <string name="onboarding_welcome_subtitle">Everything stays on your phone — zero internet permission.</string>
+    <string name="onboarding_value_history_title">1. Enable ClipVault Keyboard</string>
+    <string name="onboarding_value_history_desc">Allows ClipVault to save what you copy.</string>
+    <string name="onboarding_value_privacy_title">2. Select it as active keyboard</string>
+    <string name="onboarding_value_privacy_desc">Android 10+ blocks background clipboard reading; only the active keyboard can see copies.</string>
+    <string name="onboarding_value_search_title">3. Protect your Vault (optional)</string>
+    <string name="onboarding_value_search_desc">Lock your saved passwords with a PIN or fingerprint — you can also set this up later.</string>
     <string name="onboarding_action_get_started">Get started</string>
     <string name="onboarding_action_skip_setup">Skip setup</string>
 
     <string name="onboarding_enable_title">Enable keyboard</string>
-    <string name="onboarding_enable_desc">Starting in Android 10, apps can only read copied text when they are your active keyboard.</string>
+    <string name="onboarding_enable_desc">Android 10+ blocks background clipboard reading; only the active keyboard can see copies.</string>
     <string name="onboarding_step_a_title">Step 1: Enable ClipVault Keyboard</string>
     <string name="onboarding_step_a_desc">Turn on ClipVault in system language &amp; input settings.</string>
     <string name="onboarding_step_a_action">Enable</string>
@@ -403,7 +403,7 @@
     <string name="onboarding_step_b_action">Select</string>
     <string name="onboarding_step_b_done">Selected</string>
     <string name="onboarding_step_b_disabled_hint">Complete Step 1 first to select the keyboard.</string>
-    <string name="onboarding_android_warning_note">Android displays a standard warning whenever you enable any keyboard. ClipVault has no internet permission, so it cannot transmit keystrokes or clipboard data anywhere.</string>
+    <string name="onboarding_android_warning_note">Android shows this warning for every keyboard. ClipVault has no internet permission and cannot send data anywhere.</string>
     <string name="onboarding_action_continue">Continue</string>
     <string name="onboarding_action_not_now">Not now</string>
     <string name="onboarding_skip_keyboard_disclaimer">Skipping keyboard setup means auto-save won\'t capture automatically, but you can still save clips using the Share sheet and manual add.</string>

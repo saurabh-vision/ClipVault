@@ -287,6 +287,8 @@ fun OnboardingScreen(
                         )
                         OnboardingUiState.PAGE_ALL_SET -> AllSetPageContent(
                             isKeyboardSelected = uiState.isKeyboardSelected,
+                            isVaultSetUp = uiState.isVaultSetUp,
+                            onSetVaultLockClick = onSetVaultLockClick,
                         )
                     }
                 }
