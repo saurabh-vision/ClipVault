@@ -1,16 +1,18 @@
 package com.clipvault.app.features.onboarding
 
+import android.app.StatusBarManager
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +30,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -49,8 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -58,15 +57,13 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clipvault.app.R
+import com.clipvault.app.service.ClipTileService
 import com.clipvault.app.ui.theme.ClipVaultTheme
 
 private const val MAX_CONTENT_WIDTH = 480
 
 /**
- * Stateful navigation route for the onboarding flow.
- *
- * Owns lifecycle-aware keyboard polling, system intent execution with OEM fallbacks,
- * back-press interception, and ViewModel binding.
+ * Stateful navigation route for the multi-step onboarding wizard.
  */
 @Composable
 fun OnboardingRoute(
@@ -79,24 +76,24 @@ fun OnboardingRoute(
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
+    val sampleText = stringResource(R.string.wizard_try_sample_sentence)
 
     LaunchedEffect(isReplay) {
         viewModel.initReplay(isReplay)
     }
 
-    // Lifecycle-aware observation and polling
-    DisposableEffect(lifecycleOwner, uiState.currentPage) {
+    DisposableEffect(lifecycleOwner, uiState.currentStep) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_RESUME -> {
                     viewModel.refreshKeyboardStatus()
-                    if (uiState.currentPage == OnboardingUiState.PAGE_ENABLE_KEYBOARD) {
+                    if (uiState.currentStep == WizardStepId.ENABLE_KEYBOARD ||
+                        uiState.currentStep == WizardStepId.SELECT_KEYBOARD
+                    ) {
                         viewModel.startPolling()
                     }
                 }
-                Lifecycle.Event.ON_PAUSE -> {
-                    viewModel.stopPolling()
-                }
+                Lifecycle.Event.ON_PAUSE -> viewModel.stopPolling()
                 else -> Unit
             }
         }
@@ -107,88 +104,65 @@ fun OnboardingRoute(
         }
     }
 
-    // Back button behavior:
-    // Page 2 or 1: Navigate to previous onboarding page.
-    // Page 0 during replay: Pop back to Settings.
-    // Page 0 first run: Do nothing (default system back exits the app).
     if (uiState.currentPage > 0) {
-        BackHandler {
-            viewModel.previousPage()
-        }
+        BackHandler { viewModel.previousPage() }
     } else if (isReplay) {
-        BackHandler {
-            onFinish()
-        }
+        BackHandler { onFinish() }
     }
 
     OnboardingScreen(
         uiState = uiState,
+        sampleText = sampleText,
         onNextPage = viewModel::nextPage,
         onPreviousPage = viewModel::previousPage,
         onPageSelected = viewModel::setPage,
-        onEnableKeyboardClick = {
-            try {
-                context.startActivity(viewModel.createInputMethodSettingsIntent())
-            } catch (_: ActivityNotFoundException) {
-                try {
-                    context.startActivity(Intent(Settings.ACTION_SETTINGS))
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.onboarding_oem_settings_fallback),
-                        Toast.LENGTH_SHORT,
-                    ).show()
-                } catch (_: Exception) {
-                    // Fail closed silently
-                }
-            }
-        },
-        onSelectKeyboardClick = {
-            viewModel.showInputMethodPicker()
+        onEnableKeyboardClick = { openInputMethodSettings(context, viewModel.createInputMethodSettingsIntent()) },
+        onSelectKeyboardClick = viewModel::showInputMethodPicker,
+        onAddTileClick = { requestAddQuickTile(context) { viewModel.confirmTileAdded() } },
+        onConfirmTileClick = viewModel::confirmTileAdded,
+        onCopySampleClick = {
+            copySampleToClipboard(context, sampleText)
+            viewModel.onTryItSampleCopied(sampleText)
         },
         onSetVaultLockClick = onSetVaultLockClick,
-        onOpenAutostartSettingsClick = {
-            openOemAutostartSettings(context)
-        },
-        onOpenBatterySettingsClick = {
-            openBatteryOptimizationSettings(context)
-        },
+        onOpenAutostartSettingsClick = { openOemAutostartSettings(context) },
+        onOpenBatterySettingsClick = { openBatteryOptimizationSettings(context) },
         onOemDoneClick = viewModel::markOemBatteryDone,
         onOemSkipClick = viewModel::skipOemBatteryGuide,
-        onSkipClick = {
-            viewModel.skipOnboarding(onFinish)
-        },
-        onFinishClick = {
-            viewModel.finishOnboarding(onFinish)
-        },
+        onSkipStepClick = viewModel::nextPage,
+        onSkipAllClick = { viewModel.skipOnboarding(onFinish) },
+        onFinishClick = { viewModel.finishOnboarding(onFinish) },
         modifier = modifier,
     )
 }
 
-/**
- * Stateless onboarding screen rendering the 3-step first-run flow via [HorizontalPager].
- */
 @Composable
 @Suppress("LongMethod", "LongParameterList")
 fun OnboardingScreen(
     uiState: OnboardingUiState,
+    sampleText: String = "",
     onNextPage: () -> Unit,
     onPreviousPage: () -> Unit,
     onPageSelected: (Int) -> Unit,
     onEnableKeyboardClick: () -> Unit,
     onSelectKeyboardClick: () -> Unit,
+    onAddTileClick: () -> Unit = {},
+    onConfirmTileClick: () -> Unit = {},
+    onCopySampleClick: () -> Unit = {},
     onSetVaultLockClick: () -> Unit = {},
     onOpenAutostartSettingsClick: () -> Unit = {},
     onOpenBatterySettingsClick: () -> Unit = {},
     onOemDoneClick: () -> Unit = {},
     onOemSkipClick: () -> Unit = {},
-    onSkipClick: () -> Unit,
+    onSkipStepClick: () -> Unit = onNextPage,
+    onSkipAllClick: () -> Unit = {},
     onFinishClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val spacing = ClipVaultTheme.spacing
     val pagerState = rememberPagerState(
         initialPage = uiState.currentPage,
-        pageCount = { OnboardingUiState.TOTAL_PAGES },
+        pageCount = { uiState.totalSteps },
     )
 
     LaunchedEffect(uiState.currentPage) {
@@ -196,12 +170,13 @@ fun OnboardingScreen(
             pagerState.animateScrollToPage(uiState.currentPage)
         }
     }
-
     LaunchedEffect(pagerState.currentPage) {
         if (pagerState.currentPage != uiState.currentPage) {
             onPageSelected(pagerState.currentPage)
         }
     }
+
+    val currentStep = uiState.steps.getOrElse(pagerState.currentPage) { WizardStepId.WELCOME }
 
     Scaffold(
         modifier = modifier
@@ -226,43 +201,80 @@ fun OnboardingScreen(
                     } else {
                         Spacer(modifier = Modifier.width(48.dp))
                     }
-
-                    if (pagerState.currentPage < OnboardingUiState.PAGE_ALL_SET) {
-                        TextButton(onClick = onSkipClick) {
+                    Text(
+                        text = stringResource(
+                            R.string.wizard_step_counter,
+                            pagerState.currentPage + 1,
+                            uiState.totalSteps,
+                        ),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (!currentStep.isRequired && currentStep != WizardStepId.DONE) {
+                        val onSkip = if (currentStep == WizardStepId.WELCOME) onSkipAllClick else onSkipStepClick
+                        TextButton(onClick = onSkip) {
                             Text(stringResource(R.string.onboarding_action_skip))
                         }
+                    } else {
+                        Spacer(modifier = Modifier.width(48.dp))
                     }
                 }
                 LinearProgressIndicator(
-                    progress = {
-                        (pagerState.currentPage + 1).toFloat() / OnboardingUiState.TOTAL_PAGES.toFloat()
-                    },
+                    progress = { (pagerState.currentPage + 1).toFloat() / uiState.totalSteps.toFloat() },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
         },
         bottomBar = {
-            OnboardingBottomBar(
-                currentPage = pagerState.currentPage,
-                isBothDone = uiState.isBothDone,
-                isReplay = uiState.isReplay,
-                onNextPage = onNextPage,
-                onSkipClick = onSkipClick,
-                onFinishClick = onFinishClick,
-            )
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 2.dp,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = MAX_CONTENT_WIDTH.dp)
+                        .padding(horizontal = spacing.lg, vertical = spacing.md),
+                ) {
+                    if (currentStep == WizardStepId.DONE) {
+                        Button(
+                            onClick = onFinishClick,
+                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                        ) {
+                            Text(
+                                text = if (uiState.isReplay) {
+                                    stringResource(R.string.onboarding_action_back_to_settings)
+                                } else {
+                                    stringResource(R.string.onboarding_action_open_app)
+                                },
+                            )
+                        }
+                    } else {
+                        Button(
+                            onClick = onNextPage,
+                            modifier = Modifier.fillMaxWidth().height(48.dp),
+                        ) {
+                            Text(
+                                text = if (currentStep == WizardStepId.WELCOME) {
+                                    stringResource(R.string.onboarding_action_get_started)
+                                } else {
+                                    stringResource(R.string.onboarding_action_continue)
+                                },
+                            )
+                        }
+                    }
+                }
+            }
         },
     ) { innerPadding ->
         HorizontalPager(
             state = pagerState,
             userScrollEnabled = false,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
         ) { page ->
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.TopCenter,
-            ) {
+            val step = uiState.steps.getOrElse(page) { WizardStepId.WELCOME }
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -271,29 +283,41 @@ fun OnboardingScreen(
                         .verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    when (page) {
-                        OnboardingUiState.PAGE_WELCOME -> WelcomePageContent()
-                        OnboardingUiState.PAGE_ENABLE_KEYBOARD -> EnableKeyboardPageContent(
+                    when (step) {
+                        WizardStepId.WELCOME -> WelcomeWizardStep()
+                        WizardStepId.ENABLE_KEYBOARD -> EnableKeyboardWizardStep(
+                            isKeyboardEnabled = uiState.isKeyboardEnabled,
+                            onEnableClick = onEnableKeyboardClick,
+                        )
+                        WizardStepId.SELECT_KEYBOARD -> SelectKeyboardWizardStep(
                             isKeyboardEnabled = uiState.isKeyboardEnabled,
                             isKeyboardSelected = uiState.isKeyboardSelected,
-                            isVaultSetUp = uiState.isVaultSetUp,
-                            isOemBatteryPromptNeeded = uiState.isOemBatteryPromptNeeded,
-                            isOemBatteryDone = uiState.isOemBatteryDone,
-                            isOemBatterySkipped = uiState.isOemBatterySkipped,
-                            oemName = uiState.oemName,
-                            onEnableClick = onEnableKeyboardClick,
                             onSelectClick = onSelectKeyboardClick,
-                            onSetVaultLockClick = onSetVaultLockClick,
-                            onOpenAutostartSettingsClick = onOpenAutostartSettingsClick,
-                            onOpenBatterySettingsClick = onOpenBatterySettingsClick,
-                            onOemDoneClick = onOemDoneClick,
-                            onOemSkipClick = onOemSkipClick,
                         )
-                        OnboardingUiState.PAGE_ALL_SET -> AllSetPageContent(
-                            isKeyboardSelected = uiState.isKeyboardSelected,
+                        WizardStepId.ADD_TILE -> AddTileWizardStep(
+                            isTileConfirmed = uiState.isTileConfirmed,
+                            onAddTileClick = onAddTileClick,
+                            onConfirmTileClick = onConfirmTileClick,
+                        )
+                        WizardStepId.TRY_IT_NOW -> TryItNowWizardStep(
+                            sampleText = sampleText,
+                            isTryItSaved = uiState.isTryItSaved,
+                            onCopySampleClick = onCopySampleClick,
+                            onTryLaterClick = onNextPage,
+                        )
+                        WizardStepId.OEM_BACKGROUND -> OemBatteryGuideCard(
+                            oemName = uiState.oemName.ifBlank { "Android" },
+                            isDone = uiState.isOemBatteryDone,
+                            onOpenAutostartClick = onOpenAutostartSettingsClick,
+                            onOpenBatteryClick = onOpenBatterySettingsClick,
+                            onDoneClick = onOemDoneClick,
+                            onSkipClick = onOemSkipClick,
+                        )
+                        WizardStepId.VAULT_SETUP -> VaultSetupWizardStep(
                             isVaultSetUp = uiState.isVaultSetUp,
                             onSetVaultLockClick = onSetVaultLockClick,
                         )
+                        WizardStepId.DONE -> DoneSummaryWizardStep(uiState = uiState)
                     }
                 }
             }
@@ -301,175 +325,62 @@ fun OnboardingScreen(
     }
 }
 
-@Composable
-@Suppress("LongParameterList")
-private fun OnboardingBottomBar(
-    currentPage: Int,
-    isBothDone: Boolean,
-    isReplay: Boolean,
-    onNextPage: () -> Unit,
-    onSkipClick: () -> Unit,
-    onFinishClick: () -> Unit,
-) {
-    val spacing = ClipVaultTheme.spacing
-
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 2.dp,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = MAX_CONTENT_WIDTH.dp)
-                .padding(horizontal = spacing.lg, vertical = spacing.md),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            // Page Indicator
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.semantics {
-                    contentDescription = "Page ${currentPage + 1} of ${OnboardingUiState.TOTAL_PAGES}"
-                },
-            ) {
-                repeat(OnboardingUiState.TOTAL_PAGES) { index ->
-                    val isSelected = currentPage == index
-                    val width by animateDpAsState(
-                        targetValue = if (isSelected) 24.dp else 8.dp,
-                        label = "dot_width",
-                    )
-                    val color by animateColorAsState(
-                        targetValue = if (isSelected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.outlineVariant
-                        },
-                        label = "dot_color",
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .height(8.dp)
-                            .width(width)
-                            .background(color = color, shape = CircleShape),
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(spacing.md))
-
-            // Navigation Buttons Row
-            when (currentPage) {
-                OnboardingUiState.PAGE_WELCOME -> {
-                    Button(
-                        onClick = onNextPage,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                    ) {
-                        Text(stringResource(R.string.onboarding_action_get_started))
-                    }
-
-                    Spacer(modifier = Modifier.height(spacing.xs))
-
-                    TextButton(
-                        onClick = onSkipClick,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                    ) {
-                        Text(stringResource(R.string.onboarding_action_skip_setup))
-                    }
-                }
-                OnboardingUiState.PAGE_ENABLE_KEYBOARD -> {
-                    if (isBothDone) {
-                        Button(
-                            onClick = onNextPage,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp),
-                        ) {
-                            Text(stringResource(R.string.onboarding_action_continue))
-                        }
-                    } else {
-                        TextButton(
-                            onClick = onNextPage,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(48.dp),
-                        ) {
-                            Text(stringResource(R.string.onboarding_action_not_now))
-                        }
-                    }
-                }
-                OnboardingUiState.PAGE_ALL_SET -> {
-                    Button(
-                        onClick = onFinishClick,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp),
-                    ) {
-                        Text(
-                            text = if (isReplay) {
-                                stringResource(R.string.onboarding_action_back_to_settings)
-                            } else {
-                                stringResource(R.string.onboarding_action_open_app)
-                            },
-                        )
-                    }
-                }
-            }
+private fun openInputMethodSettings(context: Context, intent: Intent) {
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        try {
+            context.startActivity(Intent(Settings.ACTION_SETTINGS))
+            Toast.makeText(
+                context,
+                context.getString(R.string.onboarding_oem_settings_fallback),
+                Toast.LENGTH_SHORT,
+            ).show()
+        } catch (_: Exception) {
+            // Fail closed silently
         }
     }
+}
+
+private fun requestAddQuickTile(context: Context, onAdded: () -> Unit) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        try {
+            val statusBarManager = context.getSystemService(StatusBarManager::class.java)
+            statusBarManager?.requestAddTileService(
+                ComponentName(context, ClipTileService::class.java),
+                context.getString(R.string.tile_clip_label),
+                Icon.createWithResource(context, R.drawable.ic_qs_clip),
+                context.mainExecutor,
+            ) { result ->
+                if (result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ||
+                    result == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED
+                ) {
+                    onAdded()
+                }
+            }
+            return
+        } catch (_: Exception) {
+            // Fallback to how-to toast below
+        }
+    }
+    Toast.makeText(context, context.getString(R.string.wizard_tile_howto), Toast.LENGTH_LONG).show()
+}
+
+private fun copySampleToClipboard(context: Context, sampleText: String) {
+    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return
+    cm.setPrimaryClip(ClipData.newPlainText("ClipVault sample", sampleText))
 }
 
 private fun openOemAutostartSettings(context: Context) {
     val oemIntents = listOf(
-        Intent().setComponent(
-            ComponentName(
-                "com.miui.securitycenter",
-                "com.miui.permcenter.autostart.AutoStartManagementActivity",
-            ),
-        ),
-        Intent().setComponent(
-            ComponentName(
-                "com.coloros.safecenter",
-                "com.coloros.safecenter.permission.startup.StartupAppListActivity",
-            ),
-        ),
-        Intent().setComponent(
-            ComponentName(
-                "com.oplus.safecenter",
-                "com.oplus.safecenter.permission.startup.StartupAppListActivity",
-            ),
-        ),
-        Intent().setComponent(
-            ComponentName(
-                "com.iqoo.secure",
-                "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity",
-            ),
-        ),
-        Intent().setComponent(
-            ComponentName(
-                "com.vivo.permissionmanager",
-                "com.vivo.permissionmanager.activity.BgStartUpManagerActivity",
-            ),
-        ),
-        Intent().setComponent(
-            ComponentName(
-                "com.huawei.systemmanager",
-                "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity",
-            ),
-        ),
-        Intent().setComponent(
-            ComponentName(
-                "com.samsung.android.lool",
-                "com.samsung.android.sm.battery.ui.BatteryActivity",
-            ),
-        ),
+        Intent().setComponent(ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")),
+        Intent().setComponent(ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity")),
+        Intent().setComponent(ComponentName("com.oplus.safecenter", "com.oplus.safecenter.permission.startup.StartupAppListActivity")),
+        Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity")),
+        Intent().setComponent(ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity")),
+        Intent().setComponent(ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity")),
+        Intent().setComponent(ComponentName("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity")),
     )
-
     for (intent in oemIntents) {
         try {
             context.startActivity(intent)
@@ -478,7 +389,6 @@ private fun openOemAutostartSettings(context: Context) {
             // Try next OEM component
         }
     }
-
     openAppDetailsFallback(context)
 }
 
@@ -487,7 +397,7 @@ private fun openBatteryOptimizationSettings(context: Context) {
         context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         return
     } catch (_: Exception) {
-        // Fallback to app details settings
+        // Fallback to app details
     }
     openAppDetailsFallback(context)
 }
@@ -499,11 +409,6 @@ private fun openAppDetailsFallback(context: Context) {
     try {
         context.startActivity(appDetailsIntent)
     } catch (_: Exception) {
-        try {
-            context.startActivity(Intent(Settings.ACTION_SETTINGS))
-        } catch (_: Exception) {
-            // Fail closed silently
-        }
+        runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
     }
 }
-

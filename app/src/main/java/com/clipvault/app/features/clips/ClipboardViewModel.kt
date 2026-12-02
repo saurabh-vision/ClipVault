@@ -1,6 +1,7 @@
 package com.clipvault.app.features.clips
 
 import android.content.Intent
+import android.os.Build
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,6 +10,7 @@ import com.clipvault.app.core.util.ContentHasher
 import com.clipvault.app.core.util.SearchQueryBuilder
 import com.clipvault.app.core.util.TimeProvider
 import com.clipvault.app.data.local.ClearDelay
+import com.clipvault.app.data.local.OnboardingPreferences
 import com.clipvault.app.data.local.RetentionPreferences
 import com.clipvault.app.data.local.SearchPreferences
 import com.clipvault.app.data.local.SecurityPreferences
@@ -22,6 +24,7 @@ import com.clipvault.app.features.folders.FolderRepository
 import com.clipvault.app.features.folders.FolderScope
 import com.clipvault.app.features.folders.FolderWithCount
 import com.clipvault.app.features.keyboard.KeyboardStatusChecker
+import com.clipvault.app.features.onboarding.SetupStatusDetector
 import com.clipvault.app.features.tools.LaunchResult
 import com.clipvault.app.features.tools.MergeConfig
 import com.clipvault.app.features.tools.MergeOrder
@@ -101,6 +104,7 @@ class ClipboardViewModel(
     private val clipboardHelper: ClipboardHelper? = null,
     private val keyboardStatusChecker: KeyboardStatusChecker? = null,
     private val vaultKeyManager: VaultKeyManager? = null,
+    private val onboardingPreferences: OnboardingPreferences? = null,
 ) : ViewModel() {
 
     @Inject
@@ -119,6 +123,7 @@ class ClipboardViewModel(
         clipboardHelper: ClipboardHelper,
         keyboardStatusChecker: KeyboardStatusChecker,
         vaultKeyManager: VaultKeyManager,
+        onboardingPreferences: OnboardingPreferences,
     ) : this(
         clipRepository = clipRepository,
         searchPreferences = searchPreferences,
@@ -135,6 +140,7 @@ class ClipboardViewModel(
         clipboardHelper = clipboardHelper,
         keyboardStatusChecker = keyboardStatusChecker,
         vaultKeyManager = vaultKeyManager,
+        onboardingPreferences = onboardingPreferences,
     )
 
     private val currentFilter = MutableStateFlow(ClipFilter.ALL)
@@ -341,12 +347,27 @@ class ClipboardViewModel(
     fun refreshSetupStatus() {
         val checker = keyboardStatusChecker
         val vault = vaultKeyManager
-        if (checker == null && vault == null) return
-        setupStatusState.value = SetupStatus(
-            isKeyboardEnabled = checker?.isEnabled() ?: true,
-            isKeyboardSelected = checker?.isSelected() ?: true,
-            isVaultSetUp = vault?.isVaultSetUp() ?: true,
-        )
+        if (checker == null && vault == null && onboardingPreferences == null) return
+        viewModelScope.launch {
+            val prefs = onboardingPreferences?.onboardingStateFlow?.first()
+            val manufacturer = Build.MANUFACTURER.orEmpty()
+            setupStatusState.value = SetupStatus(
+                isKeyboardEnabled = checker?.isEnabled() ?: true,
+                isKeyboardSelected = checker?.isSelected() ?: true,
+                isVaultSetUp = vault?.isVaultSetUp() ?: true,
+                isTileConfirmed = prefs?.tileConfirmed ?: false,
+                isOemDevice = SetupStatusDetector.isAggressiveBatteryOem(manufacturer),
+                isOemTipDismissed = prefs?.oemTipDismissed ?: true,
+                oemName = SetupStatusDetector.formatOemName(manufacturer),
+            )
+        }
+    }
+
+    fun dismissOemTip() {
+        setupStatusState.update { it.copy(isOemTipDismissed = true) }
+        viewModelScope.launch {
+            onboardingPreferences?.setOemTipDismissed(true)
+        }
     }
 
     fun createInputMethodSettingsIntent(): Intent? =

@@ -124,9 +124,13 @@ data class SetupStatus(
     val isKeyboardEnabled: Boolean = true,
     val isKeyboardSelected: Boolean = true,
     val isVaultSetUp: Boolean = true,
+    val isTileConfirmed: Boolean = false,
+    val isOemDevice: Boolean = false,
+    val isOemTipDismissed: Boolean = true,
+    val oemName: String = "",
 ) {
     val isComplete: Boolean
-        get() = isKeyboardEnabled && isKeyboardSelected && isVaultSetUp
+        get() = (isKeyboardEnabled && isKeyboardSelected) || isTileConfirmed
 }
 
 /**

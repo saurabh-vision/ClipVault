@@ -25,6 +25,8 @@ import javax.inject.Singleton
 data class OnboardingState(
     val completed: Boolean = false,
     val version: Int = DEFAULT_ONBOARDING_VERSION,
+    val tileConfirmed: Boolean = false,
+    val oemTipDismissed: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_ONBOARDING_VERSION: Int = 1
@@ -38,6 +40,8 @@ interface OnboardingPreferences {
     val onboardingStateFlow: Flow<OnboardingState>
     suspend fun setOnboardingCompleted(completed: Boolean)
     suspend fun setOnboardingVersion(version: Int)
+    suspend fun setTileConfirmed(confirmed: Boolean) {}
+    suspend fun setOemTipDismissed(dismissed: Boolean) {}
 
     companion object {
         const val CURRENT_ONBOARDING_VERSION: Int = 1
@@ -69,9 +73,13 @@ class OnboardingPreferencesDataStore @Inject constructor(
         .map { preferences ->
             val completed = preferences[KEY_ONBOARDING_COMPLETED] ?: false
             val version = preferences[KEY_ONBOARDING_VERSION] ?: OnboardingState.DEFAULT_ONBOARDING_VERSION
+            val tileConfirmed = preferences[KEY_TILE_CONFIRMED] ?: false
+            val oemTipDismissed = preferences[KEY_OEM_TIP_DISMISSED] ?: false
             OnboardingState(
                 completed = completed,
                 version = version,
+                tileConfirmed = tileConfirmed,
+                oemTipDismissed = oemTipDismissed,
             )
         }
 
@@ -87,8 +95,22 @@ class OnboardingPreferencesDataStore @Inject constructor(
         }
     }
 
+    override suspend fun setTileConfirmed(confirmed: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_TILE_CONFIRMED] = confirmed
+        }
+    }
+
+    override suspend fun setOemTipDismissed(dismissed: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_OEM_TIP_DISMISSED] = dismissed
+        }
+    }
+
     companion object {
         val KEY_ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val KEY_ONBOARDING_VERSION = intPreferencesKey("onboarding_version")
+        val KEY_TILE_CONFIRMED = booleanPreferencesKey("onboarding_tile_confirmed")
+        val KEY_OEM_TIP_DISMISSED = booleanPreferencesKey("onboarding_oem_tip_dismissed")
     }
 }

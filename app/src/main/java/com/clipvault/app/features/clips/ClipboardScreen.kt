@@ -2,7 +2,9 @@ package com.clipvault.app.features.clips
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.provider.Settings
+import com.clipvault.app.features.onboarding.SetupStatusDetector
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -385,6 +387,17 @@ fun ClipboardRoute(
         },
         orderedSelectedClips = viewModel.orderedSelectedClips(),
         onNavigateToScan = onNavigateToScan,
+        onDismissOemTip = viewModel::dismissOemTip,
+        onOpenBatterySettingsClick = {
+            val appDetails = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.fromParts("package", context.packageName, null)
+            }
+            try {
+                context.startActivity(appDetails)
+            } catch (_: Exception) {
+                runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS)) }
+            }
+        },
         onFixSetupClick = {
             val status = uiState.setupStatus
             when {
@@ -459,6 +472,8 @@ fun ClipboardScreen(
     nowMillis: Long = remember { System.currentTimeMillis() },
     onNavigateToScan: () -> Unit = {},
     onFixSetupClick: () -> Unit = {},
+    onOpenBatterySettingsClick: () -> Unit = {},
+    onDismissOemTip: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState()
@@ -613,14 +628,22 @@ fun ClipboardScreen(
                 )
             }
 
-            // Setup status card if keyboard is not enabled or not selected (non-dismissible)
-            val isKeyboardIncomplete =
-                !uiState.setupStatus.isKeyboardEnabled || !uiState.setupStatus.isKeyboardSelected
-            if (isKeyboardIncomplete && !isTrashView && !isSearchActive) {
+            // Persistent Setup status card while keyboard is not enabled/selected AND tile not confirmed
+            if (SetupStatusDetector.shouldShowSetupCard(uiState.setupStatus) && !isTrashView && !isSearchActive) {
                 SetupStatusCard(
                     setupStatus = uiState.setupStatus,
                     onFixClick = onFixSetupClick,
                     onDismiss = null,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                )
+            }
+
+            // Separate dismissible OEM battery tip card
+            if (SetupStatusDetector.shouldShowOemCard(uiState.setupStatus) && !isTrashView && !isSearchActive) {
+                OemBatteryTipCard(
+                    oemName = uiState.setupStatus.oemName.ifBlank { "Android" },
+                    onOpenSettingsClick = onOpenBatterySettingsClick,
+                    onDismiss = onDismissOemTip,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                 )
             }
@@ -1206,6 +1229,58 @@ private fun SetupStatusCard(
                 modifier = Modifier.align(Alignment.End),
             ) {
                 Text(stringResource(actionRes))
+            }
+        }
+    }
+}
+
+@Composable
+private fun OemBatteryTipCard(
+    oemName: String,
+    onOpenSettingsClick: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(R.string.onboarding_oem_title, oemName),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.size(28.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.cd_dismiss),
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.onboarding_oem_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            TextButton(
+                onClick = onOpenSettingsClick,
+                modifier = Modifier.align(Alignment.End),
+            ) {
+                Text(stringResource(R.string.onboarding_oem_action))
             }
         }
     }

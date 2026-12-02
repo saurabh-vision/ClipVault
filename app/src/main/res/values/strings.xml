@@ -429,8 +429,25 @@
     <string name="onboarding_action_open_app">Open ClipVault</string>
     <string name="onboarding_action_back_to_settings">Back to Settings</string>
 
-    <string name="settings_replay_onboarding_title">Replay setup guide</string>
-    <string name="settings_replay_onboarding_desc">Review the welcome guide and keyboard configuration steps</string>
+    <string name="settings_replay_onboarding_title">Run setup again</string>
+    <string name="settings_replay_onboarding_desc">Review the setup wizard and keyboard configuration steps</string>
+    <string name="wizard_step_counter">Step %1$d of %2$d</string>
+    <string name="wizard_welcome_title">Set up ClipVault in about 2 minutes</string>
+    <string name="wizard_welcome_body">Copy text anywhere, ClipVault saves it on your phone, and you can paste it anytime from the keyboard. Zero internet permission — nothing ever leaves your device.</string>
+    <string name="wizard_tile_title">Add Quick Settings tile</string>
+    <string name="wizard_tile_desc">Works with any keyboard! Tap the tile anytime to save what you just copied.</string>
+    <string name="wizard_tile_card_title">Quick Settings Tile (optional)</string>
+    <string name="wizard_tile_howto">Swipe down from the top of your screen, tap Edit, and drag \"ClipVault\" into your Quick Settings.</string>
+    <string name="wizard_tile_action">Add tile</string>
+    <string name="wizard_tile_done">Added</string>
+    <string name="wizard_tile_confirm_manual">I added it</string>
+    <string name="wizard_try_title">Try it now</string>
+    <string name="wizard_try_desc">Tap Copy below and watch ClipVault save it automatically (or tap your Quick Settings tile).</string>
+    <string name="wizard_try_sample_sentence">ClipVault keeps my clipboard offline and private.</string>
+    <string name="wizard_try_copy_action">Copy sample text</string>
+    <string name="wizard_try_saved_success">Saved! It is now in your Clips</string>
+    <string name="wizard_try_later">I\'ll try later</string>
+    <string name="wizard_vault_no_recovery_warning">Important: ClipVault has no servers and no password recovery. If you forget your master password, saved vault items cannot be recovered.</string>
     <string name="cd_onboarding_page_indicator">Page %1$d of %2$d</string>
     <string name="cd_onboarding_step_pending">Pending</string>
     <string name="cd_onboarding_step_done">Completed</string>

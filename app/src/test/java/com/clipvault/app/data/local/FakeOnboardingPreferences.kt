@@ -19,5 +19,13 @@ class FakeOnboardingPreferences(
     override suspend fun setOnboardingVersion(version: Int) {
         _stateFlow.update { it.copy(version = version) }
     }
+
+    override suspend fun setTileConfirmed(confirmed: Boolean) {
+        _stateFlow.update { it.copy(tileConfirmed = confirmed) }
+    }
+
+    override suspend fun setOemTipDismissed(dismissed: Boolean) {
+        _stateFlow.update { it.copy(oemTipDismissed = dismissed) }
+    }
 }
 

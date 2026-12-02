@@ -429,8 +429,25 @@
     <string name="onboarding_action_open_app">Open ClipVault</string>
     <string name="onboarding_action_back_to_settings">Back to सेटिंग्स</string>
 
-    <string name="settings_replay_onboarding_title">Replay setup guide</string>
-    <string name="settings_replay_onboarding_desc">Review the welcome guide and कीबोर्ड configuration steps</string>
+    <string name="settings_replay_onboarding_title">सेटअप फिर से चलाएं</string>
+    <string name="settings_replay_onboarding_desc">सेटअप विज़ार्ड और कीबोर्ड चरण दोबारा देखें</string>
+    <string name="wizard_step_counter">चरण %1$d / %2$d</string>
+    <string name="wizard_welcome_title">लगभग 2 मिनट में ClipVault सेट अप करें</string>
+    <string name="wizard_welcome_body">कहीं भी टेक्स्ट कॉपी करें, ClipVault उसे आपके फोन पर सहेजता है, और आप कीबोर्ड से कभी भी पेस्ट कर सकते हैं। कोई इंटरनेट अनुमति नहीं — डेटा फोन से बाहर नहीं जाता।</string>
+    <string name="wizard_tile_title">Quick Settings टाइल जोड़ें</string>
+    <string name="wizard_tile_desc">किसी भी कीबोर्ड के साथ काम करता है! कॉपी किया टेक्स्ट सहेजने के लिए टाइल पर टैप करें।</string>
+    <string name="wizard_tile_card_title">Quick Settings टाइल (वैकल्पिक)</string>
+    <string name="wizard_tile_howto">स्क्रीन के ऊपर से नीचे स्वाइप करें, Edit दबाएं, और \"ClipVault\" को Quick Settings में खींचें।</string>
+    <string name="wizard_tile_action">टाइल जोड़ें</string>
+    <string name="wizard_tile_done">जुड़ गया</string>
+    <string name="wizard_tile_confirm_manual">मैंने जोड़ दिया</string>
+    <string name="wizard_try_title">अभी आज़माएं</string>
+    <string name="wizard_try_desc">नीचे कॉपी टैप करें और देखें कि ClipVault इसे कैसे सहेजता है (या Quick Settings टाइल टैप करें)।</string>
+    <string name="wizard_try_sample_sentence">ClipVault मेरा क्लिपबोर्ड ऑफ़लाइन और सुरक्षित रखता है।</string>
+    <string name="wizard_try_copy_action">सैंपल टेक्स्ट कॉपी करें</string>
+    <string name="wizard_try_saved_success">सहेजा गया! यह अब आपके क्लिप्स में है</string>
+    <string name="wizard_try_later">मैं बाद में आज़माऊंगा</string>
+    <string name="wizard_vault_no_recovery_warning">महत्वपूर्ण: ClipVault में कोई सर्वर या पासवर्ड रिकवरी नहीं है। यदि आप अपना मास्टर पासवर्ड भूल जाते हैं, तो सहेजा गया डेटा वापस नहीं मिल सकता।</string>
     <string name="cd_onboarding_page_indicator">Page %1$d of %2$d</string>
     <string name="cd_onboarding_step_pending">Pending</string>
     <string name="cd_onboarding_step_done">Completed</string>

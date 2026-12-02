@@ -71,23 +71,23 @@ class OnboardingViewModelTest {
         val viewModel = createViewModel()
 
         viewModel.uiState.test {
-            assertEquals(0, awaitItem().currentPage)
+            val initial = awaitItem()
+            assertEquals(0, initial.currentPage)
+            val maxPage = initial.totalSteps - 1
 
-            viewModel.nextPage()
-            assertEquals(1, awaitItem().currentPage)
-
-            viewModel.nextPage()
-            assertEquals(2, awaitItem().currentPage)
+            for (expected in 1..maxPage) {
+                viewModel.nextPage()
+                assertEquals(expected, awaitItem().currentPage)
+            }
 
             // Clamps at max page
             viewModel.nextPage()
             expectNoEvents()
 
-            viewModel.previousPage()
-            assertEquals(1, awaitItem().currentPage)
-
-            viewModel.previousPage()
-            assertEquals(0, awaitItem().currentPage)
+            for (expected in (maxPage - 1) downTo 0) {
+                viewModel.previousPage()
+                assertEquals(expected, awaitItem().currentPage)
+            }
 
             // Clamps at min page
             viewModel.previousPage()

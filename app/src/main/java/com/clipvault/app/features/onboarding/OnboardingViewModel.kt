@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clipvault.app.data.local.OnboardingPreferences
 import com.clipvault.app.di.IoDispatcher
+import com.clipvault.app.features.clips.ClipRepository
 import com.clipvault.app.features.keyboard.KeyboardStatusChecker
 import com.clipvault.app.features.keyboard.KeyboardStatusObserver
 import com.clipvault.app.security.VaultKeyManager
@@ -18,16 +19,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.util.Locale
 import javax.inject.Inject
 
 /**
- * ViewModel governing the 3-step first-run onboarding sequence.
- *
- * Preserves the active page index across process death and configuration changes via [SavedStateHandle].
- * Owns lifecycle-aware polling for keyboard enablement without leaky composable side effects.
+ * ViewModel governing the multi-step beginner onboarding wizard.
  */
 @HiltViewModel
 @Suppress("TooManyFunctions")
@@ -38,6 +37,7 @@ class OnboardingViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val vaultKeyManager: VaultKeyManager? = null,
+    private val clipRepository: ClipRepository? = null,
 ) : ViewModel() {
 
     constructor(
@@ -53,59 +53,78 @@ class OnboardingViewModel @Inject constructor(
         savedStateHandle = savedStateHandle,
         ioDispatcher = ioDispatcher,
         vaultKeyManager = null,
+        clipRepository = null,
     )
 
-    private val initialPage = savedStateHandle.get<Int>(KEY_CURRENT_PAGE) ?: OnboardingUiState.PAGE_WELCOME
+    private val oemManufacturer: String = Build.MANUFACTURER.orEmpty()
+    private val needsOemBatteryPrompt: Boolean = SetupStatusDetector.isAggressiveBatteryOem(oemManufacturer)
+    private val displayOemName: String = SetupStatusDetector.formatOemName(oemManufacturer)
+    private val wizardSteps: List<WizardStepId> = SetupStatusDetector.buildWizardSteps(needsOemBatteryPrompt)
 
-    private val pageFlow: StateFlow<Int> = savedStateHandle.getStateFlow(
-        key = KEY_CURRENT_PAGE,
-        initialValue = initialPage,
-    )
+    private val initialPage = savedStateHandle.get<Int>(KEY_CURRENT_PAGE) ?: 0
+    private val pageFlow: StateFlow<Int> = savedStateHandle.getStateFlow(KEY_CURRENT_PAGE, initialPage)
 
-    private val _keyboardStatus = MutableStateFlow(
-        Pair(first = false, second = false),
-    )
+    private val _keyboardStatus = MutableStateFlow(Pair(first = false, second = false))
     private val _isVaultSetUp = MutableStateFlow(false)
-
     private val _isChecking = MutableStateFlow(false)
     private val _isReplay = MutableStateFlow(false)
     private val _isOemBatteryDone = MutableStateFlow(false)
     private val _isOemBatterySkipped = MutableStateFlow(false)
+    private val _tryItSampleTarget = MutableStateFlow<String?>(null)
 
     private var pollingJob: Job? = null
 
-    private val oemManufacturer: String = Build.MANUFACTURER.orEmpty()
-    private val needsOemBatteryPrompt: Boolean = isAggressiveBatteryOem(oemManufacturer)
-    private val displayOemName: String = oemManufacturer.replaceFirstChar {
-        if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
+    private val tryItSavedFlow = combine(
+        clipRepository?.observeActive() ?: flowOf(emptyList()),
+        _tryItSampleTarget,
+    ) { clips, sampleTarget ->
+        if (sampleTarget == null) {
+            false
+        } else {
+            clips.any { it.content.trim() == sampleTarget.trim() }
+        }
     }
 
-    private val statusTripleFlow = combine(
+    private val statusBundleFlow = combine(
         _keyboardStatus,
         _isVaultSetUp,
         _isChecking,
-    ) { keyboard, vaultSetUp, isChecking ->
-        Triple(keyboard, vaultSetUp, isChecking)
+        tryItSavedFlow,
+    ) { keyboard, vaultSetUp, isChecking, tryItSaved ->
+        listOf(keyboard.first, keyboard.second, vaultSetUp, isChecking, tryItSaved)
     }
 
-    private val oemBatteryStateFlow = combine(_isOemBatteryDone, _isOemBatterySkipped) { done, skipped ->
-        done to skipped
+    private val prefsAndOemFlow = combine(
+        onboardingPreferences.onboardingStateFlow,
+        _isReplay,
+        _isOemBatteryDone,
+        _isOemBatterySkipped,
+    ) { prefState, isReplay, oemDone, oemSkipped ->
+        listOf(prefState.tileConfirmed, isReplay, oemDone, oemSkipped)
     }
 
     val uiState: StateFlow<OnboardingUiState> = combine(
         pageFlow,
-        statusTripleFlow,
-        _isReplay,
-        oemBatteryStateFlow,
-    ) { page, statusTriple, isReplay, oemState ->
-        val (enabled, selected) = statusTriple.first
-        val vaultSetUp = statusTriple.second
-        val isChecking = statusTriple.third
-        val (oemDone, oemSkipped) = oemState
+        statusBundleFlow,
+        prefsAndOemFlow,
+    ) { page, statusList, prefsList ->
+        val enabled = statusList[0]
+        val selected = statusList[1]
+        val vaultSetUp = statusList[2]
+        val isChecking = statusList[3]
+        val tryItSaved = statusList[4]
+        val tileConfirmed = prefsList[0]
+        val isReplay = prefsList[1]
+        val oemDone = prefsList[2]
+        val oemSkipped = prefsList[3]
+
         OnboardingUiState(
-            currentPage = page,
+            currentPage = page.coerceIn(0, wizardSteps.lastIndex),
+            steps = wizardSteps,
             isKeyboardEnabled = enabled,
             isKeyboardSelected = selected,
+            isTileConfirmed = tileConfirmed,
+            isTryItSaved = tryItSaved,
             isVaultSetUp = vaultSetUp,
             isOemBatteryPromptNeeded = needsOemBatteryPrompt,
             isOemBatteryDone = oemDone,
@@ -114,16 +133,16 @@ class OnboardingViewModel @Inject constructor(
             isChecking = isChecking,
             isReplay = isReplay,
         )
-    }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
-            initialValue = OnboardingUiState(
-                currentPage = initialPage,
-                isOemBatteryPromptNeeded = needsOemBatteryPrompt,
-                oemName = displayOemName,
-            ),
-        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
+        initialValue = OnboardingUiState(
+            currentPage = initialPage.coerceIn(0, wizardSteps.lastIndex),
+            steps = wizardSteps,
+            isOemBatteryPromptNeeded = needsOemBatteryPrompt,
+            oemName = displayOemName,
+        ),
+    )
 
     init {
         refreshKeyboardStatus()
@@ -131,23 +150,39 @@ class OnboardingViewModel @Inject constructor(
 
     fun initReplay(isReplay: Boolean) {
         _isReplay.value = isReplay
+        if (!isReplay && !savedStateHandle.contains(KEY_CURRENT_PAGE)) {
+            viewModelScope.launch(ioDispatcher) {
+                val enabled = keyboardStatusChecker.isEnabled()
+                val selected = keyboardStatusChecker.isSelected()
+                _keyboardStatus.value = Pair(enabled, selected)
+                if (enabled && !selected) {
+                    val resumeIdx = SetupStatusDetector.firstIncompleteRequiredStepIndex(
+                        steps = wizardSteps,
+                        isKeyboardEnabled = true,
+                        isKeyboardSelected = false,
+                    )
+                    setPage(resumeIdx)
+                }
+            }
+        }
     }
 
     fun setPage(page: Int) {
-        val clamped = page.coerceIn(OnboardingUiState.PAGE_WELCOME, OnboardingUiState.PAGE_ALL_SET)
+        val clamped = page.coerceIn(0, wizardSteps.lastIndex)
         savedStateHandle[KEY_CURRENT_PAGE] = clamped
-        if (clamped != OnboardingUiState.PAGE_ENABLE_KEYBOARD) {
+        val step = wizardSteps[clamped]
+        if (step != WizardStepId.ENABLE_KEYBOARD && step != WizardStepId.SELECT_KEYBOARD) {
             stopPolling()
         }
     }
 
     fun nextPage() {
-        val next = (pageFlow.value + 1).coerceAtMost(OnboardingUiState.PAGE_ALL_SET)
+        val next = (pageFlow.value + 1).coerceAtMost(wizardSteps.lastIndex)
         setPage(next)
     }
 
     fun previousPage() {
-        val prev = (pageFlow.value - 1).coerceAtLeast(OnboardingUiState.PAGE_WELCOME)
+        val prev = (pageFlow.value - 1).coerceAtLeast(0)
         setPage(prev)
     }
 
@@ -167,7 +202,6 @@ class OnboardingViewModel @Inject constructor(
 
     fun startPolling(pollIntervalMillis: Long = KeyboardStatusObserver.DEFAULT_POLL_INTERVAL_MILLIS) {
         if (pollingJob?.isActive == true) return
-
         pollingJob = viewModelScope.launch(ioDispatcher) {
             keyboardStatusObserver.observeStatus(pollIntervalMillis).collect { status ->
                 _keyboardStatus.value = Pair(status.isEnabled, status.isSelected)
@@ -180,12 +214,20 @@ class OnboardingViewModel @Inject constructor(
         pollingJob = null
     }
 
-    fun createInputMethodSettingsIntent(): Intent {
-        return keyboardStatusChecker.createInputMethodSettingsIntent()
-    }
+    fun createInputMethodSettingsIntent(): Intent = keyboardStatusChecker.createInputMethodSettingsIntent()
 
     fun showInputMethodPicker() {
         keyboardStatusChecker.showInputMethodPicker()
+    }
+
+    fun confirmTileAdded() {
+        viewModelScope.launch {
+            onboardingPreferences.setTileConfirmed(true)
+        }
+    }
+
+    fun onTryItSampleCopied(sampleText: String) {
+        _tryItSampleTarget.value = sampleText
     }
 
     fun markOemBatteryDone() {
@@ -194,6 +236,7 @@ class OnboardingViewModel @Inject constructor(
 
     fun skipOemBatteryGuide() {
         _isOemBatterySkipped.value = true
+        nextPage()
     }
 
     fun skipOnboarding(onFinished: () -> Unit) {
@@ -224,24 +267,5 @@ class OnboardingViewModel @Inject constructor(
     companion object {
         const val KEY_CURRENT_PAGE = "onboarding_current_page"
         private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5_000L
-
-        private val AGGRESSIVE_BATTERY_OEMS = setOf(
-            "xiaomi",
-            "redmi",
-            "poco",
-            "oppo",
-            "realme",
-            "vivo",
-            "oneplus",
-            "huawei",
-            "honor",
-            "samsung",
-        )
-
-        internal fun isAggressiveBatteryOem(manufacturer: String): Boolean {
-            val normalized = manufacturer.trim().lowercase(Locale.ROOT)
-            return AGGRESSIVE_BATTERY_OEMS.any { normalized.contains(it) }
-        }
     }
 }
-
