@@ -458,6 +458,14 @@
     <string name="notif_quick_save_action">कॉपी किया टेक्स्ट सहेजें</string>
     <string name="settings_ongoing_notif_title">क्विक-सेव नोटिफिकेशन</string>
     <string name="settings_ongoing_notif_desc">किसी भी कीबोर्ड के साथ कॉपी किया टेक्स्ट सहेजने के लिए नोटिफिकेशन दिखाएं</string>
+    <string name="emoji_cat_recent">हाल ही के</string>
+    <string name="emoji_cat_smileys">इमोजी</string>
+    <string name="emoji_cat_gestures">इशारे</string>
+    <string name="emoji_cat_hearts">दिल</string>
+    <string name="emoji_cat_objects">वस्तुएं</string>
+    <string name="emoji_back_abc">ABC</string>
+    <string name="settings_keyboard_sound_title">की-प्रेस ध्वनि</string>
+    <string name="settings_keyboard_sound_desc">टाइप करते समय हल्की क्लिक ध्वनि बजाएं</string>
     <string name="setup_status_vault_lock">पासवर्ड और निजी नोट्स सुरक्षित रखने के लिए वॉल्ट लॉक सेट करें।</string>
     <string name="setup_status_fix_now">अभी ठीक करें</string>
     <string name="setup_status_fix_enable">अभी ठीक करें</string>

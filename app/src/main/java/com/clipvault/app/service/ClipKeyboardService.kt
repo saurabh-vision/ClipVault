@@ -146,8 +146,16 @@ class ClipKeyboardService : InputMethodService() {
                                     currentInputConnection?.getCursorCapsMode(reqModes) ?: 0
                                 }
                             },
+                            onBackspaceWord = {
+                                keyboardViewModel.onBackspace {
+                                    inputActions.deleteWordBackward()
+                                }
+                            },
                             onEnter = {
-                                inputActions.sendEnter(uiState.inputContext.imeAction)
+                                inputActions.sendEnter(
+                                    imeAction = uiState.inputContext.imeAction,
+                                    isMultiline = uiState.inputContext.isMultiline,
+                                )
                             },
                             onSpace = {
                                 keyboardViewModel.onSpace(

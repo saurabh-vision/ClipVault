@@ -308,6 +308,12 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setKeyboardSound(enabled: Boolean) {
+        viewModelScope.launch {
+            keyboardPreferences.setSoundEnabled(enabled)
+        }
+    }
+
     fun setKeyPreviewsEnabled(enabled: Boolean) {
         viewModelScope.launch {
             keyboardPreferences.setKeyPreviewsEnabled(enabled)

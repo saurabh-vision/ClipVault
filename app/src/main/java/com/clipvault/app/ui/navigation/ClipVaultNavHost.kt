@@ -201,6 +201,7 @@ fun ClipVaultNavHost(
                 cleanupResultFlow = settingsViewModel.cleanupResult,
                 onKeyboardModeChange = settingsViewModel::setKeyboardMode,
                 onKeyboardHapticsChange = settingsViewModel::setKeyboardHaptics,
+                onKeyboardSoundChange = settingsViewModel::setKeyboardSound,
                 onKeyPreviewsChange = settingsViewModel::setKeyPreviewsEnabled,
                 onAutoCapitalizeChange = settingsViewModel::setAutoCapitalizeEnabled,
                 onNumberRowChange = settingsViewModel::setNumberRowEnabled,

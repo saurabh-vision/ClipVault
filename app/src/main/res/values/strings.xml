@@ -458,6 +458,14 @@
     <string name="notif_quick_save_action">Save copied text</string>
     <string name="settings_ongoing_notif_title">Quick-save notification</string>
     <string name="settings_ongoing_notif_desc">Show an ongoing notification to save copied text with any keyboard</string>
+    <string name="emoji_cat_recent">Recent</string>
+    <string name="emoji_cat_smileys">Smileys</string>
+    <string name="emoji_cat_gestures">Gestures</string>
+    <string name="emoji_cat_hearts">Hearts</string>
+    <string name="emoji_cat_objects">Objects</string>
+    <string name="emoji_back_abc">ABC</string>
+    <string name="settings_keyboard_sound_title">Key-press sound</string>
+    <string name="settings_keyboard_sound_desc">Play a subtle click sound when typing</string>
     <string name="setup_status_vault_lock">Set a vault lock to safely store passwords and private notes.</string>
     <string name="setup_status_fix_now">Fix now</string>
     <string name="setup_status_fix_enable">Fix now</string>

@@ -24,7 +24,8 @@ import java.util.Locale
 interface InputActions {
     fun commitText(text: CharSequence)
     fun deleteBackward()
-    fun sendEnter(imeAction: Int = EditorInfo.IME_ACTION_NONE)
+    fun deleteWordBackward() {}
+    fun sendEnter(imeAction: Int = EditorInfo.IME_ACTION_NONE, isMultiline: Boolean = false)
     fun sendSpace()
 }
 
@@ -54,12 +55,20 @@ class DefaultInputActions(
         }
     }
 
-    override fun sendEnter(imeAction: Int) {
+    override fun deleteWordBackward() {
+        val ic = inputConnectionProvider() ?: return
+        // Ctrl+Backspace deletes the preceding word without calling getTextBeforeCursor().
+        val now = android.os.SystemClock.uptimeMillis()
+        ic.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL, 0, KeyEvent.META_CTRL_ON))
+        ic.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL, 0, KeyEvent.META_CTRL_ON))
+    }
+
+    override fun sendEnter(imeAction: Int, isMultiline: Boolean) {
         val ic = inputConnectionProvider() ?: return
         val hasValidAction = imeAction != EditorInfo.IME_ACTION_NONE &&
             imeAction != EditorInfo.IME_ACTION_UNSPECIFIED
 
-        if (hasValidAction) {
+        if (hasValidAction && !isMultiline) {
             ic.performEditorAction(imeAction)
         } else {
             if (keyEventSender != null) {
@@ -166,10 +175,16 @@ class BackspaceRepeatHelper(
     private val dispatcher: CoroutineDispatcher = Dispatchers.Main,
     private val initialDelayMillis: Long = INITIAL_DELAY_MILLIS,
     private val repeatIntervalMillis: Long = REPEAT_INTERVAL_MILLIS,
+    private val fastIntervalMillis: Long = FAST_INTERVAL_MILLIS,
+    private val wordIntervalMillis: Long = WORD_INTERVAL_MILLIS,
 ) {
     companion object {
         const val INITIAL_DELAY_MILLIS: Long = 400L
-        const val REPEAT_INTERVAL_MILLIS: Long = 50L
+        const val REPEAT_INTERVAL_MILLIS: Long = 60L
+        const val FAST_INTERVAL_MILLIS: Long = 30L
+        const val WORD_INTERVAL_MILLIS: Long = 140L
+        const val ACCELERATE_AFTER_TICKS = 8
+        const val WORD_DELETE_AFTER_TICKS = 18
     }
 
     private var repeatJob: Job? = null
@@ -178,13 +193,32 @@ class BackspaceRepeatHelper(
         get() = repeatJob?.isActive == true
 
     fun start(onDelete: () -> Unit) {
+        start(onDelete = onDelete, onDeleteWord = null)
+    }
+
+    fun start(
+        onDelete: () -> Unit,
+        onDeleteWord: (() -> Unit)? = null,
+    ) {
         stop()
         onDelete()
         repeatJob = scope.launch(dispatcher) {
             delay(initialDelayMillis)
+            var ticks = 0
             while (isActive) {
-                onDelete()
-                delay(repeatIntervalMillis)
+                ticks++
+                if (onDeleteWord != null && ticks >= WORD_DELETE_AFTER_TICKS) {
+                    onDeleteWord()
+                    delay(wordIntervalMillis)
+                } else {
+                    onDelete()
+                    val nextDelay = if (ticks >= ACCELERATE_AFTER_TICKS) {
+                        fastIntervalMillis
+                    } else {
+                        repeatIntervalMillis
+                    }
+                    delay(nextDelay)
+                }
             }
         }
     }

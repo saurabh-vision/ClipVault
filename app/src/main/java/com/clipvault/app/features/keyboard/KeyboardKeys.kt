@@ -1,5 +1,7 @@
 package com.clipvault.app.features.keyboard
 
+import android.content.Context
+import android.media.AudioManager
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -19,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -50,12 +53,22 @@ fun KeyboardKeys(
     onLayerSwitch: (String) -> Unit,
     onLanguageSwitch: () -> Unit,
     modifier: Modifier = Modifier,
+    soundEnabled: Boolean = false,
+    isLandscape: Boolean = false,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
-    val rowHeight = when (keyHeight) {
-        KeyHeight.SMALL -> 42.dp
-        KeyHeight.MEDIUM -> 46.dp
-        KeyHeight.LARGE -> 50.dp
+    val context = LocalContext.current
+    val audioManager = remember(context) {
+        context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    }
+    val rowHeight = if (isLandscape) {
+        36.dp
+    } else {
+        when (keyHeight) {
+            KeyHeight.SMALL -> 44.dp
+            KeyHeight.MEDIUM -> 48.dp
+            KeyHeight.LARGE -> 52.dp
+        }
     }
 
     val currentLayer: KeyLayer = when (layerState) {
@@ -76,6 +89,9 @@ fun KeyboardKeys(
     fun performHaptic() {
         if (hapticsEnabled) {
             hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+        if (soundEnabled) {
+            audioManager?.playSoundEffect(AudioManager.FX_KEY_CLICK)
         }
     }
 

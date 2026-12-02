@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Lock
@@ -115,6 +116,8 @@ fun CompactClipsStrip(
     modifier: Modifier = Modifier,
     captureFeedback: CaptureFeedback? = null,
     isCapturePaused: Boolean = false,
+    showEmojiButton: Boolean = true,
+    onEmojiToggle: () -> Unit = {},
 ) {
     Surface(
         modifier = modifier
@@ -143,6 +146,24 @@ fun CompactClipsStrip(
                     modifier = Modifier.size(18.dp),
                     tint = MaterialTheme.colorScheme.primary,
                 )
+            }
+
+            if (showEmojiButton) {
+                IconButton(
+                    onClick = onEmojiToggle,
+                    modifier = Modifier
+                        .size(36.dp)
+                        .semantics {
+                            contentDescription = "Emoji panel"
+                        },
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.EmojiEmotions,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.width(4.dp))

@@ -47,6 +47,7 @@ enum class KeyHeight {
 data class KeyboardSettings(
     val mode: KeyboardMode = KeyboardMode.FULL,
     val hapticsEnabled: Boolean = true,
+    val soundEnabled: Boolean = false,
     val keyPreviewsEnabled: Boolean = true,
     val autoCapitalizeEnabled: Boolean = true,
     val numberRowEnabled: Boolean = false,
@@ -61,6 +62,7 @@ interface KeyboardPreferences {
     val keyboardSettingsFlow: Flow<KeyboardSettings>
     suspend fun setKeyboardMode(mode: KeyboardMode)
     suspend fun setHapticsEnabled(enabled: Boolean)
+    suspend fun setSoundEnabled(enabled: Boolean)
     suspend fun setKeyPreviewsEnabled(enabled: Boolean)
     suspend fun setAutoCapitalizeEnabled(enabled: Boolean)
     suspend fun setNumberRowEnabled(enabled: Boolean)
@@ -94,6 +96,7 @@ class KeyboardPreferencesDataStore @Inject constructor(
         .map { preferences ->
             val modeStr = preferences[KEY_KEYBOARD_MODE]
             val haptics = preferences[KEY_KEYBOARD_HAPTICS] ?: true
+            val sound = preferences[KEY_KEYBOARD_SOUND] ?: false
             val previews = preferences[KEY_KEY_PREVIEWS] ?: true
             val autoCap = preferences[KEY_AUTO_CAPITALIZE] ?: true
             val numberRow = preferences[KEY_NUMBER_ROW] ?: false
@@ -111,6 +114,7 @@ class KeyboardPreferencesDataStore @Inject constructor(
             KeyboardSettings(
                 mode = mode,
                 hapticsEnabled = haptics,
+                soundEnabled = sound,
                 keyPreviewsEnabled = previews,
                 autoCapitalizeEnabled = autoCap,
                 numberRowEnabled = numberRow,
@@ -128,6 +132,12 @@ class KeyboardPreferencesDataStore @Inject constructor(
     override suspend fun setHapticsEnabled(enabled: Boolean) {
         dataStore.edit { preferences ->
             preferences[KEY_KEYBOARD_HAPTICS] = enabled
+        }
+    }
+
+    override suspend fun setSoundEnabled(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_KEYBOARD_SOUND] = enabled
         }
     }
 
@@ -164,6 +174,7 @@ class KeyboardPreferencesDataStore @Inject constructor(
     companion object {
         val KEY_KEYBOARD_MODE = stringPreferencesKey("keyboard_mode")
         val KEY_KEYBOARD_HAPTICS = booleanPreferencesKey("keyboard_haptics")
+        val KEY_KEYBOARD_SOUND = booleanPreferencesKey("keyboard_sound")
         val KEY_KEY_PREVIEWS = booleanPreferencesKey("keyboard_key_previews")
         val KEY_AUTO_CAPITALIZE = booleanPreferencesKey("keyboard_auto_capitalize")
         val KEY_NUMBER_ROW = booleanPreferencesKey("keyboard_number_row")

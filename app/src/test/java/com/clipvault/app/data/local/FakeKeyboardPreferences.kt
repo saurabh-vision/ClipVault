@@ -19,6 +19,10 @@ class FakeKeyboardPreferences(
         _settings.value = _settings.value.copy(hapticsEnabled = enabled)
     }
 
+    override suspend fun setSoundEnabled(enabled: Boolean) {
+        _settings.value = _settings.value.copy(soundEnabled = enabled)
+    }
+
     override suspend fun setKeyPreviewsEnabled(enabled: Boolean) {
         _settings.value = _settings.value.copy(keyPreviewsEnabled = enabled)
     }

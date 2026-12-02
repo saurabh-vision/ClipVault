@@ -1,6 +1,8 @@
 package com.clipvault.app.features.keyboard
 
+import android.content.Context
 import android.content.res.Configuration
+import android.media.AudioManager
 import android.view.inputmethod.EditorInfo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -40,14 +42,18 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -107,20 +113,30 @@ fun KeyboardPanel(
     onToolsClipSelected: (Long) -> Unit = {},
     onQuickToolSelected: (TextTool) -> Unit = {},
     onPasteToolsResult: () -> Unit = {},
+    onBackspaceWord: () -> Unit = onBackspace,
     modifier: Modifier = Modifier,
 ) {
     val configuration = LocalConfiguration.current
+    val context = LocalContext.current
+    val audioManager = remember(context) {
+        context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+    }
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
     val isTypingMode = uiState.keyboardSettings.mode == KeyboardMode.FULL && !uiState.isPanelExpanded
+    var showEmojiPanel by remember { mutableStateOf(false) }
+    var recentEmojis by remember { mutableStateOf<List<String>>(emptyList()) }
+    if (uiState.inputContext.isPasswordField && showEmojiPanel) {
+        showEmojiPanel = false
+    }
 
     val panelHeight = if (isLandscape) {
         KEYBOARD_HEIGHT_LANDSCAPE
     } else {
         if (isTypingMode) {
             val rowHeight = when (uiState.keyboardSettings.keyHeight) {
-                KeyHeight.SMALL -> 42.dp
-                KeyHeight.MEDIUM -> 46.dp
-                KeyHeight.LARGE -> 50.dp
+                KeyHeight.SMALL -> 44.dp
+                KeyHeight.MEDIUM -> 48.dp
+                KeyHeight.LARGE -> 52.dp
             }
             val rowCount = if (uiState.keyboardSettings.numberRowEnabled &&
                 uiState.layerState == LayerState.LETTERS
@@ -148,6 +164,9 @@ fun KeyboardPanel(
     fun performHaptic() {
         if (uiState.hapticsEnabled) {
             hapticFeedback.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        }
+        if (uiState.keyboardSettings.soundEnabled) {
+            audioManager?.playSoundEffect(AudioManager.FX_KEY_CLICK)
         }
     }
 
@@ -181,59 +200,88 @@ fun KeyboardPanel(
                     isPanelExpanded = false,
                     captureFeedback = uiState.captureFeedback,
                     isCapturePaused = uiState.isCapturePaused,
+                    showEmojiButton = !uiState.inputContext.isPasswordField,
+                    onEmojiToggle = {
+                        performHaptic()
+                        showEmojiPanel = !showEmojiPanel
+                    },
                 )
 
-                val layout = remember(uiState.inputContext) {
-                    EnglishQwertyLayout.createLayout(uiState.inputContext)
+                if (showEmojiPanel && !uiState.inputContext.isPasswordField) {
+                    KeyboardEmojiPanel(
+                        recentEmojis = recentEmojis,
+                        onEmojiSelected = { emoji ->
+                            performHaptic()
+                            onCharacter(emoji)
+                            recentEmojis = (listOf(emoji) + recentEmojis.filterNot { it == emoji }).take(16)
+                        },
+                        onBackspace = {
+                            performHaptic()
+                            onBackspace()
+                        },
+                        onBackToLetters = {
+                            performHaptic()
+                            showEmojiPanel = false
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                    )
+                } else {
+                    val layout = remember(uiState.inputContext) {
+                        EnglishQwertyLayout.createLayout(uiState.inputContext)
+                    }
+
+                    KeyboardKeys(
+                        layout = layout,
+                        layerState = uiState.layerState,
+                        shiftState = uiState.shiftState,
+                        imeAction = uiState.inputContext.imeAction,
+                        keyHeight = uiState.keyboardSettings.keyHeight,
+                        numberRowEnabled = uiState.keyboardSettings.numberRowEnabled,
+                        keyPreviewsEnabled = uiState.keyboardSettings.keyPreviewsEnabled,
+                        isPasswordField = uiState.inputContext.isPasswordField,
+                        hapticsEnabled = uiState.hapticsEnabled,
+                        soundEnabled = uiState.keyboardSettings.soundEnabled,
+                        isLandscape = isLandscape,
+                        onCharacter = { char ->
+                            onCharacter(char)
+                        },
+                        onShiftTap = {
+                            onShiftTap()
+                        },
+                        onBackspacePressStart = {
+                            if (uiState.hapticsEnabled) {
+                                hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                            }
+                            backspaceHelper.start(onBackspace, onBackspaceWord)
+                        },
+                        onBackspacePressStop = {
+                            backspaceHelper.stop()
+                        },
+                        onEnter = {
+                            performHaptic()
+                            onEnter()
+                        },
+                        onSpace = {
+                            performHaptic()
+                            onSpace()
+                        },
+                        onSpaceLongPress = {
+                            performHaptic()
+                            onSpaceLongPress()
+                        },
+                        onLayerSwitch = { layerLabel ->
+                            performHaptic()
+                            onLayerSwitch(layerLabel)
+                        },
+                        onLanguageSwitch = {
+                            performHaptic()
+                            onSwitchKeyboard()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
-
-                KeyboardKeys(
-                    layout = layout,
-                    layerState = uiState.layerState,
-                    shiftState = uiState.shiftState,
-                    imeAction = uiState.inputContext.imeAction,
-                    keyHeight = uiState.keyboardSettings.keyHeight,
-                    numberRowEnabled = uiState.keyboardSettings.numberRowEnabled,
-                    keyPreviewsEnabled = uiState.keyboardSettings.keyPreviewsEnabled,
-                    isPasswordField = uiState.inputContext.isPasswordField,
-                    hapticsEnabled = uiState.hapticsEnabled,
-                    onCharacter = { char ->
-                        onCharacter(char)
-                    },
-                    onShiftTap = {
-                        onShiftTap()
-                    },
-                    onBackspacePressStart = {
-                        if (uiState.hapticsEnabled) {
-                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                        }
-                        backspaceHelper.start(onBackspace)
-                    },
-                    onBackspacePressStop = {
-                        backspaceHelper.stop()
-                    },
-                    onEnter = {
-                        performHaptic()
-                        onEnter()
-                    },
-                    onSpace = {
-                        performHaptic()
-                        onSpace()
-                    },
-                    onSpaceLongPress = {
-                        performHaptic()
-                        onSpaceLongPress()
-                    },
-                    onLayerSwitch = { layerLabel ->
-                        performHaptic()
-                        onLayerSwitch(layerLabel)
-                    },
-                    onLanguageSwitch = {
-                        performHaptic()
-                        onSwitchKeyboard()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
             }
         } else {
             Column(

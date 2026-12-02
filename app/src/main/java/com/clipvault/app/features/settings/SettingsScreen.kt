@@ -193,6 +193,7 @@ fun SettingsScreen(
     keyboardStatus: KeyboardStatus = KeyboardStatus.NOT_ENABLED,
     onKeyboardModeChange: (KeyboardMode) -> Unit = {},
     onKeyboardHapticsChange: (Boolean) -> Unit = {},
+    onKeyboardSoundChange: (Boolean) -> Unit = {},
     onKeyPreviewsChange: (Boolean) -> Unit = {},
     onAutoCapitalizeChange: (Boolean) -> Unit = {},
     onNumberRowChange: (Boolean) -> Unit = {},
@@ -824,6 +825,19 @@ fun SettingsScreen(
                     )
                 },
                 onClick = { onKeyboardHapticsChange(!keyboardSettings.hapticsEnabled) },
+            )
+
+            SettingsItem(
+                icon = Icons.Default.Notifications,
+                title = stringResource(R.string.settings_keyboard_sound_title),
+                subtitle = stringResource(R.string.settings_keyboard_sound_desc),
+                trailing = {
+                    Switch(
+                        checked = keyboardSettings.soundEnabled,
+                        onCheckedChange = onKeyboardSoundChange,
+                    )
+                },
+                onClick = { onKeyboardSoundChange(!keyboardSettings.soundEnabled) },
             )
 
             // Try Keyboard Test Field
