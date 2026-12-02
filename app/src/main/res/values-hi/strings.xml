@@ -92,6 +92,9 @@
     <string name="settings_theme_subtitle">Customize display mode, color accent, and AMOLED black</string>
 
     <string name="settings_section_tools">टूल्स</string>
+    <string name="settings_section_more">अधिक</string>
+    <string name="settings_section_advanced">एडवांस्ड</string>
+    <string name="settings_advanced_desc">स्टोरेज, कीबोर्ड विकल्प, ऑटो-सेव नियम, ऑटोफिल और सत्यापन</string>
     <string name="settings_section_support">समर्थन</string>
     <string name="settings_section_about">के बारे में</string>
     <string name="settings_section_developer">Developer / Debug</string>

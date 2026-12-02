@@ -1,5 +1,6 @@
 package com.clipvault.app.features.settings
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.text.font.FontWeight
 
@@ -20,6 +21,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Rule
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.BarChart
@@ -272,6 +276,7 @@ fun SettingsScreen(
     var showClearDelayDialog by remember { mutableStateOf(false) }
     var showChangePassphraseDialog by remember { mutableStateOf(false) }
     var showMatchingModeDialog by remember { mutableStateOf(false) }
+    var showAdvanced by rememberSaveable { mutableStateOf(false) }
     var tryText by rememberSaveable { mutableStateOf("") }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -322,6 +327,230 @@ fun SettingsScreen(
                 .padding(vertical = spacing.sm),
             verticalArrangement = Arrangement.spacedBy(spacing.xs),
         ) {
+            // --- Essentials: Keyboard Status ---
+            val (essentialStatusLabel, essentialStatusActionText) = when (keyboardStatus) {
+                KeyboardStatus.NOT_ENABLED -> Pair(
+                    stringResource(R.string.keyboard_status_not_enabled),
+                    stringResource(R.string.action_enable_keyboard),
+                )
+                KeyboardStatus.ENABLED_NOT_SELECTED -> Pair(
+                    stringResource(R.string.keyboard_status_enabled_not_selected),
+                    stringResource(R.string.action_switch_keyboard),
+                )
+                KeyboardStatus.ACTIVE -> Pair(
+                    stringResource(R.string.keyboard_status_active),
+                    null,
+                )
+            }
+            SectionHeader(title = stringResource(R.string.settings_section_keyboard))
+            SettingsItem(
+                icon = Icons.Default.Keyboard,
+                title = stringResource(R.string.keyboard_status_title),
+                subtitle = essentialStatusLabel,
+                trailing = if (essentialStatusActionText != null) {
+                    {
+                        TextButton(
+                            onClick = {
+                                if (keyboardStatus == KeyboardStatus.NOT_ENABLED) {
+                                    onEnableKeyboardClick()
+                                } else {
+                                    onSwitchKeyboardClick()
+                                }
+                            },
+                        ) {
+                            Text(essentialStatusActionText)
+                        }
+                    }
+                } else {
+                    null
+                },
+                onClick = {
+                    if (keyboardStatus == KeyboardStatus.NOT_ENABLED) {
+                        onEnableKeyboardClick()
+                    } else if (keyboardStatus == KeyboardStatus.ENABLED_NOT_SELECTED) {
+                        onSwitchKeyboardClick()
+                    }
+                },
+            )
+
+            HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
+
+            // --- Essentials: Appearance ---
+            SectionHeader(title = stringResource(R.string.settings_section_appearance))
+            SettingsItem(
+                icon = Icons.Default.Palette,
+                title = stringResource(R.string.settings_theme_title),
+                subtitle = stringResource(R.string.settings_theme_subtitle),
+                onClick = { showThemeSheet = true },
+            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                SettingsItem(
+                    icon = Icons.Default.Language,
+                    title = stringResource(R.string.pref_language),
+                    subtitle = stringResource(R.string.pref_language_subtitle),
+                    onClick = {
+                        val intent = Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS).apply {
+                            data = Uri.parse("package:${context.packageName}")
+                        }
+                        context.startActivity(intent)
+                    },
+                )
+            }
+
+            HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
+
+            // --- Essentials: Vault Security ---
+            SectionHeader(title = stringResource(R.string.settings_section_vault_security))
+            val essentialAutoLockSubtitle = when (securitySettings.autoLockTimeout) {
+                AutoLockTimeout.IMMEDIATE -> stringResource(R.string.settings_vault_autolock_immediate)
+                AutoLockTimeout.SEC_30 -> stringResource(R.string.settings_vault_autolock_30s)
+                AutoLockTimeout.MIN_1 -> stringResource(R.string.settings_vault_autolock_1m)
+                AutoLockTimeout.MIN_5 -> stringResource(R.string.settings_vault_autolock_5m)
+                AutoLockTimeout.MIN_15 -> stringResource(R.string.settings_vault_autolock_15m)
+            }
+            SettingsItem(
+                icon = Icons.Default.Timer,
+                title = stringResource(R.string.settings_vault_autolock_title),
+                subtitle = essentialAutoLockSubtitle,
+                onClick = { showAutoLockDialog = true },
+            )
+            val isVaultSetUpEssential = lockState !is LockState.SetupRequired
+            val bioSubtitleEssential = if (!isBiometricAvailable) {
+                stringResource(R.string.settings_vault_biometric_unavailable)
+            } else {
+                stringResource(R.string.settings_vault_biometric_desc)
+            }
+            SettingsItem(
+                icon = Icons.Default.Fingerprint,
+                title = stringResource(R.string.settings_vault_biometric_title),
+                subtitle = bioSubtitleEssential,
+                enabled = isBiometricAvailable && isVaultSetUpEssential,
+                trailing = {
+                    Switch(
+                        checked = isBiometricEnabled,
+                        onCheckedChange = { enabled ->
+                            val activity = context.findActivity() as? FragmentActivity
+                            if (activity != null) {
+                                onToggleBiometricUnlock(activity, enabled)
+                            }
+                        },
+                        enabled = isBiometricAvailable && isVaultSetUpEssential,
+                    )
+                },
+                onClick = {
+                    if (isBiometricAvailable && isVaultSetUpEssential) {
+                        val activity = context.findActivity() as? FragmentActivity
+                        if (activity != null) {
+                            onToggleBiometricUnlock(activity, !isBiometricEnabled)
+                        }
+                    }
+                },
+            )
+            SettingsItem(
+                icon = Icons.Default.Password,
+                title = stringResource(R.string.settings_vault_change_passphrase_title),
+                subtitle = stringResource(R.string.settings_vault_change_passphrase_desc),
+                enabled = isVaultSetUpEssential,
+                onClick = { showChangePassphraseDialog = true },
+            )
+
+            HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
+
+            // --- More (Stats, Scan, Folders, Backup, Tools) ---
+            SectionHeader(title = stringResource(R.string.settings_section_more))
+            SettingsItem(
+                icon = Icons.Default.BarChart,
+                title = stringResource(R.string.title_stats),
+                subtitle = stringResource(R.string.desc_stats),
+                onClick = onNavigateToStats,
+            )
+            SettingsItem(
+                icon = Icons.Default.DocumentScanner,
+                title = stringResource(R.string.title_scan),
+                subtitle = stringResource(R.string.settings_tools_scan_desc),
+                onClick = onNavigateToScan,
+            )
+            SettingsItem(
+                icon = Icons.Default.Folder,
+                title = stringResource(R.string.title_folders),
+                subtitle = stringResource(R.string.desc_folders),
+                onClick = onNavigateToFolders,
+            )
+            val essentialLastBackupLabel = if (lastBackupMetadata != null) {
+                val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy", Locale.getDefault())
+                    .withZone(ZoneId.systemDefault())
+                stringResource(
+                    R.string.settings_backup_last_date,
+                    formatter.format(Instant.ofEpochMilli(lastBackupMetadata.timestamp)),
+                )
+            } else {
+                stringResource(R.string.settings_backup_last_never)
+            }
+            SettingsItem(
+                icon = Icons.Default.Backup,
+                title = stringResource(R.string.settings_backup_create_title),
+                subtitle = essentialLastBackupLabel,
+                onClick = onNavigateToBackupExport,
+            )
+            SettingsItem(
+                icon = Icons.Default.Restore,
+                title = stringResource(R.string.settings_backup_restore_title),
+                subtitle = stringResource(R.string.settings_backup_restore_desc),
+                onClick = onNavigateToBackupRestore,
+            )
+            SettingsItem(
+                icon = Icons.Default.Build,
+                title = stringResource(R.string.title_text_tools),
+                subtitle = stringResource(R.string.desc_text_tools),
+                onClick = onNavigateToTextTools,
+            )
+            SettingsItem(
+                icon = Icons.Default.Key,
+                title = stringResource(R.string.title_generator),
+                subtitle = stringResource(R.string.desc_generator),
+                onClick = onNavigateToGenerator,
+            )
+
+            HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
+
+            // --- About & Setup Guide ---
+            SettingsItem(
+                icon = Icons.AutoMirrored.Filled.HelpOutline,
+                title = stringResource(R.string.settings_replay_onboarding_title),
+                subtitle = stringResource(R.string.settings_replay_onboarding_desc),
+                onClick = onNavigateToOnboarding,
+            )
+            SettingsItem(
+                icon = Icons.Default.Info,
+                title = stringResource(R.string.title_about),
+                subtitle = stringResource(R.string.about_app_description),
+                onClick = onNavigateToAbout,
+            )
+            SettingsItem(
+                icon = Icons.Default.Favorite,
+                title = stringResource(R.string.title_support),
+                subtitle = stringResource(R.string.desc_support),
+                onClick = onNavigateToSupport,
+            )
+
+            HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
+
+            // --- Collapsed Advanced Toggle ---
+            SettingsItem(
+                icon = Icons.Default.Tune,
+                title = stringResource(R.string.settings_section_advanced),
+                subtitle = stringResource(R.string.settings_advanced_desc),
+                trailing = {
+                    Icon(
+                        imageVector = if (showAdvanced) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        contentDescription = null,
+                    )
+                },
+                onClick = { showAdvanced = !showAdvanced },
+            )
+
+            AnimatedVisibility(visible = showAdvanced) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing.xs)) {
             // --- Verify It Yourself Top Card ---
             Card(
                 modifier = Modifier
@@ -1450,6 +1679,8 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_theme_preview_subtitle),
                     onClick = onNavigateToThemePreview,
                 )
+            }
+                }
             }
         }
     }

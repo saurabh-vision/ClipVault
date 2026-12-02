@@ -129,17 +129,17 @@ enum class BottomNavItem(
         selectedIcon = Icons.Filled.ContentPaste,
         unselectedIcon = Icons.Outlined.ContentPaste,
     ),
-    VAULT(
-        destination = NavDestination.Vault,
-        labelRes = R.string.nav_vault,
-        selectedIcon = Icons.Filled.Lock,
-        unselectedIcon = Icons.Outlined.Lock,
-    ),
     TEMPLATES(
         destination = NavDestination.Templates,
         labelRes = R.string.nav_templates,
         selectedIcon = Icons.Filled.Description,
         unselectedIcon = Icons.Outlined.Description,
+    ),
+    VAULT(
+        destination = NavDestination.Vault,
+        labelRes = R.string.nav_vault,
+        selectedIcon = Icons.Filled.Lock,
+        unselectedIcon = Icons.Outlined.Lock,
     ),
     SETTINGS(
         destination = NavDestination.Settings,
