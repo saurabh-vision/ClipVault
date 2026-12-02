@@ -407,6 +407,12 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    fun setOngoingNotificationEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            capturePreferences.setOngoingNotificationEnabled(enabled)
+        }
+    }
+
     fun setHideClipsInExcludedApps(hide: Boolean) {
         viewModelScope.launch {
             capturePreferences.setHideClipsInExcludedApps(hide)

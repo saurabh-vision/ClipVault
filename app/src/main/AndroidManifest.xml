@@ -19,6 +19,8 @@
 
     <!-- Camera permission strictly for offline scan-to-text and QR scanning on the scan screen -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Optional notification permission (Android 13+) for user-enabled Quick Save notification -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
@@ -136,6 +138,16 @@
                 android:name="android.autofill"
                 android:resource="@xml/autofill_service" />
         </service>
+
+        <!-- Transparent foreground clipboard capture activity for Tile and Notification -->
+        <activity
+            android:name=".features.quickaccess.CaptureActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="standard"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.ClipVault.Transparent" />
 
         <!-- Quick clips panel activity for Quick Settings and fast access -->
         <activity

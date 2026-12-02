@@ -94,6 +94,10 @@ class FakeCapturePreferences(
         _settingsFlow.update { it.copy(otpExpiry = expiry) }
     }
 
+    override suspend fun setOngoingNotificationEnabled(enabled: Boolean) {
+        _settingsFlow.update { it.copy(ongoingNotificationEnabled = enabled) }
+    }
+
     override suspend fun setRules(rules: List<ClipRule>): Result<Unit> {
         if (rules.size > RuleValidation.MAX_RULES) {
             return Result.failure(IllegalArgumentException("Maximum ${RuleValidation.MAX_RULES} rules allowed"))

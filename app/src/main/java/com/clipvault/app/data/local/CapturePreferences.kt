@@ -53,6 +53,7 @@ data class CaptureSettings(
     val excludedPackages: Set<String> = emptySet(),
     val hideClipsInExcludedApps: Boolean = true,
     val otpExpiry: OtpExpiry = OtpExpiry.MIN_10,
+    val ongoingNotificationEnabled: Boolean = false,
 ) {
     /**
      * Returns true if capture is currently paused according to [nowMillis].
@@ -89,6 +90,7 @@ interface CapturePreferences {
     suspend fun removeExcludedPackage(packageName: String)
     suspend fun setHideClipsInExcludedApps(hide: Boolean)
     suspend fun setOtpExpiry(expiry: OtpExpiry)
+    suspend fun setOngoingNotificationEnabled(enabled: Boolean)
     suspend fun setRules(rules: List<ClipRule>): Result<Unit>
     suspend fun resetRules()
     suspend fun readRawRulesJson(): String?
@@ -130,6 +132,7 @@ class CapturePreferencesDataStore internal constructor(
         val rawExcluded = preferences[KEY_EXCLUDED_PACKAGES] ?: emptySet()
         val hideInExcluded = preferences[KEY_HIDE_CLIPS_IN_EXCLUDED_APPS] ?: true
         val otpExpiryRaw = preferences[KEY_OTP_EXPIRY]
+        val ongoingNotification = preferences[KEY_ONGOING_NOTIFICATION] ?: false
 
         val handling = sensitiveHandlingStr?.let { raw ->
             runCatching { SensitiveHandling.valueOf(raw) }.getOrNull()
@@ -150,6 +153,7 @@ class CapturePreferencesDataStore internal constructor(
             excludedPackages = ExcludedApps.sanitizeStoredPackages(rawExcluded),
             hideClipsInExcludedApps = hideInExcluded,
             otpExpiry = otpExpiry,
+            ongoingNotificationEnabled = ongoingNotification,
         )
     }
 
@@ -260,6 +264,12 @@ class CapturePreferencesDataStore internal constructor(
         }
     }
 
+    override suspend fun setOngoingNotificationEnabled(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_ONGOING_NOTIFICATION] = enabled
+        }
+    }
+
     override suspend fun setRules(rules: List<ClipRule>): Result<Unit> {
         if (rules.size > RuleValidation.MAX_RULES) {
             return Result.failure(IllegalArgumentException("Maximum ${RuleValidation.MAX_RULES} rules allowed"))
@@ -297,6 +307,7 @@ class CapturePreferencesDataStore internal constructor(
         private val KEY_EXCLUDED_PACKAGES = stringSetPreferencesKey("excluded_packages")
         private val KEY_HIDE_CLIPS_IN_EXCLUDED_APPS = booleanPreferencesKey("hide_clips_in_excluded_apps")
         private val KEY_OTP_EXPIRY = stringPreferencesKey("otp_expiry")
+        private val KEY_ONGOING_NOTIFICATION = booleanPreferencesKey("ongoing_notification_enabled")
         internal val KEY_RULES_JSON = stringPreferencesKey("clip_rules_json")
     }
 }

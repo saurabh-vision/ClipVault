@@ -11,6 +11,9 @@ import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import com.clipvault.app.data.local.entity.ClipSource
+import com.clipvault.app.features.clips.CaptureClipboardUseCase
 import com.clipvault.app.ui.components.ClipVaultAppShell
 import com.clipvault.app.ui.components.WindowSecurityEffect
 import com.clipvault.app.features.settings.StorageGate
@@ -18,6 +21,8 @@ import com.clipvault.app.ui.navigation.NavDestination
 import com.clipvault.app.ui.theme.ClipVaultTheme
 import com.clipvault.app.ui.theme.ThemeViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /**
  * Main Activity hosting the ClipVault app shell with splash screen startup gating
@@ -27,6 +32,9 @@ import dagger.hilt.android.AndroidEntryPoint
  */
 @AndroidEntryPoint
 class MainActivity : FragmentActivity() {
+
+    @Inject
+    lateinit var captureClipboardUseCase: CaptureClipboardUseCase
 
     private val themeViewModel: ThemeViewModel by viewModels()
     private val mainViewModel: MainViewModel by viewModels()
@@ -94,6 +102,15 @@ class MainActivity : FragmentActivity() {
                         )
                     }
                 }
+            }
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && ::captureClipboardUseCase.isInitialized) {
+            lifecycleScope.launch {
+                captureClipboardUseCase.capture(ClipSource.MANUAL)
             }
         }
     }

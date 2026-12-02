@@ -260,6 +260,7 @@ fun ClipVaultNavHost(
                 onNavigateToRules = { navController.navigate(NavDestination.Rules) },
                 onNavigateToExcludedApps = { navController.navigate(NavDestination.ExcludedApps) },
                 onOtpExpiryChange = settingsViewModel::setOtpExpiry,
+                onOngoingNotificationChange = settingsViewModel::setOngoingNotificationEnabled,
                 onHideClipsInExcludedAppsChange = settingsViewModel::setHideClipsInExcludedApps,
                 onNavigateToStats = { navController.navigate(NavDestination.Stats) },
                 onNavigateToScan = { navController.navigate(NavDestination.Scan) },

@@ -14,8 +14,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.clipvault.app.features.quickaccess.CaptureNotificationHelper
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -209,6 +215,7 @@ fun SettingsScreen(
     onNavigateToRules: () -> Unit = {},
     onNavigateToExcludedApps: () -> Unit = {},
     onOtpExpiryChange: (OtpExpiry) -> Unit = {},
+    onOngoingNotificationChange: (Boolean) -> Unit = {},
     onHideClipsInExcludedAppsChange: (Boolean) -> Unit = {},
     securitySettings: SecuritySettings = SecuritySettings(),
     lockState: LockState = LockState.Locked,
@@ -371,6 +378,45 @@ fun SettingsScreen(
                         onSwitchKeyboardClick()
                     }
                 },
+            )
+
+            val notificationHelper = remember(context) { CaptureNotificationHelper(context) }
+            val notifPermissionLauncher = rememberLauncherForActivityResult(
+                contract = ActivityResultContracts.RequestPermission(),
+            ) { granted ->
+                if (granted) {
+                    onOngoingNotificationChange(true)
+                    notificationHelper.syncNotification(true)
+                }
+            }
+            val toggleOngoingNotif: (Boolean) -> Unit = { enable ->
+                if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    val hasPerm = ContextCompat.checkSelfPermission(
+                        context,
+                        Manifest.permission.POST_NOTIFICATIONS,
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (hasPerm) {
+                        onOngoingNotificationChange(true)
+                        notificationHelper.syncNotification(true)
+                    } else {
+                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+                } else {
+                    onOngoingNotificationChange(enable)
+                    notificationHelper.syncNotification(enable)
+                }
+            }
+            SettingsItem(
+                icon = Icons.Default.Notifications,
+                title = stringResource(R.string.settings_ongoing_notif_title),
+                subtitle = stringResource(R.string.settings_ongoing_notif_desc),
+                trailing = {
+                    Switch(
+                        checked = captureSettings.ongoingNotificationEnabled,
+                        onCheckedChange = toggleOngoingNotif,
+                    )
+                },
+                onClick = { toggleOngoingNotif(!captureSettings.ongoingNotificationEnabled) },
             )
 
             HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
