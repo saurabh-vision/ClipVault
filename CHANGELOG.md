@@ -5,6 +5,17 @@ All notable changes to ClipVault will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-03
+
+### Added
+- **Guided Beginner Onboarding:** Plain-language 2-minute setup wizard with live Try-it verification and OEM battery/autostart guidance.
+- **Full Daily-Use Keyboard:** Auto-capitalization, Caps Lock, numbers/symbols layers, accelerated/word backspace, adaptive Enter key, emoji panel, and inline template fill strip.
+- **Clips UX:** Persistent FTS4 search, `Pinned` filter, `This week` grouping, swipe-to-pin / swipe-to-trash with Undo, and Clip Detail & edit-in-place sheet.
+- **Templates:** `{Day}`/`{Month}` built-ins, `{Name|Default}` pipe defaults, sort options, 8 bilingual EN/HI sample templates, and remembered form values.
+- **Vault & Security:** Backup reminder banner, P4 empty states, keyboard Vault lock-on-close, `AppErrorMapper`, and Keystore-invalidation recovery option.
+- **Offline Scan:** Wired Text shutter capture, pinch-to-zoom, background gallery EXIF/OCR decoding, OOM retry, Cancel button, and QR quick actions.
+- **Documentation:** Added `BACKUP_FORMAT.md`, `PRIVACY.md`, and `MANUAL_TEST_CHECKLIST.md`.
+
 ## [1.0.0-rc.1] - 2026-11-13
 
 ### Added

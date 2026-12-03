@@ -12,7 +12,7 @@
 
 **ClipVault** is an open-source, 100% offline clipboard manager and encrypted password vault for Android. It combines seamless clipboard capture via a dedicated custom keyboard (IME) with a zero-knowledge credential vault protected by SQLCipher and AES-256-GCM.
 
-> **Status:** Release Candidate (`v1.0.0-rc.1`) — internal security and release review complete; physical OEM device verification in progress.
+> **Status:** Release `v1.0.0` — 100% offline, open-source Android clipboard manager, templates engine, encrypted vault, and offline OCR/QR scanner.
 
 > [!IMPORTANT]
 > **Zero Network Permission:** `android.permission.INTERNET` is deliberately and strictly omitted from `AndroidManifest.xml`. ClipVault makes zero network calls, contains zero analytics or crash-reporting SDKs, and serves zero advertisements. Your data never leaves your device.
@@ -171,7 +171,34 @@ Release signing configuration and environment variables (`CLIPVAULT_KEYSTORE_PAT
 
 ---
 
+## Tech Stack & Versions
+
+- **Version:** `1.0.0` (`minSdk 26`, `targetSdk 35`, `compileSdk 35`)
+- **Language & Build:** Kotlin `2.1.0`, Android Gradle Plugin `8.7.3`, Jetpack Compose BOM `2024.12.01`, Room `2.6.1`, SQLCipher `4.6.1`, Hilt `2.54`
+
+## Permissions Breakdown
+
+| Permission | Purpose |
+| --- | --- |
+| `CAMERA` | Offline OCR text scanning and QR code scanning on the Scan screen. Gallery picking (`PickVisualMedia`) works without this permission. |
+| `USE_BIOMETRIC` | Optional Class 3 biometric unlock for the encrypted Vault. |
+| `POST_NOTIFICATIONS` | Optional Quick-Save notification shortcut (Android 13+). |
+| `INTERNET` | **Strictly omitted.** `ACCESS_NETWORK_STATE` is also removed (`tools:node="remove"`). |
+
+## How Capture Works (Android 10+ Restrictions)
+
+Android 10+ blocks background apps from reading the system clipboard. ClipVault solves this cleanly in two modes:
+1. **Auto Mode (ClipVault Keyboard active):** When ClipVault is your active IME, clipboard changes are saved automatically while typing.
+2. **One-Tap Tile Mode (any keyboard active):** Copy anywhere, then tap the **Save Clip** Quick Settings tile (or Quick-Save notification) to launch a transparent foreground `CaptureActivity` that saves the clip in one tap.
+
+## Known Limitations
+
+- **No word suggestions / autocorrect:** The ClipVault QWERTY keyboard focuses on fast typing, symbols, emoji, and instant clip/template/vault pasting without predictive dictionary suggestions.
+- **No Hindi typing layout yet:** App UI and offline OCR support both English and Hindi (`en` / `hi`), while the typing keyboard currently provides an English QWERTY layout.
+- **OEM battery optimization:** Aggressive OEMs (Xiaomi/MIUI, Oppo/Realme/OnePlus, Vivo, Samsung, Huawei) may stop background services unless battery optimization / autostart is adjusted in device settings.
+
 ## License & Legal Notices
 
 - **Source Code License:** ClipVault is free software licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the [LICENSE](LICENSE) file for the full text.
+- **Privacy Policy:** See [PRIVACY.md](PRIVACY.md) and [BACKUP_FORMAT.md](BACKUP_FORMAT.md).
 - **Third-Party Software:** Open-source third-party dependencies (SQLCipher, Tesseract4Android, ZXing, KotlinX, AndroidX) are acknowledged in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
