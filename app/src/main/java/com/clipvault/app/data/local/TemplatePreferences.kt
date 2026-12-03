@@ -26,6 +26,7 @@ interface TemplatePreferences {
     suspend fun setHintDismissed(dismissed: Boolean)
     suspend fun getSavedValues(templateId: Long): Map<String, String>
     suspend fun saveValues(templateId: Long, values: Map<String, String>)
+    suspend fun clearAllSavedValues()
 }
 
 private val Context.templatePreferencesDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -83,6 +84,13 @@ class TemplatePreferencesDataStore @Inject constructor(
                 sanitized.forEach { (k, v) -> json.put(k, v) }
                 prefs[valuesKey(templateId)] = json.toString()
             }
+        }
+    }
+
+    override suspend fun clearAllSavedValues() {
+        dataStore.edit { prefs ->
+            val toRemove = prefs.asMap().keys.filter { it.name.startsWith("template_vars_") }
+            toRemove.forEach { prefs.remove(it) }
         }
     }
 

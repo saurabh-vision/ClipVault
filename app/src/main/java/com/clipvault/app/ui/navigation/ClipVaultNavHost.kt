@@ -199,6 +199,8 @@ fun ClipVaultNavHost(
                 onAutoDeleteExpiredChange = settingsViewModel::setAutoDeleteExpired,
                 onEmptyTrash = settingsViewModel::emptyTrash,
                 onRunCleanupNow = settingsViewModel::runCleanupNow,
+                onClearCache = settingsViewModel::clearCacheOnly,
+                onClearRememberedTemplates = settingsViewModel::clearRememberedTemplateValues,
                 cleanupResultFlow = settingsViewModel.cleanupResult,
                 onKeyboardModeChange = settingsViewModel::setKeyboardMode,
                 onKeyboardHapticsChange = settingsViewModel::setKeyboardHaptics,

@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CleaningServices
@@ -69,6 +70,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clipvault.app.R
 import com.clipvault.app.ui.components.ClipVaultTopBar
+import com.clipvault.app.ui.components.EmptyState
 import com.clipvault.app.ui.components.PlaceholderScreen
 import com.clipvault.app.data.local.entity.ClipType
 import com.clipvault.app.ui.theme.ClipVaultTheme
@@ -100,6 +102,14 @@ fun StatsScreen(
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
+        } else if (state.totalActiveClips == 0 && state.templateCount == 0 && state.trashClips == 0) {
+            EmptyState(
+                icon = Icons.Default.BarChart,
+                message = stringResource(R.string.stats_empty_message),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+            )
         } else {
             LazyColumn(
                 modifier = Modifier

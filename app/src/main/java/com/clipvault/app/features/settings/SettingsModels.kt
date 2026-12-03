@@ -10,6 +10,8 @@ data class StorageInfo(
     val activeClips: Int = 0,
     val trashClips: Int = 0,
     val dbSizeBytes: Long = 0L,
+    val cacheBytes: Long = 0L,
+    val tessdataBytes: Long = 0L,
     val formattedSize: String = "0 B",
 )
 

@@ -103,6 +103,7 @@ class SettingsViewModel @Inject constructor(
     private val autofillPreferences: com.clipvault.app.data.local.AutofillPreferences? = null,
     private val statsCounters: StatsCounters? = null,
     private val scanPreferences: com.clipvault.app.data.local.ScanPreferences? = null,
+    private val templatePreferences: com.clipvault.app.data.local.TemplatePreferences? = null,
     @param:ApplicationContext private val context: Context,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
@@ -267,11 +268,15 @@ class SettingsViewModel @Inject constructor(
         storageRefreshTrigger,
     ) { counts, _ ->
         val sizeBytes = calculateDbSizeBytes()
+        val cacheBytes = calculateDirSizeBytes(context.cacheDir)
+        val tessdataBytes = calculateDirSizeBytes(File(context.filesDir, "tessdata"))
         StorageInfo(
             totalClips = counts.activeCount + counts.trashCount,
             activeClips = counts.activeCount,
             trashClips = counts.trashCount,
             dbSizeBytes = sizeBytes,
+            cacheBytes = cacheBytes,
+            tessdataBytes = tessdataBytes,
             formattedSize = formatByteSize(sizeBytes),
         )
     }
@@ -493,6 +498,32 @@ class SettingsViewModel @Inject constructor(
 
     fun triggerStorageRefresh() {
         storageRefreshTrigger.value = timeProvider.nowMillis()
+    }
+
+    fun clearCacheOnly() {
+        viewModelScope.launch(ioDispatcher) {
+            runCatching {
+                context.cacheDir?.listFiles()?.forEach { child ->
+                    child.deleteRecursively()
+                }
+            }
+            triggerStorageRefresh()
+        }
+    }
+
+    fun clearRememberedTemplateValues() {
+        viewModelScope.launch {
+            templatePreferences?.clearAllSavedValues()
+        }
+    }
+
+    private fun calculateDirSizeBytes(dir: File?): Long {
+        if (dir == null || !dir.exists()) return 0L
+        return try {
+            dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+        } catch (_: Exception) {
+            0L
+        }
     }
 
     private fun calculateDbSizeBytes(): Long {

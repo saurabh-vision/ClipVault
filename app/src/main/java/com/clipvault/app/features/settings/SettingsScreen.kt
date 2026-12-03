@@ -49,6 +49,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.CleaningServices
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.DeleteSweep
@@ -95,6 +96,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -148,6 +150,9 @@ import com.clipvault.app.ui.components.SectionHeader
 import com.clipvault.app.ui.components.SettingsItem
 import com.clipvault.app.ui.components.ThemeSettingsSection
 import com.clipvault.app.features.clips.ConfirmationDialog
+import com.clipvault.app.ui.components.BannerTone
+import com.clipvault.app.ui.components.ConfirmDialog
+import com.clipvault.app.ui.components.InfoBanner
 import com.clipvault.app.ui.theme.AccentSource
 import com.clipvault.app.ui.theme.ClipVaultTheme
 import com.clipvault.app.ui.components.findActivity
@@ -188,6 +193,8 @@ fun SettingsScreen(
     onAutoDeleteExpiredChange: (Boolean) -> Unit = {},
     onEmptyTrash: () -> Unit = {},
     onRunCleanupNow: () -> Unit = {},
+    onClearCache: () -> Unit = {},
+    onClearRememberedTemplates: () -> Unit = {},
     cleanupResultFlow: SharedFlow<MaintenanceResult>? = null,
     keyboardSettings: KeyboardSettings = KeyboardSettings(),
     keyboardStatus: KeyboardStatus = KeyboardStatus.NOT_ENABLED,
@@ -284,6 +291,9 @@ fun SettingsScreen(
     var showClearDelayDialog by remember { mutableStateOf(false) }
     var showChangePassphraseDialog by remember { mutableStateOf(false) }
     var showMatchingModeDialog by remember { mutableStateOf(false) }
+    var showClearCacheConfirm by remember { mutableStateOf(false) }
+    var showClearTemplatesConfirm by remember { mutableStateOf(false) }
+    var backupBannerDismissed by rememberSaveable { mutableStateOf(false) }
     var showAdvanced by rememberSaveable { mutableStateOf(false) }
     var tryText by rememberSaveable { mutableStateOf("") }
 
@@ -533,6 +543,28 @@ fun SettingsScreen(
             } else {
                 stringResource(R.string.settings_backup_last_never)
             }
+            if (shouldShowBackupBanner && !backupBannerDismissed) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = spacing.md, vertical = spacing.xs),
+                ) {
+                    InfoBanner(
+                        message = stringResource(R.string.settings_backup_reminder_banner),
+                        tone = BannerTone.WARNING,
+                        modifier = Modifier
+                            .weight(1f)
+                            .clickable(onClick = onNavigateToBackupExport),
+                    )
+                    IconButton(onClick = { backupBannerDismissed = true }) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.action_dismiss),
+                        )
+                    }
+                }
+            }
             SettingsItem(
                 icon = Icons.Default.Backup,
                 title = stringResource(R.string.settings_backup_create_title),
@@ -718,8 +750,10 @@ fun SettingsScreen(
                 icon = Icons.Default.Storage,
                 title = stringResource(R.string.settings_storage_used_title),
                 subtitle = stringResource(
-                    R.string.settings_storage_used_desc,
+                    R.string.settings_storage_breakdown_desc,
                     storageInfo.formattedSize,
+                    formatByteSize(storageInfo.cacheBytes),
+                    formatByteSize(storageInfo.tessdataBytes),
                     pluralStringResource(
                         R.plurals.clips_count,
                         storageInfo.totalClips,
@@ -727,6 +761,23 @@ fun SettingsScreen(
                     ),
                 ),
                 onClick = {},
+            )
+
+            SettingsItem(
+                icon = Icons.Default.CleaningServices,
+                title = stringResource(R.string.settings_clear_cache_title),
+                subtitle = stringResource(
+                    R.string.settings_clear_cache_desc,
+                    formatByteSize(storageInfo.cacheBytes),
+                ),
+                onClick = { showClearCacheConfirm = true },
+            )
+
+            SettingsItem(
+                icon = Icons.Default.DeleteSweep,
+                title = stringResource(R.string.settings_clear_remembered_templates_title),
+                subtitle = stringResource(R.string.settings_clear_remembered_templates_desc),
+                onClick = { showClearTemplatesConfirm = true },
             )
 
             HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
@@ -1686,6 +1737,34 @@ fun SettingsScreen(
                 showEmptyTrashConfirm = false
             },
             onDismiss = { showEmptyTrashConfirm = false },
+        )
+    }
+
+    if (showClearCacheConfirm) {
+        ConfirmDialog(
+            title = stringResource(R.string.settings_clear_cache_title),
+            message = stringResource(R.string.settings_clear_cache_confirm_message),
+            confirmLabel = stringResource(R.string.settings_clear_cache_action),
+            dismissLabel = stringResource(R.string.action_cancel),
+            onConfirm = {
+                onClearCache()
+                showClearCacheConfirm = false
+            },
+            onDismiss = { showClearCacheConfirm = false },
+        )
+    }
+
+    if (showClearTemplatesConfirm) {
+        ConfirmDialog(
+            title = stringResource(R.string.settings_clear_remembered_templates_title),
+            message = stringResource(R.string.settings_clear_remembered_templates_confirm_message),
+            confirmLabel = stringResource(R.string.action_clear),
+            dismissLabel = stringResource(R.string.action_cancel),
+            onConfirm = {
+                onClearRememberedTemplates()
+                showClearTemplatesConfirm = false
+            },
+            onDismiss = { showClearTemplatesConfirm = false },
         )
     }
 

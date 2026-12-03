@@ -647,5 +647,40 @@ class BackupFormatTest {
         key.wipe()
         return out.toByteArray()
     }
+
+    @Test
+    fun backupReminder_triggersAfter30DaysWithEntries() {
+        val now = 1_800_000_000_000L
+        val thirtyOneDaysAgo = now - (31L * 24L * 60L * 60L * 1000L)
+        val fiveDaysAgo = now - (5L * 24L * 60L * 60L * 1000L)
+
+        // No entries -> false
+        assertFalse(
+            com.clipvault.app.data.local.BackupPreferences.shouldShowBackupBanner(
+                activeClipCount = 0,
+                vaultEntryCount = 0,
+                lastBackupTimestamp = null,
+                nowMillis = now,
+            ),
+        )
+        // Recent backup -> false
+        assertFalse(
+            com.clipvault.app.data.local.BackupPreferences.shouldShowBackupBanner(
+                activeClipCount = 5,
+                vaultEntryCount = 0,
+                lastBackupTimestamp = fiveDaysAgo,
+                nowMillis = now,
+            ),
+        )
+        // Older than 30 days with entries -> true
+        assertTrue(
+            com.clipvault.app.data.local.BackupPreferences.shouldShowBackupBanner(
+                activeClipCount = 5,
+                vaultEntryCount = 1,
+                lastBackupTimestamp = thirtyOneDaysAgo,
+                nowMillis = now,
+            ),
+        )
+    }
 }
 

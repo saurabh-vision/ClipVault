@@ -1878,4 +1878,14 @@
     <string name="scan_qr_url_warning">केवल उन्हीं लिंक को खोलें जिन पर आपको भरोसा हो।</string>
     <string name="scan_qr_action_open_link">लिंक खोलें</string>
     <string name="scan_qr_action_call">कॉल करें</string>
+    <string name="settings_backup_reminder_banner">आपका पिछला बैकअप 30 दिनों से अधिक पुराना है। नया बैकअप बनाने के लिए टैप करें।</string>
+    <string name="settings_storage_breakdown_desc">DB: %1$s • कैश: %2$s • OCR: %3$s (%4$s)</string>
+    <string name="settings_clear_cache_title">कैश साफ़ करें</string>
+    <string name="settings_clear_cache_desc">केवल अस्थायी फ़ाइलें: %1$s</string>
+    <string name="settings_clear_cache_confirm_message">क्या अस्थायी कैश फ़ाइलें हटाएं? आपके क्लिप, टेम्पलेट और वॉल्ट डेटा को छुआ नहीं जाएगा।</string>
+    <string name="settings_clear_cache_action">कैश साफ़ करें</string>
+    <string name="settings_clear_remembered_templates_title">याद किए गए टेम्पलेट मान साफ़ करें</string>
+    <string name="settings_clear_remembered_templates_desc">टेम्पलेट भरते समय सहेजे गए फ़ॉर्म इनपुट रीसेट करें</string>
+    <string name="settings_clear_remembered_templates_confirm_message">क्या सभी याद किए गए टेम्पलेट फ़ॉर्म मान साफ़ करें? आपके टेम्पलेट सुरक्षित रहेंगे।</string>
+    <string name="stats_empty_message">अभी तक कोई क्लिपबोर्ड या टेम्पलेट आँकड़े नहीं हैं। अपना ऑन-डिवाइस सारांश देखने के लिए कॉपी करना या टेम्पलेट बनाना शुरू करें।</string>
 </resources>

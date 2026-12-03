@@ -1878,4 +1878,14 @@
     <string name="scan_qr_url_warning">Only open links you trust.</string>
     <string name="scan_qr_action_open_link">Open link</string>
     <string name="scan_qr_action_call">Call</string>
+    <string name="settings_backup_reminder_banner">Your last backup is over 30 days old. Tap to create a new backup.</string>
+    <string name="settings_storage_breakdown_desc">DB: %1$s • Cache: %2$s • OCR: %3$s (%4$s)</string>
+    <string name="settings_clear_cache_title">Clear cache</string>
+    <string name="settings_clear_cache_desc">Temporary files only: %1$s</string>
+    <string name="settings_clear_cache_confirm_message">Remove temporary cache files? Your clips, templates, and vault data will not be touched.</string>
+    <string name="settings_clear_cache_action">Clear cache</string>
+    <string name="settings_clear_remembered_templates_title">Clear remembered template values</string>
+    <string name="settings_clear_remembered_templates_desc">Reset saved form inputs used when filling templates</string>
+    <string name="settings_clear_remembered_templates_confirm_message">Clear all remembered template form values? Your templates themselves will remain intact.</string>
+    <string name="stats_empty_message">No clipboard or template stats yet. Start copying or creating templates to see your on-device summary.</string>
 </resources>
