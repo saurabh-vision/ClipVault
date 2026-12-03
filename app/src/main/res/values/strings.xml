@@ -1888,4 +1888,12 @@
     <string name="settings_clear_remembered_templates_desc">Reset saved form inputs used when filling templates</string>
     <string name="settings_clear_remembered_templates_confirm_message">Clear all remembered template form values? Your templates themselves will remain intact.</string>
     <string name="stats_empty_message">No clipboard or template stats yet. Start copying or creating templates to see your on-device summary.</string>
+    <string name="error_no_permission">Permission is required to complete this action.</string>
+    <string name="error_no_app_to_handle">No app is installed to open this item.</string>
+    <string name="error_storage_full">Not enough storage space left on your device.</string>
+    <string name="error_file_corrupt">This file appears damaged or incomplete.</string>
+    <string name="error_wrong_password">Incorrect password. Please try again.</string>
+    <string name="error_keystore_invalidated">Device security keys changed (for example, lock screen or biometrics changed). Restore from backup or reset your vault.</string>
+    <string name="error_camera_unavailable">Camera is unavailable or in use by another app.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
 </resources>

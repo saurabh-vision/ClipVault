@@ -1888,4 +1888,12 @@
     <string name="settings_clear_remembered_templates_desc">टेम्पलेट भरते समय सहेजे गए फ़ॉर्म इनपुट रीसेट करें</string>
     <string name="settings_clear_remembered_templates_confirm_message">क्या सभी याद किए गए टेम्पलेट फ़ॉर्म मान साफ़ करें? आपके टेम्पलेट सुरक्षित रहेंगे।</string>
     <string name="stats_empty_message">अभी तक कोई क्लिपबोर्ड या टेम्पलेट आँकड़े नहीं हैं। अपना ऑन-डिवाइस सारांश देखने के लिए कॉपी करना या टेम्पलेट बनाना शुरू करें।</string>
+    <string name="error_no_permission">इस कार्य को पूरा करने के लिए अनुमति आवश्यक है।</string>
+    <string name="error_no_app_to_handle">इस आइटम को खोलने के लिए कोई ऐप इंस्टॉल नहीं है।</string>
+    <string name="error_storage_full">आपके डिवाइस पर पर्याप्त स्टोरेज स्थान नहीं बचा है।</string>
+    <string name="error_file_corrupt">यह फ़ाइल क्षतिग्रस्त या अधूरी प्रतीत होती है।</string>
+    <string name="error_wrong_password">गलत पासवर्ड। कृपया पुनः प्रयास करें।</string>
+    <string name="error_keystore_invalidated">डिवाइस सुरक्षा कुंजियाँ बदल गई हैं (उदाहरण के लिए लॉक स्क्रीन या बायोमेट्रिक्स बदले गए)। बैकअप से पुनर्स्थापित करें या वॉल्ट रीसेट करें।</string>
+    <string name="error_camera_unavailable">कैमरा उपलब्ध नहीं है या किसी अन्य ऐप द्वारा उपयोग में है।</string>
+    <string name="error_unknown">कुछ गड़बड़ हो गई। कृपया पुनः प्रयास करें।</string>
 </resources>

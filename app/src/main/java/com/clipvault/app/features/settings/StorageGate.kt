@@ -166,6 +166,7 @@ fun StorageErrorScreen(
     onRetry: () -> Unit,
     onResetDatabase: () -> Unit,
     modifier: Modifier = Modifier,
+    onRestoreFromBackup: (() -> Unit)? = null,
 ) {
     var showResetDialog by remember { mutableStateOf(false) }
 
@@ -224,6 +225,21 @@ fun StorageErrorScreen(
                     .testTag("storage_retry_button"),
             ) {
                 Text(text = stringResource(R.string.storage_action_try_again))
+            }
+
+            if ((reason == DatabaseFailure.KEY_INVALIDATED || reason == DatabaseFailure.KEY_UNAVAILABLE) &&
+                onRestoreFromBackup != null
+            ) {
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedButton(
+                    onClick = onRestoreFromBackup,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("storage_restore_backup_button"),
+                ) {
+                    Text(text = stringResource(R.string.settings_backup_restore_title))
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
