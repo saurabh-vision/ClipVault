@@ -22,6 +22,9 @@ import com.clipvault.app.features.vault.VaultResult
 import com.clipvault.app.security.LockManager
 import com.clipvault.app.security.LockState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
@@ -61,6 +65,7 @@ class ScanViewModel @Inject constructor(
     private var currentBitmap: Bitmap? = null
     private var rawOcrText: String = ""
     private var scanSettings = ScanSettings()
+    private var ocrJob: Job? = null
 
     var permissionGateway: PermissionGateway = DefaultPermissionGateway(application) { null }
 
@@ -184,12 +189,30 @@ class ScanViewModel @Inject constructor(
 
     fun onPickImageResult(uri: Uri?) {
         if (uri == null) return
+        ocrJob?.cancel()
         viewModelScope.launch {
-            _uiState.update { it.copy(isProcessing = true) }
-            val resolver = getApplication<Application>().contentResolver
-            val bitmap = ImagePrep.downscaleIfNecessary(
-                android.graphics.BitmapFactory.decodeStream(resolver.openInputStream(uri)),
-            )
+            _uiState.update { it.copy(isProcessing = true, ocrError = null) }
+            val bitmap = withContext(Dispatchers.IO) {
+                decodeUriSafely(uri)
+            }
+
+            if (bitmap == null) {
+                _uiState.update {
+                    if (it.scanMode == ScanMode.TEXT) {
+                        it.copy(
+                            hasCapturedFrame = true,
+                            ocrError = OcrError.ENGINE_INIT_FAILED,
+                            isProcessing = false,
+                        )
+                    } else {
+                        it.copy(
+                            qrResult = QrContent.Unsupported("", "Could not read the selected image."),
+                            isProcessing = false,
+                        )
+                    }
+                }
+                return@launch
+            }
 
             recycleCurrentBitmap()
             currentBitmap = bitmap
@@ -198,7 +221,9 @@ class ScanViewModel @Inject constructor(
                 _uiState.update { it.copy(hasCapturedFrame = true) }
                 runOcr(bitmap)
             } else {
-                val decodedQr = QrDecoder.decodeBitmap(bitmap, tryHarder = true)
+                val decodedQr = withContext(Dispatchers.Default) {
+                    QrDecoder.decodeBitmap(bitmap, tryHarder = true)
+                }
                 if (decodedQr != null) {
                     onQrDetected(decodedQr)
                 } else {
@@ -213,47 +238,113 @@ class ScanViewModel @Inject constructor(
         }
     }
 
-    private fun runOcr(bitmap: Bitmap) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isProcessing = true, ocrError = null) }
-            val prepared = ImagePrep.prepareForOcr(bitmap, scanSettings.enhanceContrast)
+    private fun decodeUriSafely(uri: Uri): Bitmap? {
+        val resolver = getApplication<Application>().contentResolver
+        return try {
+            val orientation = resolver.openInputStream(uri)?.use { stream ->
+                ImagePrep.readExifOrientation(stream)
+            } ?: android.media.ExifInterface.ORIENTATION_NORMAL
+            val degrees = ImagePrep.exifOrientationToDegrees(orientation)
 
-            val outcome = ocrEngine.recognize(
-                bitmap = prepared,
-                languages = _uiState.value.selectedLanguage,
-                pageSegMode = _uiState.value.pageSegMode,
-            )
+            val bounds = android.graphics.BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            resolver.openInputStream(uri)?.use { stream ->
+                android.graphics.BitmapFactory.decodeStream(stream, null, bounds)
+            }
+            val sampleSize = if (bounds.outWidth > 0 && bounds.outHeight > 0) {
+                ImagePrep.computeSampleSize(bounds.outWidth, bounds.outHeight, ImagePrep.MAX_LONGER_SIDE)
+            } else {
+                1
+            }
 
-            outcome.fold(
-                onSuccess = { result ->
-                    rawOcrText = result.text
-                    val textToDisplay = if (_uiState.value.isJoinLinesEnabled) {
-                        TesseractOcrEngine.joinLinesIntoParagraphs(result.text)
-                    } else {
-                        result.text
-                    }
-                    _uiState.update {
-                        it.copy(
-                            ocrResult = result,
-                            editableOcrText = textToDisplay,
-                            isProcessing = false,
-                        )
-                    }
-                    if (scanSettings.copyOcrResultAutomatically) {
-                        clipboardHelper.copy(result.text, false)
-                    }
-                },
-                onFailure = { error ->
-                    val ocrError = (error as? OcrExecutionException)?.error ?: OcrError.UNKNOWN
-                    _uiState.update {
-                        it.copy(
-                            ocrError = ocrError,
-                            isProcessing = false,
-                        )
-                    }
-                },
-            )
+            val decodeOpts = android.graphics.BitmapFactory.Options().apply {
+                inSampleSize = sampleSize
+            }
+            val decoded = resolver.openInputStream(uri)?.use { stream ->
+                android.graphics.BitmapFactory.decodeStream(stream, null, decodeOpts)
+            } ?: return null
+
+            val rotated = ImagePrep.rotateBitmap(decoded, degrees)
+            ImagePrep.downscaleIfNecessary(rotated)
+        } catch (_: OutOfMemoryError) {
+            null
+        } catch (_: Exception) {
+            null
         }
+    }
+
+    private fun runOcr(bitmap: Bitmap) {
+        ocrJob?.cancel()
+        ocrJob = viewModelScope.launch {
+            _uiState.update { it.copy(isProcessing = true, ocrError = null) }
+            try {
+                val prepared = withContext(Dispatchers.Default) {
+                    ImagePrep.prepareForOcr(bitmap, scanSettings.enhanceContrast)
+                }
+
+                var outcome = ocrEngine.recognize(
+                    bitmap = prepared,
+                    languages = _uiState.value.selectedLanguage,
+                    pageSegMode = _uiState.value.pageSegMode,
+                )
+
+                val err = (outcome.exceptionOrNull() as? OcrExecutionException)?.error
+                if (err == OcrError.OUT_OF_MEMORY) {
+                    val smaller = withContext(Dispatchers.Default) {
+                        ImagePrep.downscaleIfNecessary(prepared, maxSide = ImagePrep.MAX_LONGER_SIDE / 2)
+                    }
+                    outcome = ocrEngine.recognize(
+                        bitmap = smaller,
+                        languages = _uiState.value.selectedLanguage,
+                        pageSegMode = _uiState.value.pageSegMode,
+                    )
+                }
+
+                outcome.fold(
+                    onSuccess = { result ->
+                        rawOcrText = result.text
+                        val textToDisplay = if (_uiState.value.isJoinLinesEnabled) {
+                            TesseractOcrEngine.joinLinesIntoParagraphs(result.text)
+                        } else {
+                            result.text
+                        }
+                        _uiState.update {
+                            it.copy(
+                                ocrResult = result,
+                                editableOcrText = textToDisplay,
+                                isProcessing = false,
+                            )
+                        }
+                        if (scanSettings.copyOcrResultAutomatically) {
+                            clipboardHelper.copy(result.text, false)
+                        }
+                    },
+                    onFailure = { error ->
+                        val ocrError = (error as? OcrExecutionException)?.error ?: OcrError.UNKNOWN
+                        _uiState.update {
+                            it.copy(
+                                ocrError = ocrError,
+                                isProcessing = false,
+                            )
+                        }
+                    },
+                )
+            } catch (_: CancellationException) {
+                _uiState.update { it.copy(isProcessing = false) }
+            }
+        }
+    }
+
+    fun cancelOcr() {
+        ocrJob?.cancel()
+        ocrJob = null
+        scanAgain()
+    }
+
+    fun retryOcr() {
+        val bitmap = currentBitmap ?: return
+        runOcr(bitmap)
     }
 
     private suspend fun reRunOcrOnCurrentBitmap() {

@@ -63,6 +63,7 @@ fun CameraPreview(
     onError: (String) -> Unit,
     modifier: Modifier = Modifier,
     isScanningActive: Boolean = true,
+    captureTrigger: Int = 0,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -79,6 +80,18 @@ fun CameraPreview(
 
     LaunchedEffect(isTorchOn, cameraControl) {
         cameraControl?.enableTorch(isTorchOn)
+    }
+
+    LaunchedEffect(captureTrigger) {
+        val capture = imageCapture
+        if (captureTrigger > 0 && capture != null) {
+            captureFrameInMemory(
+                imageCapture = capture,
+                context = context,
+                onSuccess = onFrameCaptured,
+                onError = onError,
+            )
+        }
     }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -137,7 +150,7 @@ fun CameraPreview(
                         cameraControl = camera.cameraControl
                         onHasTorch(camera.cameraInfo.hasFlashUnit())
 
-                        setupTouchToFocus(previewView, camera)
+                        setupTouchAndZoom(previewView, camera)
                     } catch (e: Exception) {
                         onError(e.message ?: "Camera binding failed")
                     }
@@ -155,17 +168,28 @@ fun CameraPreview(
     }
 }
 
-private fun setupTouchToFocus(previewView: PreviewView, camera: Camera) {
+private fun setupTouchAndZoom(previewView: PreviewView, camera: Camera) {
+    val scaleDetector = ScaleGestureDetector(
+        previewView.context,
+        object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScale(detector: ScaleGestureDetector): Boolean {
+                val zoomState = camera.cameraInfo.zoomState.value ?: return false
+                val nextRatio = (zoomState.zoomRatio * detector.scaleFactor)
+                    .coerceIn(zoomState.minZoomRatio, zoomState.maxZoomRatio)
+                camera.cameraControl.setZoomRatio(nextRatio)
+                return true
+            }
+        },
+    )
     previewView.setOnTouchListener { _, event ->
-        if (event.action == MotionEvent.ACTION_UP) {
+        scaleDetector.onTouchEvent(event)
+        if (!scaleDetector.isInProgress && event.action == MotionEvent.ACTION_UP) {
             val factory = previewView.meteringPointFactory
             val point = factory.createPoint(event.x, event.y)
             val action = FocusMeteringAction.Builder(point).build()
             camera.cameraControl.startFocusAndMetering(action)
-            true
-        } else {
-            true
         }
+        true
     }
 }
 

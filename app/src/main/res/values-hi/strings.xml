@@ -1867,4 +1867,15 @@
     <string name="vault_one_time_hint">आपके पासवर्ड और नोट्स इस डिवाइस पर एन्क्रिप्टेड हैं। सुरक्षित रूप से देखने या कॉपी करने के लिए किसी भी प्रविष्टि पर टैप करें।</string>
     <string name="vault_backup_reminder_message">बैकअप बनाएं ताकि आप अपने पासवर्ड कभी न खोएं।</string>
     <string name="keyboard_vault_unverified_context">असत्यापित या बाहर रखे गए संदर्भों में वॉल्ट छिपा रहता है।</string>
+    <string name="scan_error_trained_data_missing">भाषा डेटा गुम या खराब है। कृपया पुनः प्रयास करें।</string>
+    <string name="scan_error_no_text">कोई पढ़ने योग्य टेक्स्ट नहीं मिला। बेहतर रोशनी में या स्थिर रखकर प्रयास करें।</string>
+    <string name="scan_error_oom">छवि बहुत बड़ी है। कृपया छोटी फ़ोटो चुनें।</string>
+    <string name="scan_error_timeout">टेक्स्ट पढ़ने में बहुत समय लगा। कृपया पुनः प्रयास करें।</string>
+    <string name="scan_error_unreadable">यह छवि पढ़ी नहीं जा सकी। कृपया दूसरी फ़ोटो आज़माएं।</string>
+    <string name="scan_action_retry">पुनः प्रयास करें</string>
+    <string name="scan_qr_wifi_security">सुरक्षा: %1$s</string>
+    <string name="scan_qr_wifi_password_masked">पासवर्ड: ••••••••</string>
+    <string name="scan_qr_url_warning">केवल उन्हीं लिंक को खोलें जिन पर आपको भरोसा हो।</string>
+    <string name="scan_qr_action_open_link">लिंक खोलें</string>
+    <string name="scan_qr_action_call">कॉल करें</string>
 </resources>

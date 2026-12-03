@@ -52,5 +52,12 @@ class OcrEngineTest {
         val stream2 = ByteArrayInputStream(testBytes)
         assertEquals(hash, TrainedDataHelper.calculateSha256(stream2))
     }
+
+    @Test
+    fun ocrLanguage_mapsToExpectedTesseractCodes() {
+        assertEquals("eng", OcrLanguage.ENGLISH.code)
+        assertEquals("hin", OcrLanguage.HINDI.code)
+        assertEquals("eng+hin", OcrLanguage.ENGLISH_AND_HINDI.code)
+    }
 }
 

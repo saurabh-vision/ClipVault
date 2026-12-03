@@ -60,6 +60,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -104,6 +105,7 @@ fun ScanScreen(
 
     var showLoginPicker by remember { mutableStateOf(false) }
     var eligibleLogins by remember { mutableStateOf<List<VaultEntrySummary>>(emptyList()) }
+    var captureTrigger by remember { mutableIntStateOf(0) }
 
     WindowSecurityEffect(isSecure = true)
 
@@ -186,110 +188,88 @@ fun ScanScreen(
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
-            when (uiState.permissionState) {
-                CameraPermissionState.GRANTED -> {
-                    if (uiState.scanMode == ScanMode.TEXT && (uiState.hasCapturedFrame || uiState.ocrResult != null)) {
-                        OcrResultView(
-                            uiState = uiState,
-                            onLanguageSelected = viewModel::setLanguage,
-                            onPsmToggled = {
-                                val next = if (uiState.pageSegMode == PageSegMode.AUTO) {
-                                    PageSegMode.SINGLE_BLOCK
-                                } else {
-                                    PageSegMode.AUTO
-                                }
-                                viewModel.setPageSegMode(next)
-                            },
-                            onJoinLinesToggled = viewModel::toggleJoinLines,
-                            onTextEdited = viewModel::updateEditableText,
-                            onCopyClick = { viewModel.copyToClipboard(uiState.editableOcrText) },
-                            onSaveClipClick = viewModel::saveOcrAsClip,
-                            onShareClick = {
-                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                    putExtra(Intent.EXTRA_TEXT, uiState.editableOcrText)
-                                    type = "text/plain"
-                                }
-                                context.startActivity(Intent.createChooser(sendIntent, null))
-                            },
-                            onTextToolsClick = { viewModel.triggerTextTools(uiState.editableOcrText) },
-                            onScanAgainClick = viewModel::scanAgain,
-                        )
-                    } else {
-                        CameraPreview(
-                            scanMode = uiState.scanMode,
-                            isTorchOn = uiState.isTorchOn,
-                            onHasTorch = viewModel::setHasTorch,
-                            onQrDetected = viewModel::onQrDetected,
-                            onFrameCaptured = viewModel::onFrameCaptured,
-                            onError = { error ->
-                                scope.launch { snackbarHostState.showSnackbar(error) }
-                            },
-                            isScanningActive = uiState.qrResult == null,
-                        )
+            when {
+                uiState.scanMode == ScanMode.TEXT &&
+                    (uiState.hasCapturedFrame || uiState.ocrResult != null || uiState.ocrError != null) -> {
+                    OcrResultView(
+                        uiState = uiState,
+                        onLanguageSelected = viewModel::setLanguage,
+                        onPsmToggled = {
+                            val next = if (uiState.pageSegMode == PageSegMode.AUTO) {
+                                PageSegMode.SINGLE_BLOCK
+                            } else {
+                                PageSegMode.AUTO
+                            }
+                            viewModel.setPageSegMode(next)
+                        },
+                        onJoinLinesToggled = viewModel::toggleJoinLines,
+                        onTextEdited = viewModel::updateEditableText,
+                        onCopyClick = { viewModel.copyToClipboard(uiState.editableOcrText) },
+                        onSaveClipClick = viewModel::saveOcrAsClip,
+                        onShareClick = {
+                            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                putExtra(Intent.EXTRA_TEXT, uiState.editableOcrText)
+                                type = "text/plain"
+                            }
+                            context.startActivity(Intent.createChooser(sendIntent, null))
+                        },
+                        onTextToolsClick = { viewModel.triggerTextTools(uiState.editableOcrText) },
+                        onScanAgainClick = viewModel::scanAgain,
+                        onRetryClick = viewModel::retryOcr,
+                    )
+                }
 
-                        // Bottom Action Controls
-                        Row(
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .fillMaxWidth()
-                                .padding(24.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                            verticalAlignment = Alignment.CenterVertically,
+                uiState.permissionState == CameraPermissionState.GRANTED -> {
+                    CameraPreview(
+                        scanMode = uiState.scanMode,
+                        isTorchOn = uiState.isTorchOn,
+                        onHasTorch = viewModel::setHasTorch,
+                        onQrDetected = viewModel::onQrDetected,
+                        onFrameCaptured = viewModel::onFrameCaptured,
+                        onError = { error ->
+                            scope.launch { snackbarHostState.showSnackbar(error) }
+                        },
+                        isScanningActive = uiState.qrResult == null,
+                        captureTrigger = captureTrigger,
+                    )
+
+                    // Bottom Action Controls
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(24.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        OutlinedButton(
+                            onClick = {
+                                photoPickerLauncher.launch(
+                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                                )
+                            },
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                         ) {
-                            OutlinedButton(
-                                onClick = {
-                                    photoPickerLauncher.launch(
-                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                                    )
-                                },
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                            ) {
-                                Icon(Icons.Default.Image, contentDescription = null)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(stringResource(R.string.scan_choose_image))
-                            }
-
-                            if (uiState.scanMode == ScanMode.TEXT) {
-                                Button(
-                                    onClick = {
-                                        // Shutter triggered from preview
-                                    },
-                                    modifier = Modifier.size(64.dp),
-                                    shape = CircleShape,
-                                ) {
-                                    Icon(
-                                        Icons.Default.CameraAlt,
-                                        contentDescription = stringResource(R.string.scan_capture_shutter),
-                                    )
-                                }
-                            }
+                            Icon(Icons.Default.Image, contentDescription = null)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.scan_choose_image))
                         }
 
-                        // QR Result Card Sheet
-                        uiState.qrResult?.let { qrContent ->
-                            QrResultSheet(
-                                content = qrContent,
-                                onDismiss = viewModel::scanAgain,
-                                onCopyClick = { text, sensitive -> viewModel.copyToClipboard(text, sensitive) },
-                                onSaveClipClick = { text -> viewModel.saveQrPlainTextAsClip(text) },
-                                onCreateLogin = { totp -> viewModel.createTotpLogin(totp) },
-                                onAddToLogin = { totp ->
-                                    scope.launch {
-                                        eligibleLogins = viewModel.loadEligibleLoginsWithoutTotp()
-                                        showLoginPicker = true
-                                    }
-                                },
-                                onSaveWifi = { wifi -> viewModel.createWifiEntry(wifi) },
-                                onScanNextMigration = viewModel::scanAgain,
-                                onCompleteMigration = viewModel::completeMigrationImport,
-                                migrationCount = uiState.accumulatedMigrationUris.size,
-                                modifier = Modifier
-                                    .align(Alignment.BottomCenter)
-                                    .fillMaxWidth(),
-                            )
+                        if (uiState.scanMode == ScanMode.TEXT) {
+                            Button(
+                                onClick = { captureTrigger++ },
+                                modifier = Modifier.size(64.dp),
+                                shape = CircleShape,
+                            ) {
+                                Icon(
+                                    Icons.Default.CameraAlt,
+                                    contentDescription = stringResource(R.string.scan_capture_shutter),
+                                )
+                            }
                         }
                     }
                 }
+
                 else -> {
                     PermissionGatewayView(
                         state = uiState.permissionState,
@@ -310,6 +290,30 @@ fun ScanScreen(
                         },
                     )
                 }
+            }
+
+            // QR Result Card Sheet (works from both live camera and gallery pick)
+            uiState.qrResult?.let { qrContent ->
+                QrResultSheet(
+                    content = qrContent,
+                    onDismiss = viewModel::scanAgain,
+                    onCopyClick = { text, sensitive -> viewModel.copyToClipboard(text, sensitive) },
+                    onSaveClipClick = { text -> viewModel.saveQrPlainTextAsClip(text) },
+                    onCreateLogin = { totp -> viewModel.createTotpLogin(totp) },
+                    onAddToLogin = { totp ->
+                        scope.launch {
+                            eligibleLogins = viewModel.loadEligibleLoginsWithoutTotp()
+                            showLoginPicker = true
+                        }
+                    },
+                    onSaveWifi = { wifi -> viewModel.createWifiEntry(wifi) },
+                    onScanNextMigration = viewModel::scanAgain,
+                    onCompleteMigration = viewModel::completeMigrationImport,
+                    migrationCount = uiState.accumulatedMigrationUris.size,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth(),
+                )
             }
 
             if (uiState.isProcessing) {
@@ -334,6 +338,13 @@ fun ScanScreen(
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = Color.White,
                             )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            OutlinedButton(onClick = viewModel::cancelOcr) {
+                                Text(
+                                    text = stringResource(R.string.action_cancel),
+                                    color = Color.White,
+                                )
+                            }
                         }
                     }
                 }

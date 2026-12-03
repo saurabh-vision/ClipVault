@@ -1,5 +1,7 @@
 package com.clipvault.app.features.scan
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,9 +19,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.OpenInBrowser
@@ -27,6 +31,7 @@ import androidx.compose.material.icons.filled.Payment
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Wifi
@@ -45,11 +50,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.clipvault.app.R
 import com.clipvault.app.features.totp.ParsedOtpAuth
+import com.clipvault.app.ui.components.BannerTone
+import com.clipvault.app.ui.components.InfoBanner
 
 /**
  * Fallback view explaining camera permission and providing photo-picker access.
@@ -149,6 +157,7 @@ fun OcrResultView(
     onTextToolsClick: () -> Unit,
     onScanAgainClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onRetryClick: () -> Unit = {},
 ) {
     val scrollState = rememberScrollState()
 
@@ -187,6 +196,30 @@ fun OcrResultView(
         }
 
         Spacer(modifier = Modifier.height(12.dp))
+
+        // Error banner with Retry
+        uiState.ocrError?.let { error ->
+            val errRes = when (error) {
+                OcrError.TRAINED_DATA_MISSING -> R.string.scan_error_trained_data_missing
+                OcrError.EMPTY_RESULT -> R.string.scan_error_no_text
+                OcrError.OUT_OF_MEMORY -> R.string.scan_error_oom
+                OcrError.TIMEOUT -> R.string.scan_error_timeout
+                OcrError.ENGINE_INIT_FAILED, OcrError.CANCELLED, OcrError.UNKNOWN -> R.string.scan_error_unreadable
+            }
+            InfoBanner(
+                message = stringResource(errRes),
+                tone = BannerTone.WARNING,
+                modifier = Modifier.padding(bottom = 12.dp),
+            )
+            OutlinedButton(
+                onClick = onRetryClick,
+                modifier = Modifier.padding(bottom = 12.dp),
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.scan_action_retry))
+            }
+        }
 
         // Low confidence warning
         if (uiState.ocrResult?.isLowConfidence == true) {
@@ -298,6 +331,7 @@ fun OcrResultView(
 /**
  * Bottom card displaying decoded QR payload and typed safe actions.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QrResultSheet(
     content: QrContent,
@@ -312,6 +346,7 @@ fun QrResultSheet(
     migrationCount: Int,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     ElevatedCard(
         modifier = modifier.padding(16.dp),
         colors = CardDefaults.elevatedCardColors(
@@ -382,9 +417,22 @@ fun QrResultSheet(
                 }
                 is QrContent.Wifi -> {
                     Text(text = content.ssid, style = MaterialTheme.typography.titleMedium)
-                    Text(text = "Security: ${content.security.name}", style = MaterialTheme.typography.bodySmall)
+                    Text(
+                        text = stringResource(R.string.scan_qr_wifi_security, content.security.name),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    if (!content.password.isNullOrEmpty()) {
+                        Text(
+                            text = stringResource(R.string.scan_qr_wifi_password_masked),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     Spacer(modifier = Modifier.height(12.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         Button(onClick = { onSaveWifi(content) }) {
                             Text(stringResource(R.string.scan_qr_action_save_wifi))
                         }
@@ -398,12 +446,110 @@ fun QrResultSheet(
                 is QrContent.Url -> {
                     Text(text = content.host, style = MaterialTheme.typography.titleMedium)
                     Text(text = content.normalizedUrl, style = MaterialTheme.typography.bodySmall)
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.scan_qr_url_warning),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
                     Spacer(modifier = Modifier.height(12.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { onCopyClick(content.normalizedUrl, false) }) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(content.normalizedUrl))
+                                runCatching { context.startActivity(intent) }
+                            },
+                        ) {
+                            Icon(Icons.Default.OpenInBrowser, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.scan_qr_action_open_link))
+                        }
+                        OutlinedButton(onClick = { onCopyClick(content.normalizedUrl, false) }) {
                             Text(stringResource(R.string.scan_action_copy))
                         }
                         OutlinedButton(onClick = { onSaveClipClick(content.normalizedUrl) }) {
+                            Text(stringResource(R.string.scan_action_save_clip))
+                        }
+                    }
+                }
+                is QrContent.Phone -> {
+                    Text(text = content.number, style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${content.number}"))
+                                runCatching { context.startActivity(intent) }
+                            },
+                        ) {
+                            Icon(Icons.Default.Call, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.scan_qr_action_call))
+                        }
+                        OutlinedButton(onClick = { onCopyClick(content.number, false) }) {
+                            Text(stringResource(R.string.scan_action_copy))
+                        }
+                        OutlinedButton(onClick = { onSaveClipClick(content.number) }) {
+                            Text(stringResource(R.string.scan_action_save_clip))
+                        }
+                    }
+                }
+                is QrContent.Email -> {
+                    Text(text = content.address, style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${content.address}"))
+                                runCatching { context.startActivity(intent) }
+                            },
+                        ) {
+                            Icon(Icons.Default.Email, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.scan_qr_action_email))
+                        }
+                        OutlinedButton(onClick = { onCopyClick(content.address, false) }) {
+                            Text(stringResource(R.string.scan_action_copy))
+                        }
+                        OutlinedButton(onClick = { onSaveClipClick(content.address) }) {
+                            Text(stringResource(R.string.scan_action_save_clip))
+                        }
+                    }
+                }
+                is QrContent.Sms -> {
+                    Text(text = content.number, style = MaterialTheme.typography.titleMedium)
+                    content.body?.let {
+                        Text(text = it.take(120), style = MaterialTheme.typography.bodySmall)
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Button(
+                            onClick = {
+                                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:${content.number}"))
+                                content.body?.let { intent.putExtra("sms_body", it) }
+                                runCatching { context.startActivity(intent) }
+                            },
+                        ) {
+                            Icon(Icons.Default.Sms, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(stringResource(R.string.scan_qr_action_sms))
+                        }
+                        OutlinedButton(onClick = { onCopyClick(content.number, false) }) {
+                            Text(stringResource(R.string.scan_action_copy))
+                        }
+                        OutlinedButton(onClick = { onSaveClipClick(content.number) }) {
                             Text(stringResource(R.string.scan_action_save_clip))
                         }
                     }

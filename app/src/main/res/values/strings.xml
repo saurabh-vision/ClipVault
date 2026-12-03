@@ -1867,4 +1867,15 @@
     <string name="vault_one_time_hint">Your passwords and notes are encrypted on this device. Tap any entry to reveal or copy safely.</string>
     <string name="vault_backup_reminder_message">Create a backup so you never lose your passwords.</string>
     <string name="keyboard_vault_unverified_context">Vault is hidden in unverified or excluded contexts.</string>
+    <string name="scan_error_trained_data_missing">Language data is missing or corrupted. Please retry.</string>
+    <string name="scan_error_no_text">No readable text found. Try better light or hold steady.</string>
+    <string name="scan_error_oom">Image is too large to process. Please try a smaller photo.</string>
+    <string name="scan_error_timeout">Reading text took too long. Please try again.</string>
+    <string name="scan_error_unreadable">Could not read this image. Please try another photo.</string>
+    <string name="scan_action_retry">Retry</string>
+    <string name="scan_qr_wifi_security">Security: %1$s</string>
+    <string name="scan_qr_wifi_password_masked">Password: ••••••••</string>
+    <string name="scan_qr_url_warning">Only open links you trust.</string>
+    <string name="scan_qr_action_open_link">Open link</string>
+    <string name="scan_qr_action_call">Call</string>
 </resources>

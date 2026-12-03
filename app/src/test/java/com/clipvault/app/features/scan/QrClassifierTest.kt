@@ -142,5 +142,13 @@ class QrClassifierTest {
         assertTrue(result is QrContent.PlainText)
         assertEquals("", (result as QrContent.PlainText).text)
     }
+
+    @Test
+    fun classify_vcard_fallsBackToPlainText() {
+        val vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:Asha\nEND:VCARD"
+        val result = QrClassifier.classify(vcard)
+        assertTrue(result is QrContent.PlainText)
+        assertEquals(vcard, (result as QrContent.PlainText).text)
+    }
 }
 
