@@ -289,5 +289,36 @@ class VaultKeyManagerTest {
         (unlockResult as CryptoResult.Success).data.lock()
     }
     }
+
+    @Test
+    fun changePassphrase_failureOrWeakNew_keepsOldPassphraseValid() {
+        runTest {
+            vaultKeyManager.createVault(
+                passphrase = masterPassphrase,
+                pbkdf2Iterations = testIterations,
+            )
+
+            // Attempt with wrong old passphrase
+            val wrongOld = vaultKeyManager.changePassphrase(
+                oldPassphrase = "wrong-old-passphrase".toCharArray(),
+                newPassphrase = "Another!Strong#Passphrase99".toCharArray(),
+                newIterations = testIterations,
+            )
+            assertTrue(wrongOld is CryptoResult.Failure)
+
+            // Attempt with weak new passphrase
+            val weakNew = vaultKeyManager.changePassphrase(
+                oldPassphrase = masterPassphrase,
+                newPassphrase = "123".toCharArray(),
+                newIterations = testIterations,
+            )
+            assertTrue(weakNew is CryptoResult.Failure)
+
+            // Original master passphrase still unlocks cleanly
+            val unlock = vaultKeyManager.unlockWithPassphrase(masterPassphrase)
+            assertTrue(unlock is CryptoResult.Success)
+            (unlock as CryptoResult.Success).data.lock()
+        }
+    }
 }
 

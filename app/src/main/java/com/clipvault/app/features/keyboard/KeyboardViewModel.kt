@@ -101,6 +101,7 @@ class KeyboardViewModel @Inject constructor(
     private val isDecryptingEntry = MutableStateFlow(false)
     private val expandedTotpConfig = MutableStateFlow<TotpConfig?>(null)
     private var expandedTotpHandle: TotpSecretHandle? = null
+    private var vaultAccessedInSession: Boolean = false
 
     private val selectedTemplateForChoice = MutableStateFlow<Template?>(null)
     private val selectedChoiceValues = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -348,6 +349,9 @@ class KeyboardViewModel @Inject constructor(
         selectedTab.value = tab
         sensitiveConfirmClipId.value = null
         selectedClipFolderId.value = null
+        if (tab == KeyboardTab.VAULT && lockManager?.state?.value is LockState.Unlocked) {
+            vaultAccessedInSession = true
+        }
     }
 
     fun onFilterSelected(selected: KeyboardFilter) {
@@ -402,6 +406,10 @@ class KeyboardViewModel @Inject constructor(
             clearExpandedVaultEntry()
             selectedToolsClipId.value = null
             selectedQuickTool.value = TextTool.KEYBOARD_QUICK_TOOLS.first()
+            if (vaultAccessedInSession) {
+                lockManager?.lock()
+                vaultAccessedInSession = false
+            }
         }
     }
 
@@ -412,6 +420,9 @@ class KeyboardViewModel @Inject constructor(
 
     fun onVaultEntryTapped(entryId: Long) {
         lockManager?.onUserInteraction()
+        if (lockManager?.state?.value is LockState.Unlocked) {
+            vaultAccessedInSession = true
+        }
         if (expandedEntryId.value == entryId) {
             clearExpandedVaultEntry()
             return

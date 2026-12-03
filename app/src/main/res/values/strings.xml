@@ -516,7 +516,7 @@
     <string name="vault_setup_title">Set up Vault</string>
     <string name="vault_setup_step_explain_title">Your Private Vault</string>
     <string name="vault_setup_step_explain_desc">Store sensitive notes, passwords, recovery phrases, and confidential data encrypted with your master passphrase.</string>
-    <string name="vault_setup_ack_text">I understand ClipVault has no cloud recovery. If I forget my master passphrase, my vault data cannot be recovered.</string>
+    <string name="vault_setup_ack_text">ClipVault has no servers and no recovery. If you forget this password, your vault cannot be opened by anyone. I understand.</string>
     <string name="vault_setup_continue">Continue</string>
     <string name="vault_setup_create_passphrase_title">Create Master Passphrase</string>
     <string name="vault_setup_create_passphrase_desc">Choose a strong passphrase. This passphrase encrypts your Vault Master Key.</string>
@@ -1864,4 +1864,7 @@
     <string name="template_empty_output">(empty output)</string>
     <string name="template_share_chooser">Share Template</string>
     <string name="action_dismiss">Dismiss</string>
+    <string name="vault_one_time_hint">Your passwords and notes are encrypted on this device. Tap any entry to reveal or copy safely.</string>
+    <string name="vault_backup_reminder_message">Create a backup so you never lose your passwords.</string>
+    <string name="keyboard_vault_unverified_context">Vault is hidden in unverified or excluded contexts.</string>
 </resources>

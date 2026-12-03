@@ -516,7 +516,7 @@
     <string name="vault_setup_title">Set up वॉल्ट</string>
     <string name="vault_setup_step_explain_title">Your Private वॉल्ट</string>
     <string name="vault_setup_step_explain_desc">Store sensitive नोट्स, passwords, recovery phrases, and confidential data एन्क्रिप्टेड with your master पासफ़्रेज़.</string>
-    <string name="vault_setup_ack_text">I understand ClipVault has no cloud recovery. If I forget my master पासफ़्रेज़, my वॉल्ट data cannot be recovered.</string>
+    <string name="vault_setup_ack_text">ClipVault के पास कोई सर्वर और कोई रिकवरी नहीं है। यदि आप यह पासवर्ड भूल जाते हैं, तो कोई भी आपका वॉल्ट नहीं खोल सकता। मैं समझता/समझती हूँ।</string>
     <string name="vault_setup_continue">Continue</string>
     <string name="vault_setup_create_passphrase_title">Create Master पासफ़्रेज़</string>
     <string name="vault_setup_create_passphrase_desc">Choose a strong पासफ़्रेज़. This पासफ़्रेज़ encrypts your वॉल्ट Master Key.</string>
@@ -1864,4 +1864,7 @@
     <string name="template_empty_output">(खाली आउटपुट)</string>
     <string name="template_share_chooser">टेम्पलेट साझा करें</string>
     <string name="action_dismiss">बंद करें</string>
+    <string name="vault_one_time_hint">आपके पासवर्ड और नोट्स इस डिवाइस पर एन्क्रिप्टेड हैं। सुरक्षित रूप से देखने या कॉपी करने के लिए किसी भी प्रविष्टि पर टैप करें।</string>
+    <string name="vault_backup_reminder_message">बैकअप बनाएं ताकि आप अपने पासवर्ड कभी न खोएं।</string>
+    <string name="keyboard_vault_unverified_context">असत्यापित या बाहर रखे गए संदर्भों में वॉल्ट छिपा रहता है।</string>
 </resources>

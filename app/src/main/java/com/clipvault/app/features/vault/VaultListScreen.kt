@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -48,7 +49,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.clipvault.app.ui.components.BannerTone
+import com.clipvault.app.ui.components.InfoBanner
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -364,6 +368,8 @@ fun VaultListScreen(
     var showTypePicker by remember { mutableStateOf(false) }
     var showOverflowMenu by remember { mutableStateOf(false) }
     var movingEntryId by remember { mutableStateOf<Long?>(null) }
+    var hintDismissed by rememberSaveable { mutableStateOf(false) }
+    var backupReminderDismissed by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val focusManager = LocalFocusManager.current
 
@@ -593,6 +599,45 @@ fun VaultListScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         if (!uiState.isSearchActive) {
+                            if (!hintDismissed) {
+                                item(key = "vault_one_time_hint") {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        InfoBanner(
+                                            message = stringResource(R.string.vault_one_time_hint),
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        IconButton(onClick = { hintDismissed = true }) {
+                                            Icon(
+                                                imageVector = Icons.Default.Close,
+                                                contentDescription = stringResource(R.string.action_dismiss),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            if (uiState.totalCount >= 3 && !backupReminderDismissed) {
+                                item(key = "vault_backup_reminder") {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.fillMaxWidth(),
+                                    ) {
+                                        InfoBanner(
+                                            message = stringResource(R.string.vault_backup_reminder_message),
+                                            tone = BannerTone.WARNING,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        IconButton(onClick = { backupReminderDismissed = true }) {
+                                            Icon(
+                                                imageVector = Icons.Default.Close,
+                                                contentDescription = stringResource(R.string.action_dismiss),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                             item(key = "vault_health_summary") {
                                 VaultHealthSummaryCard(
                                     report = uiState.healthReport,

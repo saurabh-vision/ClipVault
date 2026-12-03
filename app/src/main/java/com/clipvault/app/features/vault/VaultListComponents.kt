@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.clipvault.app.R
 import com.clipvault.app.features.health.HealthReport
+import com.clipvault.app.ui.components.EmptyState
 
 @Composable
 fun VaultEmptyState(
@@ -82,61 +83,20 @@ fun VaultEmptyState(
     onAddFirstEntry: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        val icon = if (isSearch) Icons.Default.SearchOff else Icons.Default.Lock
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(72.dp),
-            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        val title = if (isSearch) {
-            stringResource(R.string.vault_search_empty_title)
-        } else {
-            stringResource(R.string.vault_empty_title)
-        }
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        val desc = if (isSearch) {
-            stringResource(R.string.vault_search_empty_desc, searchQuery)
-        } else {
-            stringResource(R.string.vault_empty_desc)
-        }
-
-        Text(
-            text = desc,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-
-        if (!isSearch) {
-            Spacer(modifier = Modifier.height(24.dp))
-            Button(onClick = onAddFirstEntry) {
-                Icon(imageVector = Icons.Default.Add, contentDescription = null)
-                Spacer(modifier = Modifier.size(8.dp))
-                Text(stringResource(R.string.vault_empty_add_first))
-            }
-        }
+    val icon = if (isSearch) Icons.Default.SearchOff else Icons.Default.Lock
+    val message = if (isSearch) {
+        stringResource(R.string.vault_search_empty_desc, searchQuery)
+    } else {
+        "${stringResource(R.string.vault_empty_title)}\n\n${stringResource(R.string.vault_empty_desc)}"
     }
+
+    EmptyState(
+        icon = icon,
+        message = message,
+        actionLabel = if (!isSearch) stringResource(R.string.vault_empty_add_first) else null,
+        onActionClick = if (!isSearch) onAddFirstEntry else null,
+        modifier = modifier,
+    )
 }
 
 @Composable

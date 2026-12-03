@@ -204,5 +204,27 @@ class VaultListViewModelTest {
         assertTrue(state.summaries.first().isFavorite)
     }
     }
+
+    @Test
+    fun searchQuery_matchesTitleAndSubtitleOnly_excludesSecretFields() {
+        runTest(testDispatcher) {
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+            advanceTimeBy(300L)
+            testScheduler.advanceUntilIdle()
+
+            // Search by title matches
+            viewModel.setSearchActive(true)
+            viewModel.setSearchQuery("GitHub")
+            advanceTimeBy(300L)
+            testScheduler.advanceUntilIdle()
+            assertEquals(1, viewModel.uiState.value.summaries.size)
+
+            // Search by secret-like string not in title/subtitle returns empty
+            viewModel.setSearchQuery("s3cr3tP@ssw0rd")
+            advanceTimeBy(300L)
+            testScheduler.advanceUntilIdle()
+            assertTrue(viewModel.uiState.value.summaries.isEmpty())
+        }
+    }
 }
 

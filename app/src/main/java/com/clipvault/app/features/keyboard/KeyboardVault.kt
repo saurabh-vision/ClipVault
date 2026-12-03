@@ -169,15 +169,26 @@ fun VaultTabContent(
             )
         }
         is LockState.Unlocked -> {
-            VaultUnlockedContent(
-                uiState = uiState,
-                onFilterSelected = onFilterSelected,
-                onEntryTapped = onEntryTapped,
-                onActionClicked = onActionClicked,
-                onTotpClicked = onTotpClicked,
-                timeProvider = timeProvider,
-                modifier = modifier,
-            )
+            if (uiState.isExcludedAppHidden || uiState.inputContext.sourcePackage.isNullOrBlank()) {
+                VaultKeyboardPlaceholder(
+                    title = stringResource(R.string.keyboard_vault_locked_title),
+                    description = stringResource(R.string.keyboard_vault_unverified_context),
+                    icon = Icons.Default.Security,
+                    actionLabel = stringResource(R.string.keyboard_vault_open_app),
+                    onAction = onOpenApp,
+                    modifier = modifier,
+                )
+            } else {
+                VaultUnlockedContent(
+                    uiState = uiState,
+                    onFilterSelected = onFilterSelected,
+                    onEntryTapped = onEntryTapped,
+                    onActionClicked = onActionClicked,
+                    onTotpClicked = onTotpClicked,
+                    timeProvider = timeProvider,
+                    modifier = modifier,
+                )
+            }
         }
     }
 }
