@@ -4,12 +4,14 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.BackHandler
 import com.clipvault.app.features.onboarding.SetupStatusDetector
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,7 +33,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -52,9 +56,13 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import com.clipvault.app.ui.components.AppSearchField
 import com.clipvault.app.data.local.ClearDelay
 import com.clipvault.app.features.rules.RuleValidation
 import androidx.compose.runtime.Composable
@@ -318,6 +326,7 @@ fun ClipboardRoute(
         onDeleteSelectedPermanently = viewModel::onDeleteSelectedPermanently,
         onEmptyTrash = viewModel::onEmptyTrash,
         onAddClip = viewModel::onAddClip,
+        onUpdateClipContent = viewModel::onUpdateClipContent,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onSubmitSearch = viewModel::onSubmitSearch,
         onClearSearch = viewModel::onClearSearch,
@@ -445,6 +454,7 @@ fun ClipboardScreen(
     onEmptyTrash: () -> Unit,
     onAddClip: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onUpdateClipContent: (Long, String) -> Unit = { _, _ -> },
     onSearchQueryChange: (String) -> Unit = {},
     onSubmitSearch: (String) -> Unit = {},
     onClearSearch: () -> Unit = {},
@@ -493,9 +503,14 @@ fun ClipboardScreen(
     var isBulkExpiryOpen by remember { mutableStateOf(false) }
     var moreActionsClipId by remember { mutableStateOf<Long?>(null) }
     var toolsClipId by remember { mutableStateOf<Long?>(null) }
+    var detailClipId by remember { mutableStateOf<Long?>(null) }
     var showMergeSheet by remember { mutableStateOf(false) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    BackHandler(enabled = uiState.isSelectionMode) {
+        onClearSelection()
+    }
 
     // Reset scroll position on filter transition
     LaunchedEffect(uiState.filter) {
@@ -595,6 +610,18 @@ fun ClipboardScreen(
                 )
             }
 
+            // Persistent search bar at top of Clips tab
+            if (!isTrashView && !uiState.isSelectionMode && !isSearchActive) {
+                AppSearchField(
+                    query = uiState.searchQuery,
+                    onQueryChange = onSearchQueryChange,
+                    placeholder = stringResource(R.string.search_clips_hint),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                )
+            }
+
             // Horizontally scrollable folder chip row
             if (!isTrashView && uiState.folders.isNotEmpty()) {
                 FolderFilterChipRow(
@@ -611,7 +638,7 @@ fun ClipboardScreen(
             )
 
             // Date filter row while search is active
-            if (isSearchActive) {
+            if (isSearchActive || uiState.searchQuery.isNotEmpty() || uiState.dateFilter != DateFilter.ANY) {
                 DateFilterChipRow(
                     selectedDateFilter = uiState.dateFilter,
                     onDateFilterChange = onDateFilterChange,
@@ -663,10 +690,13 @@ fun ClipboardScreen(
                         filter = uiState.filter,
                         onAddClipClick = { showAddClipSheet = true },
                         isSearching = uiState.isSearching,
+                        searchQuery = uiState.searchQuery,
                         onClearSearchClick = {
                             onClearSearch()
                             onDateFilterChange(DateFilter.ANY)
                         },
+                        showSetupShortcut = SetupStatusDetector.shouldShowSetupCard(uiState.setupStatus),
+                        onTryItClick = onFixSetupClick,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -718,38 +748,123 @@ fun ClipboardScreen(
                                 key = { it.id },
                                 contentType = { "clip_card" },
                             ) { clip ->
-                                ClipCard(
-                                    clip = clip,
-                                    isSelected = uiState.selectedIds.contains(clip.id),
-                                    isSelectionMode = uiState.isSelectionMode,
-                                    isTrashView = isTrashView,
-                                    nowMillis = currentNowMillis,
-                                    matchedTerms = uiState.matchedTerms,
-                                    trashRetention = uiState.trashRetention,
-                                    onClick = { onClipClick(clip) },
-                                    onLongClick = { onClipLongClick(clip) },
-                                    onTogglePin = { onTogglePin(clip) },
-                                    onToggleFavorite = { onToggleFavorite(clip) },
-                                    onCopy = { onCopyClip(clip) },
-                                    onShare = { onShareClip(clip) },
-                                    onTrash = { onTrashClip(clip.id) },
-                                    onRestore = { onRestoreClip(clip.id) },
-                                    onDeletePermanently = { clipToDeletePermanently = clip.id },
-                                    folder = uiState.foldersMap[clip.folderId],
-                                    onMoveToFolder = { movingClipId = clip.id },
-                                    onSetExpiry = { expiryClipId = clip.id },
-                                    onRemoveExpiry = { onSetClipExpiry(clip.id, null) },
-                                    showActionButton = uiState.toolsSettings.showActionButton,
-                                    onPrimaryAction = { action -> onSmartAction(clip, action) },
-                                    onMoreActions = { moreActionsClipId = clip.id },
-                                    onOpenTools = { toolsClipId = clip.id },
-                                    modifier = Modifier.animateItem(),
-                                )
+                                val cardContent: @Composable (Modifier) -> Unit = { itemModifier ->
+                                    ClipCard(
+                                        clip = clip,
+                                        isSelected = uiState.selectedIds.contains(clip.id),
+                                        isSelectionMode = uiState.isSelectionMode,
+                                        isTrashView = isTrashView,
+                                        nowMillis = currentNowMillis,
+                                        matchedTerms = uiState.matchedTerms,
+                                        trashRetention = uiState.trashRetention,
+                                        onClick = { onClipClick(clip) },
+                                        onLongClick = { onClipLongClick(clip) },
+                                        onTogglePin = { onTogglePin(clip) },
+                                        onToggleFavorite = { onToggleFavorite(clip) },
+                                        onCopy = { onCopyClip(clip) },
+                                        onShare = { onShareClip(clip) },
+                                        onTrash = { onTrashClip(clip.id) },
+                                        onRestore = { onRestoreClip(clip.id) },
+                                        onDeletePermanently = { clipToDeletePermanently = clip.id },
+                                        folder = uiState.foldersMap[clip.folderId],
+                                        onMoveToFolder = { movingClipId = clip.id },
+                                        onSetExpiry = { expiryClipId = clip.id },
+                                        onRemoveExpiry = { onSetClipExpiry(clip.id, null) },
+                                        showActionButton = uiState.toolsSettings.showActionButton,
+                                        onPrimaryAction = { action -> onSmartAction(clip, action) },
+                                        onMoreActions = { moreActionsClipId = clip.id },
+                                        onOpenTools = { toolsClipId = clip.id },
+                                        onOpenDetail = { detailClipId = clip.id },
+                                        modifier = itemModifier,
+                                    )
+                                }
+
+                                if (!uiState.isSelectionMode && !isTrashView) {
+                                    val dismissState = rememberSwipeToDismissBoxState(
+                                        confirmValueChange = { value ->
+                                            when (value) {
+                                                SwipeToDismissBoxValue.StartToEnd -> {
+                                                    onTogglePin(clip)
+                                                    false
+                                                }
+                                                SwipeToDismissBoxValue.EndToStart -> {
+                                                    onTrashClip(clip.id)
+                                                    false
+                                                }
+                                                SwipeToDismissBoxValue.Settled -> false
+                                            }
+                                        },
+                                    )
+                                    SwipeToDismissBox(
+                                        state = dismissState,
+                                        modifier = Modifier.animateItem(),
+                                        backgroundContent = {
+                                            val direction = dismissState.dismissDirection
+                                            val bgColor = when (direction) {
+                                                SwipeToDismissBoxValue.StartToEnd ->
+                                                    MaterialTheme.colorScheme.primaryContainer
+                                                SwipeToDismissBoxValue.EndToStart ->
+                                                    MaterialTheme.colorScheme.errorContainer
+                                                SwipeToDismissBoxValue.Settled ->
+                                                    MaterialTheme.colorScheme.surface
+                                            }
+                                            val alignment = when (direction) {
+                                                SwipeToDismissBoxValue.StartToEnd -> Alignment.CenterStart
+                                                else -> Alignment.CenterEnd
+                                            }
+                                            Box(
+                                                contentAlignment = alignment,
+                                                modifier = Modifier
+                                                    .fillMaxSize()
+                                                    .background(
+                                                        color = bgColor,
+                                                        shape = MaterialTheme.shapes.medium,
+                                                    )
+                                                    .padding(horizontal = 20.dp),
+                                            ) {
+                                                when (direction) {
+                                                    SwipeToDismissBoxValue.StartToEnd -> Icon(
+                                                        imageVector = Icons.Default.PushPin,
+                                                        contentDescription = stringResource(R.string.action_pin),
+                                                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    )
+                                                    SwipeToDismissBoxValue.EndToStart -> Icon(
+                                                        imageVector = Icons.Default.Delete,
+                                                        contentDescription = stringResource(R.string.action_trash),
+                                                        tint = MaterialTheme.colorScheme.onErrorContainer,
+                                                    )
+                                                    SwipeToDismissBoxValue.Settled -> Unit
+                                                }
+                                            }
+                                        },
+                                        content = { cardContent(Modifier) },
+                                    )
+                                } else {
+                                    cardContent(Modifier.animateItem())
+                                }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+
+    detailClipId?.let { clipId ->
+        val clip = uiState.clips.firstOrNull { it.id == clipId }
+        if (clip != null && !isTrashView) {
+            ClipDetailBottomSheet(
+                clip = clip,
+                sheetState = sheetState,
+                onDismiss = { detailClipId = null },
+                onCopy = { onCopyClip(clip) },
+                onShare = { onShareClip(clip) },
+                onTogglePin = { onTogglePin(clip) },
+                onSaveEdit = { newText -> onUpdateClipContent(clip.id, newText) },
+                onDelete = { onTrashClip(clip.id) },
+            )
+        } else {
+            detailClipId = null
         }
     }
 

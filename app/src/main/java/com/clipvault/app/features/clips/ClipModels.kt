@@ -19,6 +19,7 @@ import java.util.Locale
  */
 enum class ClipFilter {
     ALL,
+    PINNED,
     FAVORITES,
     OTP,
     URL,
@@ -140,6 +141,7 @@ enum class ClipSectionType {
     PINNED,
     TODAY,
     YESTERDAY,
+    THIS_WEEK,
     EARLIER,
 }
 
@@ -188,16 +190,19 @@ fun groupClipsByRecency(
 
     val todayDate = Instant.ofEpochMilli(nowMillis).atZone(zoneId).toLocalDate()
     val yesterdayDate = todayDate.minusDays(1)
+    val weekCutoffDate = todayDate.minusDays(7)
 
     val todayClips = mutableListOf<Clip>()
     val yesterdayClips = mutableListOf<Clip>()
+    val thisWeekClips = mutableListOf<Clip>()
     val earlierClips = mutableListOf<Clip>()
 
     unpinnedClips.forEach { clip ->
         val clipDate = Instant.ofEpochMilli(clip.updatedAt).atZone(zoneId).toLocalDate()
-        when (clipDate) {
-            todayDate -> todayClips.add(clip)
-            yesterdayDate -> yesterdayClips.add(clip)
+        when {
+            clipDate == todayDate -> todayClips.add(clip)
+            clipDate == yesterdayDate -> yesterdayClips.add(clip)
+            clipDate.isAfter(weekCutoffDate) && clipDate.isBefore(yesterdayDate) -> thisWeekClips.add(clip)
             else -> earlierClips.add(clip)
         }
     }
@@ -218,6 +223,16 @@ fun groupClipsByRecency(
                 type = ClipSectionType.YESTERDAY,
                 titleRes = R.string.section_yesterday,
                 clips = yesterdayClips,
+            ),
+        )
+    }
+
+    if (thisWeekClips.isNotEmpty()) {
+        result.add(
+            ClipSection(
+                type = ClipSectionType.THIS_WEEK,
+                titleRes = R.string.section_this_week,
+                clips = thisWeekClips,
             ),
         )
     }

@@ -78,28 +78,37 @@ class ClipboardFormattersTest {
             updatedAt = ZonedDateTime.of(2026, 11, 3, 23, 58, 0, 0, zoneUtc).toInstant().toEpochMilli(),
         )
 
-        // 2 days ago (2026-11-02 15:00:00) -> EARLIER
-        val clipEarlier = createTestClip(
+        // 2 days ago (2026-11-02 15:00:00) -> THIS_WEEK
+        val clipThisWeek = createTestClip(
             id = 3,
             updatedAt = ZonedDateTime.of(2026, 11, 2, 15, 0, 0, 0, zoneUtc).toInstant().toEpochMilli(),
         )
 
+        // 8 days ago (2026-10-27 15:00:00) -> EARLIER
+        val clipEarlier = createTestClip(
+            id = 4,
+            updatedAt = ZonedDateTime.of(2026, 10, 27, 15, 0, 0, 0, zoneUtc).toInstant().toEpochMilli(),
+        )
+
         val sections = groupClipsByRecency(
-            clips = listOf(clipToday, clipYesterday, clipEarlier),
+            clips = listOf(clipToday, clipYesterday, clipThisWeek, clipEarlier),
             filter = ClipFilter.ALL,
             nowMillis = now,
             zoneId = zoneUtc,
         )
 
-        assertEquals(3, sections.size)
+        assertEquals(4, sections.size)
         assertEquals(ClipSectionType.TODAY, sections[0].type)
         assertEquals(listOf(clipToday), sections[0].clips)
 
         assertEquals(ClipSectionType.YESTERDAY, sections[1].type)
         assertEquals(listOf(clipYesterday), sections[1].clips)
 
-        assertEquals(ClipSectionType.EARLIER, sections[2].type)
-        assertEquals(listOf(clipEarlier), sections[2].clips)
+        assertEquals(ClipSectionType.THIS_WEEK, sections[2].type)
+        assertEquals(listOf(clipThisWeek), sections[2].clips)
+
+        assertEquals(ClipSectionType.EARLIER, sections[3].type)
+        assertEquals(listOf(clipEarlier), sections[3].clips)
     }
 
     @Test
@@ -175,7 +184,7 @@ class ClipboardFormattersTest {
         )
         val elapsedMs = (System.nanoTime() - startTime) / 1_000_000
 
-        assertEquals(4, sections.size)
+        assertEquals(5, sections.size)
         // Grouping 5,000 items should take well under 500ms even under heavy CPU load
         assertTrue("Expected < 500ms, took $elapsedMs ms", elapsedMs < 500)
     }

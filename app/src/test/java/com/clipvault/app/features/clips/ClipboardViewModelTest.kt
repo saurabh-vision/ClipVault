@@ -494,5 +494,50 @@ class ClipboardViewModelTest {
         }
     }
     }
+
+    @Test
+    fun pinnedFilterAndSearchComposition_returnsMatchingPinnedClips() {
+        runTest(testDispatcher) {
+            val pinnedId = (repository.saveClip("Pinned alpha clip", ClipSource.MANUAL) as SaveResult.Created).id
+            repository.setPinned(pinnedId, true)
+            repository.saveClip("Unpinned alpha clip", ClipSource.MANUAL)
+
+            viewModel.uiState.test {
+                advanceUntilIdle()
+                viewModel.onFilterChange(ClipFilter.PINNED)
+                advanceUntilIdle()
+
+                var state = expectMostRecentItem()
+                assertEquals(1, state.clips.size)
+                assertEquals("Pinned alpha clip", state.clips[0].content)
+
+                viewModel.onSubmitSearch("alpha")
+                advanceUntilIdle()
+
+                state = expectMostRecentItem()
+                assertEquals(1, state.clips.size)
+                assertEquals(pinnedId, state.clips[0].id)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+    }
+
+    @Test
+    fun onUpdateClipContent_updatesTextInPlace() {
+        runTest(testDispatcher) {
+            val id = (repository.saveClip("Original text", ClipSource.MANUAL) as SaveResult.Created).id
+
+            viewModel.uiState.test {
+                advanceUntilIdle()
+                viewModel.onUpdateClipContent(id, "Updated text")
+                advanceUntilIdle()
+
+                val state = expectMostRecentItem()
+                assertEquals(1, state.clips.size)
+                assertEquals("Updated text", state.clips[0].content)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+    }
 }
 

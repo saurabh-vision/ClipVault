@@ -61,6 +61,12 @@ class SearchQueryBuilderTest {
     }
 
     @Test
+    fun buildFtsQuery_danglingSpecialChars_sanitizesSafely() {
+        assertEquals("\"a\"*", SearchQueryBuilder.buildFtsQuery("\"a*("))
+        assertNull(SearchQueryBuilder.buildFtsQuery("***()"))
+    }
+
+    @Test
     fun fuzz_randomInput_neverThrows() {
         val random = Random(42)
         val chars = "abcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+-=[]{}|;':\",./<>?~` \t\n\r"

@@ -59,6 +59,9 @@ interface ClipDao {
     @Query("SELECT * FROM clips WHERE isFavorite = 1 AND deletedAt IS NULL ORDER BY isPinned DESC, updatedAt DESC")
     fun observeFavorites(): Flow<List<ClipEntity>>
 
+    @Query("SELECT * FROM clips WHERE isPinned = 1 AND deletedAt IS NULL ORDER BY updatedAt DESC")
+    fun observePinned(): Flow<List<ClipEntity>>
+
     @Query("SELECT * FROM clips WHERE type = :type AND deletedAt IS NULL ORDER BY isPinned DESC, updatedAt DESC")
     fun observeByType(type: ClipType): Flow<List<ClipEntity>>
 
@@ -212,6 +215,17 @@ interface ClipDao {
     @Query("UPDATE clips SET isFavorite = :favorite WHERE id = :id")
     suspend fun setFavorite(id: Long, favorite: Boolean): Int
 
+    @Query(
+        "UPDATE clips SET content = :content, contentHash = :contentHash, type = :type, updatedAt = :updatedAt WHERE id = :id",
+    )
+    suspend fun updateContent(
+        id: Long,
+        content: String,
+        contentHash: String,
+        type: ClipType,
+        updatedAt: Long,
+    ): Int
+
     @Query("UPDATE clips SET deletedAt = :deletedAt WHERE id = :id")
     suspend fun moveToTrash(id: Long, deletedAt: Long): Int
 
@@ -358,6 +372,11 @@ class DelegatingClipDao @Inject constructor(
             it.database.clipDao().observeFavorites()
         }
 
+    override fun observePinned(): Flow<List<ClipEntity>> =
+        databaseProvider.state.filterIsInstance<DatabaseState.Ready>().flatMapLatest {
+            it.database.clipDao().observePinned()
+        }
+
     override fun observeByType(type: ClipType): Flow<List<ClipEntity>> =
         databaseProvider.state.filterIsInstance<DatabaseState.Ready>().flatMapLatest {
             it.database.clipDao().observeByType(type)
@@ -465,6 +484,21 @@ class DelegatingClipDao @Inject constructor(
 
     override suspend fun setFavorite(id: Long, favorite: Boolean): Int =
         databaseProvider.getDatabase().clipDao().setFavorite(id, favorite)
+
+    override suspend fun updateContent(
+        id: Long,
+        content: String,
+        contentHash: String,
+        type: ClipType,
+        updatedAt: Long,
+    ): Int =
+        databaseProvider.getDatabase().clipDao().updateContent(
+            id = id,
+            content = content,
+            contentHash = contentHash,
+            type = type,
+            updatedAt = updatedAt,
+        )
 
     override suspend fun moveToTrash(id: Long, deletedAt: Long): Int =
         databaseProvider.getDatabase().clipDao().moveToTrash(id, deletedAt)

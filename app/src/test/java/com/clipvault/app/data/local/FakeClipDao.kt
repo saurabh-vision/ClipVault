@@ -79,6 +79,12 @@ class FakeClipDao : ClipDao {
             )
     }
 
+    override fun observePinned(): Flow<List<ClipEntity>> = clipsMap.map { map ->
+        map.values
+            .filter { it.isPinned && it.deletedAt == null }
+            .sortedByDescending { it.updatedAt }
+    }
+
     override fun observeByType(type: ClipType): Flow<List<ClipEntity>> = clipsMap.map { map ->
         map.values
             .filter { it.type == type && it.deletedAt == null }
@@ -176,6 +182,33 @@ class FakeClipDao : ClipDao {
             if (existing != null) {
                 affected = 1
                 current + (id to existing.copy(isFavorite = favorite))
+            } else {
+                current
+            }
+        }
+        return affected
+    }
+
+    override suspend fun updateContent(
+        id: Long,
+        content: String,
+        contentHash: String,
+        type: ClipType,
+        updatedAt: Long,
+    ): Int {
+        var affected = 0
+        clipsMap.update { current ->
+            val existing = current[id]
+            if (existing != null) {
+                affected = 1
+                current + (
+                    id to existing.copy(
+                        content = content,
+                        contentHash = contentHash,
+                        type = type,
+                        updatedAt = updatedAt,
+                    )
+                )
             } else {
                 current
             }

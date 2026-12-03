@@ -203,6 +203,7 @@ class ClipboardViewModel(
         val baseFlow = if (state.effectiveQuery.isBlank() && state.dateFilter == DateFilter.ANY) {
             when (state.filter) {
                 ClipFilter.ALL -> clipRepository.observeActive()
+                ClipFilter.PINNED -> clipRepository.observePinned()
                 ClipFilter.FAVORITES -> clipRepository.observeFavorites()
                 ClipFilter.TRASH -> clipRepository.observeTrash()
                 ClipFilter.OTP -> clipRepository.observeByType(ClipType.OTP)
@@ -476,6 +477,17 @@ class ClipboardViewModel(
                 clipRepository.setFavorite(clip.id, !clip.isFavorite)
             }.onFailure {
                 userMessage.value = UiMessage.Error("Failed to update favorite state")
+            }
+        }
+    }
+
+    fun onUpdateClipContent(clipId: Long, newContent: String) {
+        if (newContent.isBlank()) return
+        viewModelScope.launch {
+            runCatching {
+                clipRepository.updateContent(clipId, newContent)
+            }.onFailure {
+                userMessage.value = UiMessage.Error("Failed to update clip")
             }
         }
     }

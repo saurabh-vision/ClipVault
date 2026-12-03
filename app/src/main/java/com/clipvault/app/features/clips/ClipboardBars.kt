@@ -434,6 +434,7 @@ internal fun FilterChipRow(
 ) {
     val filters = listOf(
         ClipFilter.ALL to R.string.filter_all,
+        ClipFilter.PINNED to R.string.filter_pinned,
         ClipFilter.FAVORITES to R.string.filter_favorites,
         ClipFilter.OTP to R.string.filter_otp,
         ClipFilter.URL to R.string.filter_url,

@@ -82,6 +82,7 @@ class ClipRepositoryException(
 @Suppress("TooManyFunctions")
 interface ClipRepository {
     fun observeActive(): Flow<List<Clip>>
+    fun observePinned(): Flow<List<Clip>>
     fun observeFavorites(): Flow<List<Clip>>
     fun observeTrash(): Flow<List<Clip>>
     fun observeByType(type: ClipType): Flow<List<Clip>>
@@ -108,6 +109,7 @@ interface ClipRepository {
 
     suspend fun setPinned(id: Long, pinned: Boolean)
     suspend fun setFavorite(id: Long, favorite: Boolean)
+    suspend fun updateContent(id: Long, newContent: String)
     suspend fun markUsed(id: Long)
     suspend fun moveToTrash(ids: List<Long>)
     suspend fun restore(ids: List<Long>)
@@ -150,6 +152,16 @@ class DefaultClipRepository @Inject constructor(
     override fun observeActive(): Flow<List<Clip>> =
         combine(
             clipDao.observeActive(),
+            retentionPreferences.retentionSettingsFlow,
+        ) { entities, settings ->
+            entities
+                .filterExpired(settings.autoDeleteExpired, timeProvider.nowMillis())
+                .toDomainList()
+        }
+
+    override fun observePinned(): Flow<List<Clip>> =
+        combine(
+            clipDao.observePinned(),
             retentionPreferences.retentionSettingsFlow,
         ) { entities, settings ->
             entities
@@ -219,6 +231,7 @@ class DefaultClipRepository @Inject constructor(
                 likePattern,
                 targetType,
                 filter == ClipFilter.FAVORITES,
+                filter == ClipFilter.PINNED,
                 minTimestamp,
             )
         }
@@ -227,6 +240,7 @@ class DefaultClipRepository @Inject constructor(
     private fun observeEmptySearch(filter: ClipFilter): Flow<List<Clip>> =
         when (filter) {
             ClipFilter.ALL -> observeActive()
+            ClipFilter.PINNED -> observePinned()
             ClipFilter.FAVORITES -> observeFavorites()
             ClipFilter.TRASH -> observeTrash()
             ClipFilter.OTP -> observeByType(ClipType.OTP)
@@ -281,6 +295,7 @@ class DefaultClipRepository @Inject constructor(
         likePattern: String?,
         targetType: ClipType?,
         isFavoriteOnly: Boolean,
+        isPinnedOnly: Boolean,
         minTimestamp: Long?,
     ): Flow<List<Clip>> {
         val ftsFlow = if (ftsMatch != null) {
@@ -299,7 +314,8 @@ class DefaultClipRepository @Inject constructor(
                 flowOf(ftsResults)
             }
         }.combine(retentionPreferences.retentionSettingsFlow) { entities, settings ->
-            entities
+            val filtered = if (isPinnedOnly) entities.filter { it.isPinned } else entities
+            filtered
                 .filterExpired(settings.autoDeleteExpired, timeProvider.nowMillis())
                 .toDomainList()
         }
@@ -481,6 +497,28 @@ class DefaultClipRepository @Inject constructor(
     ): Unit = withContext(ioDispatcher) {
         safeDbCall {
             clipDao.setFavorite(id, favorite)
+        }
+        widgetUpdater?.triggerDebouncedUpdate()
+    }
+
+    override suspend fun updateContent(
+        id: Long,
+        newContent: String,
+    ): Unit = withContext(ioDispatcher) {
+        val trimmed = newContent.trim()
+        if (trimmed.isEmpty()) return@withContext
+        val capped = trimmed.take(ClipRepository.MAX_CONTENT_LENGTH)
+        val hash = ContentHasher.sha256Hex(capped)
+        val type = classifier.classify(capped).type
+        val now = timeProvider.nowMillis()
+        safeDbCall {
+            clipDao.updateContent(
+                id = id,
+                content = capped,
+                contentHash = hash,
+                type = type,
+                updatedAt = now,
+            )
         }
         widgetUpdater?.triggerDebouncedUpdate()
     }

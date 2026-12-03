@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Link
@@ -120,6 +121,7 @@ fun ClipCard(
     onPrimaryAction: ((SmartAction) -> Unit)? = null,
     onMoreActions: (() -> Unit)? = null,
     onOpenTools: (() -> Unit)? = null,
+    onOpenDetail: (() -> Unit)? = null,
 ) {
     var isRevealed by rememberSaveable(clip.id) { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
@@ -348,6 +350,14 @@ fun ClipCard(
                                 isPinned = clip.isPinned,
                                 isFavorite = clip.isFavorite,
                                 onDismiss = { showMenu = false },
+                                onOpenDetail = if (onOpenDetail != null) {
+                                    {
+                                        showMenu = false
+                                        onOpenDetail()
+                                    }
+                                } else {
+                                    null
+                                },
                                 onMoreActions = if (onMoreActions != null && !clip.isSensitive) {
                                     {
                                         showMenu = false
@@ -597,6 +607,7 @@ private fun CardOverflowMenu(
     isPinned: Boolean,
     isFavorite: Boolean,
     onDismiss: () -> Unit,
+    onOpenDetail: (() -> Unit)? = null,
     onMoreActions: (() -> Unit)? = null,
     onOpenTools: (() -> Unit)? = null,
     onTogglePin: () -> Unit,
@@ -616,6 +627,15 @@ private fun CardOverflowMenu(
         onDismissRequest = onDismiss,
     ) {
         if (!isTrashView) {
+            if (onOpenDetail != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.action_view_edit)) },
+                    onClick = onOpenDetail,
+                    leadingIcon = {
+                        Icon(imageVector = Icons.Default.Edit, contentDescription = null)
+                    },
+                )
+            }
             if (!isSensitive && onMoreActions != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.smart_action_more_title)) },

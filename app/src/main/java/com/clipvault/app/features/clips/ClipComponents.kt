@@ -141,7 +141,10 @@ fun EmptyStateView(
     onAddClipClick: () -> Unit,
     modifier: Modifier = Modifier,
     isSearching: Boolean = false,
+    searchQuery: String = "",
     onClearSearchClick: () -> Unit = {},
+    showSetupShortcut: Boolean = false,
+    onTryItClick: () -> Unit = {},
 ) {
     val config = when {
         isSearching -> {
@@ -207,8 +210,14 @@ fun EmptyStateView(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        val titleText = if (isSearching && searchQuery.isNotBlank()) {
+            stringResource(R.string.empty_search_query_title, searchQuery.trim())
+        } else {
+            stringResource(config.titleRes)
+        }
+
         Text(
-            text = stringResource(config.titleRes),
+            text = titleText,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
@@ -233,6 +242,12 @@ fun EmptyStateView(
                 )
                 Spacer(modifier = Modifier.size(8.dp))
                 Text(text = stringResource(R.string.action_add_clip))
+            }
+            if (showSetupShortcut) {
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(onClick = onTryItClick) {
+                    Text(text = stringResource(R.string.action_try_it_setup))
+                }
             }
         }
 

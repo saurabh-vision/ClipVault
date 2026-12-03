@@ -1812,4 +1812,19 @@
     <string name="settings_scan_language">Default OCR language</string>
     <string name="pref_language">Language</string>
     <string name="pref_language_subtitle">Choose app display language</string>
+    <string name="filter_pinned">Pinned</string>
+    <string name="section_this_week">This week</string>
+    <string name="action_view_edit">View / Edit</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_try_it_setup">Try it</string>
+    <string name="action_reveal">Reveal</string>
+    <string name="action_hide">Hide</string>
+    <string name="sensitive_masked_placeholder">Sensitive content hidden. Tap the eye icon to reveal.</string>
+    <string name="search_clips_hint">Search clips…</string>
+    <string name="empty_search_query_title">No results for "%1$s"</string>
+    <string name="clip_detail_updated_at">Updated %1$s</string>
+    <plurals name="clip_character_count">
+        <item quantity="one">%1$d character</item>
+        <item quantity="other">%1$d characters</item>
+    </plurals>
 </resources>
