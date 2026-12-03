@@ -87,6 +87,18 @@ enum class LayerState {
     NUMERIC,
 }
 
+data class InlineTemplateFormState(
+    val template: com.clipvault.app.features.templates.Template,
+    val variables: List<com.clipvault.app.features.templates.TemplateVariable>,
+    val currentIndex: Int = 0,
+    val values: Map<String, String> = emptyMap(),
+) {
+    val currentVariable: com.clipvault.app.features.templates.TemplateVariable?
+        get() = variables.getOrNull(currentIndex)
+    val isLastField: Boolean
+        get() = currentIndex >= variables.lastIndex
+}
+
 /**
  * UI State for the keyboard panel and typing surface.
  */
@@ -117,6 +129,7 @@ data class KeyboardUiState(
     val templates: List<com.clipvault.app.features.templates.Template> = emptyList(),
     val selectedTemplateForChoice: com.clipvault.app.features.templates.Template? = null,
     val selectedChoiceValues: Map<String, String> = emptyMap(),
+    val templateForm: InlineTemplateFormState? = null,
     val clipFolders: List<com.clipvault.app.features.folders.Folder> = emptyList(),
     val selectedClipFolderId: Long? = null,
     val toolsClips: List<Clip> = emptyList(),

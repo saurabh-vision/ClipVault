@@ -104,12 +104,12 @@ class TemplateRepositoryTest {
     fun insertExampleTemplates_insertsExamples() = runBlocking {
         val result = repository.insertExampleTemplates()
         assertTrue(result.isSuccess)
-        assertEquals(4, result.getOrThrow())
+        assertEquals(8, result.getOrThrow())
 
         val list = repository.observeTemplates().first()
-        assertEquals(4, list.size)
-        assertTrue(list.any { it.title == "Quick Reply" })
-        assertTrue(list.any { it.title == "Bug Report" })
+        assertEquals(8, list.size)
+        assertTrue(list.any { it.title == "Quick Greeting" })
+        assertTrue(list.any { it.title == "Meeting Follow-up" })
     }
 
     @Test

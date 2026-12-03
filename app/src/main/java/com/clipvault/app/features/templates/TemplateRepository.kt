@@ -61,34 +61,60 @@ class DefaultTemplateRepository @Inject constructor(
 
         val DEFAULT_EXAMPLES: List<Template> = listOf(
             Template(
-                title = "Quick Reply",
-                body = "Hi {Name},\n\nThanks for reaching out! I am currently " +
-                    "{Status:in a meeting|traveling|out of office} and will follow up with you by {Time}." +
-                    "\n\nBest regards,\n{Your Name}",
+                title = "Quick Greeting",
+                body = "Hi {Name|there},\n\nHope you're doing well! Let me know when you're free to chat.",
                 isFavorite = true,
                 createdAt = 0L,
                 updatedAt = 0L,
             ),
             Template(
-                title = "Bug Report",
-                body = "**Bug Description**\n{Description}\n\n**Steps to Reproduce**\n1. {Step 1}\n2. {Step 2}" +
-                    "\n\n**Expected Behavior**\n{Expected}\n\n**Actual Behavior**\n{Actual}" +
-                    "\n\n**Environment**\n- Date: {Date}\n- Details: {Cursor}",
+                title = "Meeting Follow-up",
+                body = "Hi {Name},\n\nThanks for the call on {Day}, {Date}. Next step: {Action Item}.\n\nBest,\n{Your Name}",
                 isFavorite = false,
                 createdAt = 0L,
                 updatedAt = 0L,
             ),
             Template(
-                title = "Meeting Notes",
-                body = "Meeting: {Meeting Title}\nDate: {Date}\nAttendees: {Attendees}" +
-                    "\n\nKey Decisions:\n- {Decision}\n\nAction Items:\n- [ ] {Cursor}",
+                title = "Delivery Address",
+                body = "Name: {Name}\nAddress: {Address}\nLandmark: {Landmark|Near main gate}\nPhone: {Phone}",
                 isFavorite = false,
                 createdAt = 0L,
                 updatedAt = 0L,
             ),
             Template(
-                title = "Paste & Quote",
-                body = "Quoting from clipboard on {Date}:\n> {Clipboard}\n\nComments:\n{Cursor}",
+                title = "Payment Reminder",
+                body = "Hi {Name},\n\nFriendly reminder for {Amount} due by {Date}. Please share confirmation once done.",
+                isFavorite = false,
+                createdAt = 0L,
+                updatedAt = 0L,
+            ),
+            Template(
+                title = "Leave Request",
+                body = "Hi {Manager|Team},\n\nI will be on leave on {Date} due to {Reason|personal work}. " +
+                    "I'll check urgent messages if needed.",
+                isFavorite = false,
+                createdAt = 0L,
+                updatedAt = 0L,
+            ),
+            Template(
+                title = "Thank You & Signature",
+                body = "Thank you, {Name}!\n\nRegards,\n{Your Name}\n{Role|ClipVault User}",
+                isFavorite = false,
+                createdAt = 0L,
+                updatedAt = 0L,
+            ),
+            Template(
+                title = "Polite Decline",
+                body = "Hi {Name},\n\nThanks for thinking of me for {Topic}. " +
+                    "I won't be able to take this up right now, hope we can connect next time.",
+                isFavorite = false,
+                createdAt = 0L,
+                updatedAt = 0L,
+            ),
+            Template(
+                title = "नमस्ते अभिवादन (Hindi)",
+                body = "नमस्ते {Name|जी},\n\nआशा है आप स्वस्थ होंगे। कृपया {Topic} के बारे में बताएं।\n\n" +
+                    "धन्यवाद,\n{Your Name}",
                 isFavorite = false,
                 createdAt = 0L,
                 updatedAt = 0L,

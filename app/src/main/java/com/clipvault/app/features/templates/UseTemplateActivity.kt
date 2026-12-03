@@ -4,12 +4,20 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.clipvault.app.core.util.ClipboardHelper
+import com.clipvault.app.data.local.TemplatePreferences
+import com.clipvault.app.data.local.entity.ClipSource
+import com.clipvault.app.features.clips.ClipRepository
 import com.clipvault.app.ui.theme.ClipVaultTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -25,6 +33,12 @@ class UseTemplateActivity : ComponentActivity() {
 
     @Inject
     lateinit var clipboardHelper: ClipboardHelper
+
+    @Inject
+    lateinit var clipRepository: ClipRepository
+
+    @Inject
+    lateinit var templatePreferences: TemplatePreferences
 
     companion object {
         const val EXTRA_TEMPLATE_ID: String = "extra_template_id"
@@ -44,12 +58,34 @@ class UseTemplateActivity : ComponentActivity() {
             ClipVaultTheme {
                 val template by templateRepository.getTemplate(templateId)
                     .collectAsStateWithLifecycle(initialValue = null)
+                val latestClipText by remember {
+                    clipRepository.observeActive()
+                        .map { clips -> clips.firstOrNull { !it.isSensitive }?.content }
+                }.collectAsStateWithLifecycle(initialValue = null)
+                var savedValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+                LaunchedEffect(templateId) {
+                    savedValues = templatePreferences.getSavedValues(templateId)
+                }
 
                 val current = template
                 if (current != null) {
                     UseTemplateSheet(
                         template = current,
+                        savedValues = savedValues,
+                        latestClipText = latestClipText,
+                        onSaveValues = { values ->
+                            lifecycleScope.launch {
+                                templatePreferences.saveValues(current.id, values)
+                            }
+                        },
                         onDismiss = { finish() },
+                        onSaveAsClip = { text ->
+                            lifecycleScope.launch {
+                                clipRepository.saveClip(text, ClipSource.MANUAL)
+                                templateRepository.markUsed(current.id)
+                                finish()
+                            }
+                        },
                         onCopy = { text ->
                             clipboardHelper.copy(text = text, isSensitive = false)
                             lifecycleScope.launch {

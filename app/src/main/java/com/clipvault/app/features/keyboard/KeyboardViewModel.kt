@@ -11,6 +11,7 @@ import com.clipvault.app.features.templates.RenderContext
 import com.clipvault.app.features.templates.Template
 import com.clipvault.app.features.templates.TemplateEngine
 import com.clipvault.app.features.templates.TemplateRepository
+import com.clipvault.app.features.templates.TextVariable
 import com.clipvault.app.features.templates.UseTemplateActivity
 import com.clipvault.app.security.LockManager
 import com.clipvault.app.security.LockState
@@ -19,6 +20,7 @@ import com.clipvault.app.data.local.CapturePreferences
 import com.clipvault.app.data.local.DatabaseProvider
 import com.clipvault.app.data.local.DatabaseState
 import com.clipvault.app.data.local.KeyboardPreferences
+import com.clipvault.app.data.local.TemplatePreferences
 import com.clipvault.app.data.local.entity.Clip
 import com.clipvault.app.data.local.entity.ClipType
 import com.clipvault.app.features.clips.ClipRepository
@@ -75,6 +77,7 @@ class KeyboardViewModel @Inject constructor(
     private val folderRepository: FolderRepository? = null,
     private val toolsEngine: ToolsEngine = ToolsEngine(),
     private val totpEngine: TotpEngine = TotpEngine(timeProvider),
+    private val templatePreferences: TemplatePreferences? = null,
 ) : ViewModel() {
 
     val keyboardTimeProvider: TimeProvider get() = timeProvider
@@ -101,6 +104,7 @@ class KeyboardViewModel @Inject constructor(
 
     private val selectedTemplateForChoice = MutableStateFlow<Template?>(null)
     private val selectedChoiceValues = MutableStateFlow<Map<String, String>>(emptyMap())
+    private val templateFormState = MutableStateFlow<InlineTemplateFormState?>(null)
 
     private val captureFeedbackState = MutableStateFlow<CaptureFeedback?>(null)
     private var feedbackDismissJob: Job? = null
@@ -294,8 +298,9 @@ class KeyboardViewModel @Inject constructor(
         templatesFlow,
         selectedTemplateForChoice,
         selectedChoiceValues,
-    ) { templates, choiceTemplate, choiceValues ->
-        TemplateKeyboardState(templates, choiceTemplate, choiceValues)
+        templateFormState,
+    ) { templates, choiceTemplate, choiceValues, form ->
+        TemplateKeyboardState(templates, choiceTemplate, choiceValues, form)
     }
 
     private val clipFolderStateFlow = combine(
@@ -487,6 +492,13 @@ class KeyboardViewModel @Inject constructor(
     fun onCharacterTyped(char: String, commitAction: (String) -> Unit) {
         typingStateMachine.onCharacterCommitted()
         shiftState.value = typingStateMachine.shiftState
+        val form = templateFormState.value
+        val currentVar = form?.currentVariable
+        if (form != null && currentVar is TextVariable) {
+            val prev = form.values[currentVar.name].orEmpty()
+            templateFormState.value = form.copy(values = form.values + (currentVar.name to (prev + char)))
+            return
+        }
         commitAction(char)
     }
 
@@ -495,6 +507,14 @@ class KeyboardViewModel @Inject constructor(
         commitAction: () -> Unit,
         replaceWithPeriodAction: () -> Unit,
     ) {
+        val form = templateFormState.value
+        val currentVar = form?.currentVariable
+        if (form != null && currentVar is TextVariable) {
+            typingStateMachine.onOtherAction()
+            val prev = form.values[currentVar.name].orEmpty()
+            templateFormState.value = form.copy(values = form.values + (currentVar.name to "$prev "))
+            return
+        }
         typingStateMachine.onSpace(
             doubleSpaceEnabled = doubleSpacePeriodEnabled,
             onCommitPeriodSpace = replaceWithPeriodAction,
@@ -505,7 +525,29 @@ class KeyboardViewModel @Inject constructor(
 
     fun onBackspace(deleteBackwardAction: () -> Unit) {
         typingStateMachine.onOtherAction()
+        val form = templateFormState.value
+        val currentVar = form?.currentVariable
+        if (form != null && currentVar is TextVariable) {
+            val prev = form.values[currentVar.name].orEmpty()
+            if (prev.isNotEmpty()) {
+                templateFormState.value = form.copy(
+                    values = form.values + (currentVar.name to prev.dropLast(1)),
+                )
+            }
+            return
+        }
         deleteBackwardAction()
+    }
+
+    fun onEnter(
+        sendEnterAction: () -> Unit,
+        commitText: (String, Int) -> Unit,
+    ) {
+        if (templateFormState.value != null) {
+            onTemplateFormNextOrInsert(commitText)
+        } else {
+            sendEnterAction()
+        }
     }
 
     fun togglePanelExpanded() {
@@ -555,6 +597,7 @@ class KeyboardViewModel @Inject constructor(
         layerState.value = typingStateMachine.layerState
         selectedTemplateForChoice.value = null
         selectedChoiceValues.value = emptyMap()
+        templateFormState.value = null
         selectedToolsClipId.value = null
         selectedQuickTool.value = TextTool.KEYBOARD_QUICK_TOOLS.first()
     }
@@ -582,7 +625,7 @@ class KeyboardViewModel @Inject constructor(
 
     fun onTemplateClicked(
         template: Template,
-        context: Context,
+        @Suppress("UNUSED_PARAMETER") context: Context,
         commitText: (String, Int) -> Unit,
     ) {
         val inputContext = keyboardStateHolder.contextState.value
@@ -591,11 +634,31 @@ class KeyboardViewModel @Inject constructor(
         val parsed = TemplateEngine.parse(template.body)
         when {
             parsed.hasTextVariables -> {
-                val intent = Intent(context, UseTemplateActivity::class.java).apply {
-                    putExtra(UseTemplateActivity.EXTRA_TEMPLATE_ID, template.id)
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                viewModelScope.launch {
+                    val saved = templatePreferences?.getSavedValues(template.id).orEmpty()
+                    val initial = buildMap {
+                        for (v in parsed.variables) {
+                            val remembered = saved[v.name]
+                            when (v) {
+                                is TextVariable -> {
+                                    val value = remembered?.takeIf { it.isNotBlank() } ?: v.defaultValue.orEmpty()
+                                    put(v.name, value)
+                                }
+                                is ChoiceVariable -> {
+                                    val value = remembered?.takeIf { it in v.options } ?: v.defaultOption
+                                    put(v.name, value)
+                                }
+                            }
+                        }
+                    }
+                    templateFormState.value = InlineTemplateFormState(
+                        template = template,
+                        variables = parsed.variables,
+                        currentIndex = 0,
+                        values = initial,
+                    )
+                    isPanelExpanded.value = false
                 }
-                context.startActivity(intent)
             }
             parsed.hasChoiceVariables -> {
                 val initial = mutableMapOf<String, String>()
@@ -608,13 +671,48 @@ class KeyboardViewModel @Inject constructor(
                 selectedTemplateForChoice.value = template
             }
             else -> {
-                commitRenderedTemplate(parsed, emptyMap(), commitText)
+                commitRenderedTemplate(parsed, emptyMap(), latestClipText(), commitText)
                 viewModelScope.launch {
                     templateRepository?.markUsed(template.id)
                 }
             }
         }
     }
+
+    fun onTemplateFormPrev() {
+        val form = templateFormState.value ?: return
+        if (form.currentIndex > 0) {
+            templateFormState.value = form.copy(currentIndex = form.currentIndex - 1)
+        }
+    }
+
+    fun onTemplateFormChoiceSelected(option: String) {
+        val form = templateFormState.value ?: return
+        val currentVar = form.currentVariable as? ChoiceVariable ?: return
+        templateFormState.value = form.copy(values = form.values + (currentVar.name to option))
+    }
+
+    fun onTemplateFormNextOrInsert(commitText: (String, Int) -> Unit) {
+        val form = templateFormState.value ?: return
+        if (!form.isLastField) {
+            templateFormState.value = form.copy(currentIndex = form.currentIndex + 1)
+            return
+        }
+        val parsed = TemplateEngine.parse(form.template.body)
+        commitRenderedTemplate(parsed, form.values, latestClipText(), commitText)
+        viewModelScope.launch {
+            templatePreferences?.saveValues(form.template.id, form.values)
+            templateRepository?.markUsed(form.template.id)
+        }
+        templateFormState.value = null
+    }
+
+    fun onTemplateFormCancel() {
+        templateFormState.value = null
+    }
+
+    private fun latestClipText(): String? =
+        uiState.value.clips.firstOrNull { !it.isSensitive }?.content
 
     fun onChoiceOptionSelected(variableName: String, option: String) {
         selectedChoiceValues.update { current ->
@@ -625,7 +723,7 @@ class KeyboardViewModel @Inject constructor(
     fun onCommitChoiceTemplate(commitText: (String, Int) -> Unit) {
         val template = selectedTemplateForChoice.value ?: return
         val parsed = TemplateEngine.parse(template.body)
-        commitRenderedTemplate(parsed, selectedChoiceValues.value, commitText)
+        commitRenderedTemplate(parsed, selectedChoiceValues.value, latestClipText(), commitText)
         viewModelScope.launch {
             templateRepository?.markUsed(template.id)
         }
@@ -685,6 +783,7 @@ private data class TemplateKeyboardState(
     val templates: List<Template>,
     val selectedForChoice: Template?,
     val choiceValues: Map<String, String>,
+    val templateForm: InlineTemplateFormState?,
 )
 
 private data class ClipFolderState(
@@ -814,6 +913,7 @@ private fun assembleKeyboardUiState(
         templates = templateState.templates,
         selectedTemplateForChoice = templateState.selectedForChoice,
         selectedChoiceValues = templateState.choiceValues,
+        templateForm = templateState.templateForm,
         clipFolders = folderState.folders,
         selectedClipFolderId = folderState.selectedFolderId,
         toolsClips = toolsClips,
@@ -827,11 +927,13 @@ private fun assembleKeyboardUiState(
 private fun commitRenderedTemplate(
     parsed: ParsedTemplate,
     values: Map<String, String>,
+    latestClipText: String?,
     commitText: (String, Int) -> Unit,
 ) {
     val rendered = TemplateEngine.render(
         parsed = parsed,
         values = values,
+        context = RenderContext(getClipboardText = { latestClipText }),
     )
 
     val cursor = rendered.cursorOffset
@@ -860,6 +962,7 @@ class KeyboardViewModelFactory(
     private val vaultRepository: VaultRepository? = null,
     private val templateRepository: TemplateRepository? = null,
     private val folderRepository: FolderRepository? = null,
+    private val templatePreferences: TemplatePreferences? = null,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return KeyboardViewModel(
@@ -874,6 +977,7 @@ class KeyboardViewModelFactory(
             templateRepository = templateRepository,
             folderRepository = folderRepository,
             totpEngine = TotpEngine(timeProvider),
+            templatePreferences = templatePreferences,
         ) as T
     }
 }

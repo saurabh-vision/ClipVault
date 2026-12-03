@@ -67,6 +67,7 @@ class ClipKeyboardService : InputMethodService() {
     @Inject lateinit var vaultRepository: VaultRepository
     @Inject lateinit var templateRepository: com.clipvault.app.features.templates.TemplateRepository
     @Inject lateinit var folderRepository: com.clipvault.app.features.folders.FolderRepository
+    @Inject lateinit var templatePreferences: com.clipvault.app.data.local.TemplatePreferences
 
     private val imeLifecycleOwner = ImeLifecycleOwner()
     private lateinit var keyboardViewModel: KeyboardViewModel
@@ -99,6 +100,7 @@ class ClipKeyboardService : InputMethodService() {
             vaultRepository = vaultRepository,
             templateRepository = templateRepository,
             folderRepository = folderRepository,
+            templatePreferences = templatePreferences,
         )
         keyboardViewModel = ViewModelProvider(imeLifecycleOwner, factory)[KeyboardViewModel::class.java]
 
@@ -152,9 +154,16 @@ class ClipKeyboardService : InputMethodService() {
                                 }
                             },
                             onEnter = {
-                                inputActions.sendEnter(
-                                    imeAction = uiState.inputContext.imeAction,
-                                    isMultiline = uiState.inputContext.isMultiline,
+                                keyboardViewModel.onEnter(
+                                    sendEnterAction = {
+                                        inputActions.sendEnter(
+                                            imeAction = uiState.inputContext.imeAction,
+                                            isMultiline = uiState.inputContext.isMultiline,
+                                        )
+                                    },
+                                    commitText = { text, cursor ->
+                                        currentInputConnection?.commitText(text, cursor)
+                                    },
                                 )
                             },
                             onSpace = {
@@ -206,6 +215,14 @@ class ClipKeyboardService : InputMethodService() {
                                 }
                             },
                             onCancelChoiceTemplate = keyboardViewModel::onCancelChoiceTemplate,
+                            onTemplateFormPrev = keyboardViewModel::onTemplateFormPrev,
+                            onTemplateFormChoiceSelected = keyboardViewModel::onTemplateFormChoiceSelected,
+                            onTemplateFormNextOrInsert = {
+                                keyboardViewModel.onTemplateFormNextOrInsert { text, cursor ->
+                                    currentInputConnection?.commitText(text, cursor)
+                                }
+                            },
+                            onTemplateFormCancel = keyboardViewModel::onTemplateFormCancel,
                             onCharacter = { char ->
                                 keyboardViewModel.onCharacterTyped(char) { text ->
                                     inputActions.commitText(text)

@@ -184,5 +184,71 @@ class TemplateEngineTest {
         assertEquals("Hello Bob ", rendered.text)
         assertEquals(listOf("LastName"), rendered.missingRequired)
     }
+
+    @Test
+    fun parseAndRender_pipeDefaultSyntax_usesDefaultWhenOmitted() {
+        val parsed = TemplateEngine.parse("Hi {Name|Customer}, welcome!")
+        assertTrue(parsed.isValid)
+        assertEquals("Hi Customer, welcome!", TemplateEngine.render(parsed, context = testContext).text)
+        assertEquals(
+            "Hi Asha, welcome!",
+            TemplateEngine.render(parsed, values = mapOf("name" to "Asha"), context = testContext).text,
+        )
+    }
+
+    @Test
+    fun render_dayAndMonthBuiltIns_formattedWithFixedClockAndLocale() {
+        val parsed = TemplateEngine.parse("{Day}, {Month} {Year}")
+        assertTrue(parsed.isValid)
+        val rendered = TemplateEngine.render(parsed, context = testContext)
+        assertEquals("Sunday, November 2026", rendered.text)
+    }
+
+    @Test
+    fun parse_unclosedAndMalformedBraces_stayAsPlainText() {
+        val parsed = TemplateEngine.parse("Keep {unclosed and {} and {bad!name}")
+        assertTrue(parsed.isValid)
+        val rendered = TemplateEngine.render(parsed, context = testContext)
+        assertEquals("Keep {unclosed and {} and {bad!name}", rendered.text)
+    }
+
+    @Test
+    fun sortTemplates_pinsFavoritesAndAppliesSortOrder() {
+        val fav = Template(
+            id = 1,
+            title = "Zebra",
+            body = "b",
+            isFavorite = true,
+            useCount = 1,
+            createdAt = 1L,
+            updatedAt = 10L,
+            lastUsedAt = 10L,
+        )
+        val mostUsed = Template(
+            id = 2,
+            title = "Beta",
+            body = "b",
+            isFavorite = false,
+            useCount = 20,
+            createdAt = 1L,
+            updatedAt = 20L,
+            lastUsedAt = 20L,
+        )
+        val recent = Template(
+            id = 3,
+            title = "Alpha",
+            body = "b",
+            isFavorite = false,
+            useCount = 2,
+            createdAt = 1L,
+            updatedAt = 30L,
+            lastUsedAt = 50L,
+        )
+        val list = listOf(mostUsed, recent, fav)
+
+        assertEquals(listOf(1L, 3L, 2L), sortTemplates(list, TemplateSortOrder.RECENT).map { it.id })
+        assertEquals(listOf(1L, 2L, 3L), sortTemplates(list, TemplateSortOrder.MOST_USED).map { it.id })
+        assertEquals(listOf(1L, 3L, 2L), sortTemplates(list, TemplateSortOrder.TITLE_AZ).map { it.id })
+    }
 }
 

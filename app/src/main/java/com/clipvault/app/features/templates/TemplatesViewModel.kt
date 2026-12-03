@@ -3,6 +3,9 @@ package com.clipvault.app.features.templates
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.clipvault.app.core.util.ClipboardHelper
+import com.clipvault.app.data.local.TemplatePreferences
+import com.clipvault.app.data.local.entity.ClipSource
+import com.clipvault.app.features.clips.ClipRepository
 import com.clipvault.app.features.folders.FolderRepository
 import com.clipvault.app.features.folders.FolderScope
 import com.clipvault.app.features.folders.FolderWithCount
@@ -29,6 +32,7 @@ import javax.inject.Inject
 
 data class TemplateSheetState(
     val activeForUse: Template? = null,
+    val activeSavedValues: Map<String, String> = emptyMap(),
     val editingTemplate: Template? = null,
     val isEditorOpen: Boolean = false,
     val importPreview: TemplateTransfer.TemplateImportPreview? = null,
@@ -38,13 +42,17 @@ data class TemplatesUiState(
     val templates: List<Template> = emptyList(),
     val searchQuery: String = "",
     val favoritesOnly: Boolean = false,
+    val sortOrder: TemplateSortOrder = TemplateSortOrder.RECENT,
     val totalCount: Int = 0,
     val activeTemplateForUse: Template? = null,
+    val activeSavedValues: Map<String, String> = emptyMap(),
     val editingTemplate: Template? = null,
     val isEditorOpen: Boolean = false,
     val importPreview: TemplateTransfer.TemplateImportPreview? = null,
     val selectedFolderId: Long? = null,
     val folders: List<FolderWithCount> = emptyList(),
+    val latestClipText: String? = null,
+    val isHintDismissed: Boolean = false,
 )
 
 sealed interface TemplateUiEvent {
@@ -59,6 +67,8 @@ class TemplatesViewModel @Inject constructor(
     private val repository: TemplateRepository,
     private val clipboardHelper: ClipboardHelper,
     private val folderRepository: FolderRepository? = null,
+    private val clipRepository: ClipRepository? = null,
+    private val templatePreferences: TemplatePreferences? = null,
 ) : ViewModel() {
 
     private val _searchQuery = MutableStateFlow("")
@@ -68,6 +78,7 @@ class TemplatesViewModel @Inject constructor(
     val favoritesOnly: StateFlow<Boolean> = _favoritesOnly.asStateFlow()
 
     private val _selectedFolderId = MutableStateFlow<Long?>(null)
+    private val _sortOrder = MutableStateFlow(TemplateSortOrder.RECENT)
 
     private val _sheetState = MutableStateFlow(TemplateSheetState())
 
@@ -83,50 +94,75 @@ class TemplatesViewModel @Inject constructor(
     private val foldersFlow = folderRepository?.observeFoldersWithCounts(FolderScope.TEMPLATES)
         ?: kotlinx.coroutines.flow.flowOf(emptyList())
 
+    private val latestClipFlow = clipRepository?.observeActive()
+        ?.map { clips -> clips.firstOrNull { !it.isSensitive }?.content }
+        ?: kotlinx.coroutines.flow.flowOf(null)
+
+    private val hintDismissedFlow = templatePreferences?.hintDismissedFlow
+        ?: kotlinx.coroutines.flow.flowOf(true)
+
     private val templatesFlow: Flow<List<Template>> = combine(
         debouncedQuery,
         _favoritesOnly,
         _selectedFolderId,
-    ) { query, favorites, folderId ->
-        Triple(query, favorites, folderId)
-    }.flatMapLatest { (query, favorites, folderId) ->
+        _sortOrder,
+    ) { query, favorites, folderId, sortOrder ->
+        Quad(query, favorites, folderId, sortOrder)
+    }.flatMapLatest { (query, favorites, folderId, sortOrder) ->
         val q = query.takeIf { it.isNotBlank() }
         repository.observeTemplates(query = q, favoritesOnly = favorites)
             .map { list: List<Template> ->
-                when {
+                val folderFiltered = when {
                     folderId == null -> list
                     folderId == -1L -> list.filter { it.folderId == null }
                     else -> list.filter { it.folderId == folderId }
                 }
+                sortTemplates(folderFiltered, sortOrder)
             }
     }
 
-    private val filterFlow = combine(_searchQuery, _favoritesOnly, ::Pair)
+    private val filterFlow = combine(_searchQuery, _favoritesOnly, _sortOrder, ::Triple)
     private val folderUiFlow = combine(_selectedFolderId, foldersFlow, ::Pair)
+    private val extraUiFlow = combine(latestClipFlow, hintDismissedFlow, ::Pair)
 
     val uiState: StateFlow<TemplatesUiState> = combine(
         templatesFlow,
         filterFlow,
         _sheetState,
         folderUiFlow,
-    ) { list, (query, favorites), sheetState, (folderId, folders) ->
+        extraUiFlow,
+    ) { list, (query, favorites, sortOrder), sheetState, (folderId, folders), (latestClip, hintDismissed) ->
         TemplatesUiState(
             templates = list,
             searchQuery = query,
             favoritesOnly = favorites,
+            sortOrder = sortOrder,
             totalCount = list.size,
             activeTemplateForUse = sheetState.activeForUse,
+            activeSavedValues = sheetState.activeSavedValues,
             editingTemplate = sheetState.editingTemplate,
             isEditorOpen = sheetState.isEditorOpen,
             importPreview = sheetState.importPreview,
             selectedFolderId = folderId,
             folders = folders,
+            latestClipText = latestClip,
+            isHintDismissed = hintDismissed,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = TemplatesUiState(),
     )
+
+    fun onSortOrderChanged(order: TemplateSortOrder) {
+        _sortOrder.value = order
+    }
+
+    fun onDismissHint() {
+        viewModelScope.launch {
+            templatePreferences?.setHintDismissed(true)
+        }
+    }
 
     fun onSelectFolderId(folderId: Long?) {
         _selectedFolderId.value = folderId
@@ -164,7 +200,12 @@ class TemplatesViewModel @Inject constructor(
         }
     }
 
-    fun onSaveTemplate(title: String, body: String, isFavorite: Boolean) {
+    fun onSaveTemplate(
+        title: String,
+        body: String,
+        isFavorite: Boolean,
+        folderId: Long? = _sheetState.value.editingTemplate?.folderId,
+    ) {
         viewModelScope.launch {
             val current = _sheetState.value.editingTemplate
             val result = if (current != null) {
@@ -173,12 +214,14 @@ class TemplatesViewModel @Inject constructor(
                     title = title,
                     body = body,
                     isFavorite = isFavorite,
+                    folderId = folderId,
                 )
             } else {
                 repository.createTemplate(
                     title = title,
                     body = body,
                     isFavorite = isFavorite,
+                    folderId = folderId,
                 ).map { }
             }
 
@@ -194,11 +237,42 @@ class TemplatesViewModel @Inject constructor(
     }
 
     fun onOpenUseSheet(template: Template) {
-        _sheetState.update { it.copy(activeForUse = template) }
+        viewModelScope.launch {
+            val saved = templatePreferences?.getSavedValues(template.id).orEmpty()
+            _sheetState.update {
+                it.copy(
+                    activeForUse = template,
+                    activeSavedValues = saved,
+                )
+            }
+        }
     }
 
     fun onCloseUseSheet() {
-        _sheetState.update { it.copy(activeForUse = null) }
+        _sheetState.update {
+            it.copy(
+                activeForUse = null,
+                activeSavedValues = emptyMap(),
+            )
+        }
+    }
+
+    fun onSaveTemplateValues(templateId: Long, values: Map<String, String>) {
+        viewModelScope.launch {
+            templatePreferences?.saveValues(templateId, values)
+        }
+    }
+
+    fun onSaveAsClip(renderedText: String, templateId: Long) {
+        if (renderedText.isBlank()) return
+        viewModelScope.launch {
+            clipRepository?.saveClip(
+                content = renderedText,
+                source = ClipSource.MANUAL,
+            )
+            repository.markUsed(templateId)
+            _events.emit(TemplateUiEvent.ShowSnackbar("Saved as clip"))
+        }
     }
 
     fun onCopyRendered(renderedText: String, templateId: Long) {
@@ -310,3 +384,10 @@ class TemplatesViewModel @Inject constructor(
         }
     }
 }
+
+private data class Quad<A, B, C, D>(
+    val first: A,
+    val second: B,
+    val third: C,
+    val fourth: D,
+)

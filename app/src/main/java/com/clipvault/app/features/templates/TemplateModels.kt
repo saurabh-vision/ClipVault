@@ -17,6 +17,32 @@ data class Template(
     val lastUsedAt: Long? = null,
 )
 
+enum class TemplateSortOrder {
+    RECENT,
+    MOST_USED,
+    TITLE_AZ,
+}
+
+/**
+ * Pure sorting helper: always keeps favorites pinned at the top, then applies [sortOrder].
+ */
+fun sortTemplates(
+    templates: List<Template>,
+    sortOrder: TemplateSortOrder,
+): List<Template> {
+    val baseComparator: Comparator<Template> = when (sortOrder) {
+        TemplateSortOrder.RECENT -> compareByDescending<Template> { it.lastUsedAt ?: it.updatedAt }
+            .thenByDescending { it.updatedAt }
+        TemplateSortOrder.MOST_USED -> compareByDescending<Template> { it.useCount }
+            .thenByDescending { it.lastUsedAt ?: it.updatedAt }
+        TemplateSortOrder.TITLE_AZ -> compareBy<Template> { it.title.lowercase() }
+            .thenByDescending { it.updatedAt }
+    }
+    return templates.sortedWith(
+        compareByDescending<Template> { it.isFavorite }.then(baseComparator),
+    )
+}
+
 fun TemplateEntity.toDomain(): Template = Template(
     id = id,
     title = title,
@@ -65,6 +91,8 @@ enum class BuiltInVariable {
     DATE,
     TIME,
     YEAR,
+    DAY,
+    MONTH,
     CLIPBOARD,
     CURSOR;
 

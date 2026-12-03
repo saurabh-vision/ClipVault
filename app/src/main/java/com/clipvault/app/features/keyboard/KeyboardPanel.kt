@@ -105,6 +105,10 @@ fun KeyboardPanel(
     onChoiceOptionSelected: (String, String) -> Unit = { _, _ -> },
     onPasteChoiceTemplate: () -> Unit = {},
     onCancelChoiceTemplate: () -> Unit = {},
+    onTemplateFormPrev: () -> Unit = {},
+    onTemplateFormChoiceSelected: (String) -> Unit = {},
+    onTemplateFormNextOrInsert: () -> Unit = {},
+    onTemplateFormCancel: () -> Unit = {},
     onCharacter: (String) -> Unit = {},
     onShiftTap: () -> Unit = {},
     onLayerSwitch: (String) -> Unit = {},
@@ -181,31 +185,53 @@ fun KeyboardPanel(
             Column(
                 modifier = Modifier.fillMaxSize(),
             ) {
-                CompactClipsStrip(
-                    clips = uiState.clips,
-                    sensitiveConfirmClipId = uiState.sensitiveConfirmClipId,
-                    onClipTapped = { clip ->
-                        performHaptic()
-                        onClipTapped(clip)
-                    },
-                    onConfirmSensitivePaste = { clip ->
-                        performHaptic()
-                        onConfirmSensitivePaste(clip)
-                    },
-                    onDismissSensitiveConfirm = onDismissSensitiveConfirm,
-                    onToggleExpandPanel = {
-                        performHaptic()
-                        onToggleExpandPanel()
-                    },
-                    isPanelExpanded = false,
-                    captureFeedback = uiState.captureFeedback,
-                    isCapturePaused = uiState.isCapturePaused,
-                    showEmojiButton = !uiState.inputContext.isPasswordField,
-                    onEmojiToggle = {
-                        performHaptic()
-                        showEmojiPanel = !showEmojiPanel
-                    },
-                )
+                if (uiState.templateForm != null) {
+                    InlineTemplateFormStrip(
+                        formState = uiState.templateForm,
+                        onPrev = {
+                            performHaptic()
+                            onTemplateFormPrev()
+                        },
+                        onChoiceSelected = { opt ->
+                            performHaptic()
+                            onTemplateFormChoiceSelected(opt)
+                        },
+                        onNextOrInsert = {
+                            performHaptic()
+                            onTemplateFormNextOrInsert()
+                        },
+                        onCancel = {
+                            performHaptic()
+                            onTemplateFormCancel()
+                        },
+                    )
+                } else {
+                    CompactClipsStrip(
+                        clips = uiState.clips,
+                        sensitiveConfirmClipId = uiState.sensitiveConfirmClipId,
+                        onClipTapped = { clip ->
+                            performHaptic()
+                            onClipTapped(clip)
+                        },
+                        onConfirmSensitivePaste = { clip ->
+                            performHaptic()
+                            onConfirmSensitivePaste(clip)
+                        },
+                        onDismissSensitiveConfirm = onDismissSensitiveConfirm,
+                        onToggleExpandPanel = {
+                            performHaptic()
+                            onToggleExpandPanel()
+                        },
+                        isPanelExpanded = false,
+                        captureFeedback = uiState.captureFeedback,
+                        isCapturePaused = uiState.isCapturePaused,
+                        showEmojiButton = !uiState.inputContext.isPasswordField,
+                        onEmojiToggle = {
+                            performHaptic()
+                            showEmojiPanel = !showEmojiPanel
+                        },
+                    )
+                }
 
                 if (showEmojiPanel && !uiState.inputContext.isPasswordField) {
                     KeyboardEmojiPanel(
@@ -362,6 +388,10 @@ fun KeyboardPanel(
                             },
                             onCancelChoiceTemplate = onCancelChoiceTemplate,
                             onOpenApp = onOpenApp,
+                            onTemplateFormPrev = onTemplateFormPrev,
+                            onTemplateFormChoiceSelected = onTemplateFormChoiceSelected,
+                            onTemplateFormNextOrInsert = onTemplateFormNextOrInsert,
+                            onTemplateFormCancel = onTemplateFormCancel,
                         )
                         KeyboardTab.VAULT -> {
                             VaultTabContent(

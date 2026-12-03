@@ -124,7 +124,7 @@ class TemplatesViewModelTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         val all = repository.getAllSync()
-        assertEquals(4, all.size)
+        assertEquals(8, all.size)
     }
     }
 }

@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.clipvault.app.features.templates.ChoiceVariable
 import com.clipvault.app.features.templates.Template
 import com.clipvault.app.features.templates.TemplateEngine
+import com.clipvault.app.features.templates.TextVariable
 
 /**
  * Keyboard panel content for the Templates tab.
@@ -54,6 +55,10 @@ fun TemplatesTabContent(
     onPasteChoiceTemplate: () -> Unit,
     onCancelChoiceTemplate: () -> Unit,
     onOpenApp: () -> Unit,
+    onTemplateFormPrev: () -> Unit = {},
+    onTemplateFormChoiceSelected: (String) -> Unit = {},
+    onTemplateFormNextOrInsert: () -> Unit = {},
+    onTemplateFormCancel: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -65,6 +70,16 @@ fun TemplatesTabContent(
         when {
             uiState.inputContext.isPasswordField -> {
                 PasswordDisabledState()
+            }
+
+            uiState.templateForm != null -> {
+                InlineTemplateFormStrip(
+                    formState = uiState.templateForm,
+                    onPrev = onTemplateFormPrev,
+                    onChoiceSelected = onTemplateFormChoiceSelected,
+                    onNextOrInsert = onTemplateFormNextOrInsert,
+                    onCancel = onTemplateFormCancel,
+                )
             }
 
             uiState.selectedTemplateForChoice != null -> {
@@ -86,6 +101,113 @@ fun TemplatesTabContent(
                     templates = uiState.templates,
                     onTemplateClick = onTemplateClick,
                 )
+            }
+        }
+    }
+}
+
+/**
+ * Compact inline mini-form shown in the keyboard while filling template variables
+ * using ClipVault's own QWERTY keys.
+ */
+@Composable
+fun InlineTemplateFormStrip(
+    formState: InlineTemplateFormState,
+    onPrev: () -> Unit,
+    onChoiceSelected: (String) -> Unit,
+    onNextOrInsert: () -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val currentVar = formState.currentVariable ?: return
+    val currentValue = formState.values[currentVar.name].orEmpty()
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            IconButton(
+                onClick = onCancel,
+                modifier = Modifier.size(32.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = "Cancel",
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+
+            Text(
+                text = "${currentVar.name} (${formState.currentIndex + 1}/${formState.variables.size})",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+
+            if (currentVar is TextVariable) {
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    ),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        text = if (currentValue.isEmpty()) "Type below…" else "$currentValue|",
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
+            } else {
+                Spacer(modifier = Modifier.weight(1f))
+            }
+
+            if (formState.currentIndex > 0) {
+                OutlinedButton(
+                    onClick = onPrev,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                    modifier = Modifier.height(32.dp),
+                ) {
+                    Text("Prev", style = MaterialTheme.typography.labelSmall)
+                }
+            }
+
+            Button(
+                onClick = onNextOrInsert,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
+                modifier = Modifier.height(32.dp),
+            ) {
+                Text(
+                    text = if (formState.isLastField) "Insert" else "Next",
+                    style = MaterialTheme.typography.labelSmall,
+                )
+            }
+        }
+
+        if (currentVar is ChoiceVariable) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (opt in currentVar.options) {
+                    val selected = (currentValue.ifEmpty { currentVar.defaultOption }) == opt
+                    FilterChip(
+                        selected = selected,
+                        onClick = { onChoiceSelected(opt) },
+                        label = { Text(opt, style = MaterialTheme.typography.labelSmall) },
+                    )
+                }
             }
         }
     }

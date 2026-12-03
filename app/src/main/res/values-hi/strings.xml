@@ -1827,4 +1827,41 @@
         <item quantity="one">%1$d अक्षर</item>
         <item quantity="other">%1$d अक्षर</item>
     </plurals>
+    <plurals name="template_use_count">
+        <item quantity="one">%1$d बार उपयोग किया गया</item>
+        <item quantity="other">%1$d बार उपयोग किया गया</item>
+    </plurals>
+    <string name="template_not_used_yet">अभी तक उपयोग नहीं हुआ</string>
+    <string name="template_action_duplicate">डुप्लिकेट करें</string>
+    <string name="template_action_use">उपयोग करें</string>
+    <string name="template_action_save_as_clip">क्लिप के रूप में सहेजें</string>
+    <string name="templates_search_hint">टेम्पलेट खोजें…</string>
+    <string name="templates_one_time_hint">{Name} जैसे खाली स्थान के साथ उत्तर एक बार लिखें, फिर भरें और कहीं भी पेस्ट करें।</string>
+    <string name="templates_filter_all">सभी (%1$d)</string>
+    <string name="templates_sort_recent">हाल के</string>
+    <string name="templates_sort_most_used">सबसे अधिक उपयोग</string>
+    <string name="templates_sort_az">A-Z</string>
+    <string name="templates_sort_cd">टेम्पलेट क्रमबद्ध करें</string>
+    <string name="templates_empty_message">अभी कोई टेम्पलेट नहीं है। जल्दी शुरू करने के लिए नमूना टेम्पलेट जोड़ें।</string>
+    <string name="templates_add_sample_action">नमूना टेम्पलेट जोड़ें</string>
+    <string name="templates_create_action">टेम्पलेट बनाएं</string>
+    <string name="template_editor_edit_title">टेम्पलेट संपादित करें</string>
+    <string name="template_editor_new_title">नया टेम्पलेट</string>
+    <string name="template_editor_title_label">शीर्षक</string>
+    <string name="template_editor_folder_label">फ़ोल्डर (वैकल्पिक)</string>
+    <string name="template_editor_insert_variable">वेरिएबल जोड़ें</string>
+    <string name="template_editor_custom_var_button">कस्टम</string>
+    <string name="template_editor_body_label">टेम्पलेट सामग्री</string>
+    <string name="template_editor_no_variables_hint">सुझाव: इसे फ़ॉर्म टेम्पलेट बनाने के लिए {Name} या {Date} जोड़ें।</string>
+    <string name="template_editor_preview_label">पूर्वावलोकन</string>
+    <string name="template_editor_custom_var_title">कस्टम वेरिएबल जोड़ें</string>
+    <string name="template_editor_var_name_label">वेरिएबल का नाम (जैसे Name)</string>
+    <string name="template_editor_var_default_label">डिफ़ॉल्ट मान (वैकल्पिक)</string>
+    <string name="template_editor_insert_action">जोड़ें</string>
+    <string name="template_error_empty_title">कृपया शीर्षक दर्ज करें</string>
+    <string name="template_error_empty_body">कृपया टेम्पलेट सामग्री दर्ज करें</string>
+    <string name="template_use_preview_label">परिणाम पूर्वावलोकन</string>
+    <string name="template_empty_output">(खाली आउटपुट)</string>
+    <string name="template_share_chooser">टेम्पलेट साझा करें</string>
+    <string name="action_dismiss">बंद करें</string>
 </resources>

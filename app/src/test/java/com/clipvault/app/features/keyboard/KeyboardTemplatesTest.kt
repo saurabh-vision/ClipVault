@@ -139,7 +139,7 @@ class KeyboardTemplatesTest {
     }
 
     @Test
-    fun onTemplateClicked_withTextVariables_startsUseTemplateActivity() {
+    fun onTemplateClicked_withTextVariables_opensInlineTemplateFormAndCommits() {
         runTest(testDispatcher) {
         val template = Template(
             id = 42L,
@@ -150,9 +150,30 @@ class KeyboardTemplatesTest {
         )
         val context = TestContext()
 
-        viewModel.onTemplateClicked(template, context) { _, _ -> }
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onTemplateClicked(template, context) { _, _ -> }
+            testDispatcher.scheduler.advanceUntilIdle()
 
-        assertNotNull(context.startedIntent)
+            val formState = expectMostRecentItem()
+            assertNotNull(formState.templateForm)
+            assertEquals("Name", formState.templateForm?.currentVariable?.name)
+
+            viewModel.onCharacterTyped("A") {}
+            viewModel.onCharacterTyped("s") {}
+            viewModel.onCharacterTyped("h") {}
+            viewModel.onCharacterTyped("a") {}
+
+            val committed = mutableListOf<Pair<String, Int>>()
+            viewModel.onTemplateFormNextOrInsert { text, cursor ->
+                committed.add(text to cursor)
+            }
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            assertEquals(listOf("Hello Asha" to 1), committed)
+            assertNull(expectMostRecentItem().templateForm)
+            cancelAndIgnoreRemainingEvents()
+        }
     }
     }
 

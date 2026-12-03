@@ -1827,4 +1827,41 @@
         <item quantity="one">%1$d character</item>
         <item quantity="other">%1$d characters</item>
     </plurals>
+    <plurals name="template_use_count">
+        <item quantity="one">Used %1$d time</item>
+        <item quantity="other">Used %1$d times</item>
+    </plurals>
+    <string name="template_not_used_yet">Not used yet</string>
+    <string name="template_action_duplicate">Duplicate</string>
+    <string name="template_action_use">Use</string>
+    <string name="template_action_save_as_clip">Save as clip</string>
+    <string name="templates_search_hint">Search templates…</string>
+    <string name="templates_one_time_hint">Write a reply once with blanks like {Name}, then fill and paste it anywhere.</string>
+    <string name="templates_filter_all">All (%1$d)</string>
+    <string name="templates_sort_recent">Recent</string>
+    <string name="templates_sort_most_used">Most used</string>
+    <string name="templates_sort_az">A-Z</string>
+    <string name="templates_sort_cd">Sort templates</string>
+    <string name="templates_empty_message">No templates yet. Add sample templates to get started quickly.</string>
+    <string name="templates_add_sample_action">Add sample templates</string>
+    <string name="templates_create_action">Create template</string>
+    <string name="template_editor_edit_title">Edit Template</string>
+    <string name="template_editor_new_title">New Template</string>
+    <string name="template_editor_title_label">Title</string>
+    <string name="template_editor_folder_label">Folder (optional)</string>
+    <string name="template_editor_insert_variable">Insert variable</string>
+    <string name="template_editor_custom_var_button">Custom</string>
+    <string name="template_editor_body_label">Template Body</string>
+    <string name="template_editor_no_variables_hint">Tip: Add {Name} or {Date} to turn this into a fill-in template.</string>
+    <string name="template_editor_preview_label">Preview</string>
+    <string name="template_editor_custom_var_title">Insert custom variable</string>
+    <string name="template_editor_var_name_label">Variable name (e.g. Name)</string>
+    <string name="template_editor_var_default_label">Default value (optional)</string>
+    <string name="template_editor_insert_action">Insert</string>
+    <string name="template_error_empty_title">Please enter a title</string>
+    <string name="template_error_empty_body">Please enter template text</string>
+    <string name="template_use_preview_label">Result Preview</string>
+    <string name="template_empty_output">(empty output)</string>
+    <string name="template_share_chooser">Share Template</string>
+    <string name="action_dismiss">Dismiss</string>
 </resources>

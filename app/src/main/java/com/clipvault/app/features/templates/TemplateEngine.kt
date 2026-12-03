@@ -72,7 +72,6 @@ object TemplateEngine {
 
                         val closeIdx = body.indexOf('}', i + 1)
                         if (closeIdx == -1) {
-                            errors.add(TemplateError.UnclosedBrace(i))
                             literalBuilder.append('{')
                             i++
                         } else {
@@ -133,7 +132,7 @@ object TemplateEngine {
     ) {
         val trimmed = inner.trim()
         if (trimmed.isEmpty()) {
-            errors.add(TemplateError.EmptyVariableName(position))
+            rawTokens.add(TemplateToken.LiteralText("{$inner}"))
             return
         }
 
@@ -153,52 +152,37 @@ object TemplateEngine {
             val options = optionsPart.split('|').map { it.trim() }
 
             if (!isValidVariableName(name)) {
-                errors.add(
-                    TemplateError.InvalidVariableName(
-                        name = name,
-                        reason = "Must be 1-$MAX_VARIABLE_NAME_LENGTH letters, digits, spaces or underscores",
-                    ),
-                )
+                rawTokens.add(TemplateToken.LiteralText("{$inner}"))
                 return
             }
 
             if (options.size < MIN_CHOICE_OPTIONS || options.size > MAX_CHOICE_OPTIONS) {
-                errors.add(
-                    TemplateError.InvalidChoiceOptions(
-                        name = name,
-                        reason = "Choice must have between $MIN_CHOICE_OPTIONS and $MAX_CHOICE_OPTIONS options",
-                    ),
-                )
+                rawTokens.add(TemplateToken.LiteralText("{$inner}"))
                 return
             }
 
             if (options.any { it.isEmpty() }) {
-                errors.add(
-                    TemplateError.InvalidChoiceOptions(
-                        name = name,
-                        reason = "Choice options cannot be empty",
-                    ),
-                )
+                rawTokens.add(TemplateToken.LiteralText("{$inner}"))
                 return
             }
 
             ChoiceVariable(name = name, options = options)
         } else {
-            // Standard or defaulted text variable
+            // Standard or defaulted text variable: {Name|Default} or {Name=Default}
+            val pipeIdx = inner.indexOf('|')
             val eqIdx = inner.indexOf('=')
-            val (name, defaultValue) = if (eqIdx != -1) {
-                inner.substring(0, eqIdx).trim() to inner.substring(eqIdx + 1).trim()
+            val sepIdx = when {
+                pipeIdx != -1 && (eqIdx == -1 || pipeIdx < eqIdx) -> pipeIdx
+                else -> eqIdx
+            }
+            val (name, defaultValue) = if (sepIdx != -1) {
+                inner.substring(0, sepIdx).trim() to inner.substring(sepIdx + 1).trim()
             } else {
                 trimmed to null
             }
 
             if (!isValidVariableName(name)) {
-                errors.add(
-                    TemplateError.InvalidVariableName(
-                        name = name,
-                        reason = "Must be 1-$MAX_VARIABLE_NAME_LENGTH letters, digits, spaces or underscores",
-                    ),
-                )
+                rawTokens.add(TemplateToken.LiteralText("{$inner}"))
                 return
             }
 
@@ -288,6 +272,10 @@ object TemplateEngine {
         val yearFormatter = DateTimeFormatter.ofPattern("yyyy")
             .withLocale(context.locale)
             .withZone(context.zoneId)
+        val dayFormatter = DateTimeFormatter.ofPattern("EEEE", context.locale)
+            .withZone(context.zoneId)
+        val monthFormatter = DateTimeFormatter.ofPattern("MMMM", context.locale)
+            .withZone(context.zoneId)
 
         val output = StringBuilder()
         var cursorOffset: Int? = null
@@ -304,6 +292,8 @@ object TemplateEngine {
                         BuiltInVariable.DATE -> output.append(dateFormatter.format(instant))
                         BuiltInVariable.TIME -> output.append(timeFormatter.format(instant))
                         BuiltInVariable.YEAR -> output.append(yearFormatter.format(instant))
+                        BuiltInVariable.DAY -> output.append(dayFormatter.format(instant))
+                        BuiltInVariable.MONTH -> output.append(monthFormatter.format(instant))
                         BuiltInVariable.CLIPBOARD -> {
                             val clip = context.getClipboardText().orEmpty()
                             output.append(clip)

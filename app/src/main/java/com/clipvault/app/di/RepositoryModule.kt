@@ -14,6 +14,8 @@ import com.clipvault.app.data.local.RetentionPreferences
 import com.clipvault.app.data.local.RetentionPreferencesDataStore
 import com.clipvault.app.data.local.SearchPreferences
 import com.clipvault.app.data.local.SearchPreferencesDataStore
+import com.clipvault.app.data.local.TemplatePreferences
+import com.clipvault.app.data.local.TemplatePreferencesDataStore
 import com.clipvault.app.features.clips.ClipRepository
 import com.clipvault.app.features.clips.DefaultClipRepository
 import com.clipvault.app.features.keyboard.ClipboardSource
@@ -63,6 +65,12 @@ abstract class RepositoryModule {
     abstract fun bindSearchPreferences(
         impl: SearchPreferencesDataStore,
     ): SearchPreferences
+
+    @Binds
+    @Singleton
+    abstract fun bindTemplatePreferences(
+        impl: TemplatePreferencesDataStore,
+    ): TemplatePreferences
 
     @Binds
     @Singleton

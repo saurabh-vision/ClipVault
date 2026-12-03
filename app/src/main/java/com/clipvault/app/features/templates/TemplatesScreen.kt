@@ -20,21 +20,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material.icons.filled.DriveFileMove
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarOutline
 import com.clipvault.app.features.clips.FolderFilterChipRow
 import com.clipvault.app.features.folders.MoveToFolderSheet
-import com.clipvault.app.features.folders.FolderIcons
+import com.clipvault.app.ui.components.AppSearchField
+import com.clipvault.app.ui.components.EmptyState
+import com.clipvault.app.ui.components.InfoBanner
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -86,6 +84,7 @@ fun TemplatesScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     var overflowMenuExpanded by remember { mutableStateOf(false) }
+    var sortMenuExpanded by remember { mutableStateOf(false) }
     var exportPayloadPending by remember { mutableStateOf<String?>(null) }
     var movingTemplateId by remember { mutableStateOf<Long?>(null) }
 
@@ -186,23 +185,35 @@ fun TemplatesScreen(
                 .padding(horizontal = 16.dp),
         ) {
             // Search Bar
-            OutlinedTextField(
-                value = uiState.searchQuery,
-                onValueChange = viewModel::onSearchQueryChanged,
-                placeholder = { Text("Search templates...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                trailingIcon = {
-                    if (uiState.searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { viewModel.onSearchQueryChanged("") }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear search")
-                        }
-                    }
-                },
-                singleLine = true,
+            AppSearchField(
+                query = uiState.searchQuery,
+                onQueryChange = viewModel::onSearchQueryChanged,
+                placeholder = stringResource(R.string.templates_search_hint),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
             )
+
+            // One-time beginner hint
+            if (!uiState.isHintDismissed) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp),
+                ) {
+                    InfoBanner(
+                        message = stringResource(R.string.templates_one_time_hint),
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(onClick = viewModel::onDismissHint) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = stringResource(R.string.action_dismiss),
+                        )
+                    }
+                }
+            }
 
             // Folder Filter Chips
             if (uiState.folders.isNotEmpty()) {
@@ -214,22 +225,24 @@ fun TemplatesScreen(
                 )
             }
 
-            // Filter Chips
+            // Filter & Sort Chips
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
                     .padding(bottom = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 FilterChip(
                     selected = !uiState.favoritesOnly,
                     onClick = { if (uiState.favoritesOnly) viewModel.onToggleFavoritesOnly() },
-                    label = { Text("All (${uiState.totalCount})") },
+                    label = { Text(stringResource(R.string.templates_filter_all, uiState.totalCount)) },
                 )
                 FilterChip(
                     selected = uiState.favoritesOnly,
                     onClick = { if (!uiState.favoritesOnly) viewModel.onToggleFavoritesOnly() },
-                    label = { Text("Favorites") },
+                    label = { Text(stringResource(R.string.filter_favorites)) },
                     leadingIcon = {
                         Icon(
                             imageVector = if (uiState.favoritesOnly) Icons.Filled.Star else Icons.Outlined.StarOutline,
@@ -238,6 +251,51 @@ fun TemplatesScreen(
                         )
                     },
                 )
+                Box {
+                    val sortLabelRes = when (uiState.sortOrder) {
+                        TemplateSortOrder.RECENT -> R.string.templates_sort_recent
+                        TemplateSortOrder.MOST_USED -> R.string.templates_sort_most_used
+                        TemplateSortOrder.TITLE_AZ -> R.string.templates_sort_az
+                    }
+                    FilterChip(
+                        selected = uiState.sortOrder != TemplateSortOrder.RECENT,
+                        onClick = { sortMenuExpanded = true },
+                        label = { Text(stringResource(sortLabelRes)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Sort,
+                                contentDescription = stringResource(R.string.templates_sort_cd),
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                    )
+                    DropdownMenu(
+                        expanded = sortMenuExpanded,
+                        onDismissRequest = { sortMenuExpanded = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.templates_sort_recent)) },
+                            onClick = {
+                                sortMenuExpanded = false
+                                viewModel.onSortOrderChanged(TemplateSortOrder.RECENT)
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.templates_sort_most_used)) },
+                            onClick = {
+                                sortMenuExpanded = false
+                                viewModel.onSortOrderChanged(TemplateSortOrder.MOST_USED)
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.templates_sort_az)) },
+                            onClick = {
+                                sortMenuExpanded = false
+                                viewModel.onSortOrderChanged(TemplateSortOrder.TITLE_AZ)
+                            },
+                        )
+                    }
+                }
             }
 
             // Template List / Empty State
@@ -248,42 +306,26 @@ fun TemplatesScreen(
                         .weight(1f),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(24.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Description,
-                            contentDescription = null,
-                            modifier = Modifier.size(64.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                    if (uiState.searchQuery.isNotBlank()) {
+                        EmptyState(
+                            icon = Icons.Default.SearchOff,
+                            message = stringResource(R.string.empty_search_query_title, uiState.searchQuery.trim()),
+                            actionLabel = stringResource(R.string.action_clear_search),
+                            onActionClick = { viewModel.onSearchQueryChanged("") },
                         )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = if (uiState.searchQuery.isNotBlank()) {
-                                "No templates match your search"
-                            } else {
-                                "No templates yet"
-                            },
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = "Create templates with variables like {Name}, {Date}, " +
-                                "or {Clipboard} for quick pasting.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 16.dp),
-                        )
-                        if (uiState.searchQuery.isBlank()) {
-                            Spacer(modifier = Modifier.height(24.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Button(onClick = { viewModel.onOpenEditor(null) }) {
-                                    Text("Create Template")
-                                }
-                                OutlinedButton(onClick = viewModel::onInsertExamples) {
-                                    Text("Load Examples")
-                                }
+                    } else {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            EmptyState(
+                                icon = Icons.Default.Description,
+                                message = stringResource(R.string.templates_empty_message),
+                                actionLabel = stringResource(R.string.templates_add_sample_action),
+                                onActionClick = viewModel::onInsertExamples,
+                            )
+                            TextButton(onClick = { viewModel.onOpenEditor(null) }) {
+                                Text(stringResource(R.string.templates_create_action))
                             }
                         }
                     }
@@ -299,7 +341,7 @@ fun TemplatesScreen(
                         items = uiState.templates,
                         key = { it.id },
                     ) { template ->
-                        TemplateCard(
+                        TemplateRow(
                             template = template,
                             onUseClick = { viewModel.onOpenUseSheet(template) },
                             onEditClick = { viewModel.onOpenEditor(template) },
@@ -321,8 +363,11 @@ fun TemplatesScreen(
     if (uiState.isEditorOpen) {
         TemplateEditorSheet(
             template = uiState.editingTemplate,
+            folders = uiState.folders,
             onDismiss = viewModel::onCloseEditor,
-            onSave = viewModel::onSaveTemplate,
+            onSave = { title, body, isFavorite, folderId ->
+                viewModel.onSaveTemplate(title, body, isFavorite, folderId)
+            },
         )
     }
 
@@ -331,8 +376,12 @@ fun TemplatesScreen(
     if (activeForUse != null) {
         UseTemplateSheet(
             template = activeForUse,
+            savedValues = uiState.activeSavedValues,
+            latestClipText = uiState.latestClipText,
             onDismiss = viewModel::onCloseUseSheet,
+            onSaveValues = { values -> viewModel.onSaveTemplateValues(activeForUse.id, values) },
             onCopy = { text -> viewModel.onCopyRendered(text, activeForUse.id) },
+            onSaveAsClip = { text -> viewModel.onSaveAsClip(text, activeForUse.id) },
         )
     }
 
@@ -401,121 +450,5 @@ fun TemplatesScreen(
             onCreateFolderClick = { movingTemplateId = null },
             onDismiss = { movingTemplateId = null },
         )
-    }
-}
-
-@Composable
-private fun TemplateCard(
-    template: Template,
-    onUseClick: () -> Unit,
-    onEditClick: () -> Unit,
-    onDuplicateClick: () -> Unit,
-    onDeleteClick: () -> Unit,
-    onFavoriteToggle: () -> Unit,
-    onMoveToFolder: () -> Unit = {},
-    modifier: Modifier = Modifier,
-) {
-    val parsed = remember(template.body) { TemplateEngine.parse(template.body) }
-
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onUseClick),
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = template.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(onClick = onFavoriteToggle) {
-                    Icon(
-                        imageVector = if (template.isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
-                        contentDescription = "Favorite",
-                        tint = if (template.isFavorite) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = template.body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            // Variable pills
-            if (parsed.variables.isNotEmpty() || parsed.builtIns.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    for (v in parsed.variables) {
-                        SuggestionChip(
-                            onClick = onUseClick,
-                            label = { Text("{${v.name}}", style = MaterialTheme.typography.labelSmall) },
-                        )
-                    }
-                    for (b in parsed.builtIns) {
-                        SuggestionChip(
-                            onClick = onUseClick,
-                            label = { Text("{${b.name}}", style = MaterialTheme.typography.labelSmall) },
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (template.useCount > 0) "Used ${template.useCount} times" else "Not used yet",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-
-                Row {
-                    IconButton(onClick = onMoveToFolder) {
-                        Icon(Icons.Default.DriveFileMove, contentDescription = "Move to folder")
-                    }
-                    IconButton(onClick = onEditClick) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit")
-                    }
-                    IconButton(onClick = onDuplicateClick) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Duplicate")
-                    }
-                    IconButton(onClick = onDeleteClick) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete")
-                    }
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Button(onClick = onUseClick) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Use")
-                    }
-                }
-            }
-        }
     }
 }
