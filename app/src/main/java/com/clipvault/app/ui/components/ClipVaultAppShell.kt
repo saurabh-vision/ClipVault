@@ -1,5 +1,6 @@
 package com.clipvault.app.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -35,6 +36,7 @@ import androidx.navigation.compose.rememberNavController
 import com.clipvault.app.ui.navigation.BottomNavItem
 import com.clipvault.app.ui.navigation.ClipVaultNavHost
 import com.clipvault.app.ui.navigation.NavDestination
+import com.clipvault.app.ui.navigation.NavigationHelpers
 import com.clipvault.app.ui.navigation.isTopLevelRoute
 import com.clipvault.app.ui.theme.AccentSource
 import com.clipvault.app.ui.theme.ThemeMode
@@ -70,6 +72,12 @@ fun ClipVaultAppShell(
             }
             launchSingleTop = true
             restoreState = true
+        }
+    }
+
+    if (NavigationHelpers.shouldReturnToClipsOnBack(currentRoute)) {
+        BackHandler {
+            navigateToTab(NavDestination.Clips)
         }
     }
 

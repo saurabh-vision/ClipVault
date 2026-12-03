@@ -34,6 +34,9 @@ sealed interface NavDestination {
 
     // --- Secondary Destinations ---
     @Serializable
+    data object More : NavDestination
+
+    @Serializable
     data object Generator : NavDestination
 
     @Serializable

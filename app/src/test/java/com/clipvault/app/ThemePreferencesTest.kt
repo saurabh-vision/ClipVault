@@ -148,7 +148,7 @@ class ThemePreferencesTest {
     @Test
     fun defaultAccentSource_matchesPlatformCapability() {
         assertEquals(AccentSource.CLASSIC_BLUE, defaultAccentSource(sdkInt = 30))
-        assertEquals(AccentSource.DYNAMIC, defaultAccentSource(sdkInt = 31))
+        assertEquals(AccentSource.CLASSIC_BLUE, defaultAccentSource(sdkInt = 31))
     }
 }
 

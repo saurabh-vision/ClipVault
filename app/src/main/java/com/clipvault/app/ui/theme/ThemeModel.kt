@@ -40,14 +40,11 @@ data class ThemeSettings(
 )
 
 /**
- * Returns the default accent source based on platform capabilities.
+ * Returns the default accent source (Classic Blue for a consistent brand identity;
+ * Dynamic color remains available as an optional user setting on Android 12+).
  */
 fun defaultAccentSource(sdkInt: Int = Build.VERSION.SDK_INT): AccentSource {
-    return if (sdkInt >= Build.VERSION_CODES.S) {
-        AccentSource.DYNAMIC
-    } else {
-        AccentSource.CLASSIC_BLUE
-    }
+    return AccentSource.CLASSIC_BLUE
 }
 
 /**

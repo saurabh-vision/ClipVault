@@ -35,6 +35,7 @@ import com.clipvault.app.features.rules.ExcludedAppsScreen
 import com.clipvault.app.features.rules.RulesScreen
 import com.clipvault.app.features.scan.ScanScreen
 import com.clipvault.app.features.settings.AboutScreen
+import com.clipvault.app.features.settings.MoreScreen
 import com.clipvault.app.features.settings.SettingsScreen
 import com.clipvault.app.features.settings.SettingsViewModel
 import com.clipvault.app.features.settings.SupportScreen
@@ -296,6 +297,27 @@ fun ClipVaultNavHost(
         }
 
         // --- Secondary Destinations with Slide Motion ---
+        composable<NavDestination.More>(
+            enterTransition = { secondaryEnter() },
+            exitTransition = { secondaryExit() },
+            popEnterTransition = { secondaryPopEnter() },
+            popExitTransition = { secondaryPopExit() },
+        ) {
+            MoreScreen(
+                onBackClick = { navController.popBackStack() },
+                onNavigateToStats = { navController.navigate(NavDestination.Stats) },
+                onNavigateToScan = { navController.navigate(NavDestination.Scan) },
+                onNavigateToFolders = { navController.navigate(NavDestination.Folders) },
+                onNavigateToBackupExport = { navController.navigate(NavDestination.BackupExport) },
+                onNavigateToBackupRestore = { navController.navigate(NavDestination.BackupRestore) },
+                onNavigateToTextTools = { navController.navigate(NavDestination.TextTools) },
+                onNavigateToGenerator = { navController.navigate(NavDestination.Generator) },
+                onNavigateToOnboarding = {
+                    navController.navigate(NavDestination.Onboarding(isReplay = true))
+                },
+            )
+        }
+
         composable<NavDestination.Generator>(
             enterTransition = { secondaryEnter() },
             exitTransition = { secondaryExit() },
