@@ -33,6 +33,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 import java.security.SecureRandom
@@ -40,6 +41,7 @@ import java.util.Arrays
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 import javax.inject.Inject
+import javax.inject.Named
 import javax.inject.Singleton
 import kotlin.coroutines.coroutineContext
 
@@ -105,6 +107,7 @@ class DefaultBackupService @Inject constructor(
     private val backupPreferences: BackupPreferences,
     private val timeProvider: TimeProvider,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:Named("preRestoreDir") private val preRestoreDir: File,
 ) : BackupService {
 
     override suspend fun exportBackup(
@@ -470,6 +473,36 @@ class DefaultBackupService @Inject constructor(
     ): BackupResult<RestoreSummary> = withContext(ioDispatcher) {
         if (parts.includeVault && lockManager.getUnlockedSession() == null) {
             return@withContext BackupResult.Failure(BackupError.VaultLocked)
+        }
+
+        val hasAnyPart = parts.includeClips || parts.includeVault || parts.includeTemplates
+        val snapshotFile: File? = if (mode == RestoreMode.REPLACE && hasAnyPart) {
+            preRestoreDir.mkdirs()
+            val file = File(preRestoreDir, PRE_RESTORE_SNAPSHOT_FILE_NAME)
+            val snapshotPassphrase = passphrase.copyOf()
+            val snapshotRes = try {
+                exportBackup(
+                    outputStreamOpener = { file.outputStream().buffered() },
+                    verifyInputStreamOpener = { file.inputStream().buffered() },
+                    passphrase = snapshotPassphrase,
+                    options = BackupExportOptions(
+                        includeClips = parts.includeClips,
+                        includeVault = parts.includeVault,
+                        includeTemplates = parts.includeTemplates,
+                        includeTrash = true,
+                        includeSensitiveClips = true,
+                    ),
+                )
+            } finally {
+                Arrays.fill(snapshotPassphrase, '\u0000')
+            }
+            if (snapshotRes is BackupResult.Failure) {
+                file.delete()
+                return@withContext BackupResult.Failure(snapshotRes.error)
+            }
+            file
+        } else {
+            null
         }
 
         try {
@@ -909,6 +942,7 @@ class DefaultBackupService @Inject constructor(
                 }
             }
 
+            snapshotFile?.delete()
             BackupResult.Success(summary)
         } catch (e: BackupException) {
             BackupResult.Failure(e.error)
@@ -924,6 +958,10 @@ class DefaultBackupService @Inject constructor(
         mac.init(SecretKeySpec(key, "HmacSHA256"))
         val digest = mac.doFinal(data)
         return digest.joinToString("") { "%02x".format(it) }
+    }
+
+    companion object {
+        const val PRE_RESTORE_SNAPSHOT_FILE_NAME = "pre_restore_snapshot.cvbak"
     }
 }
 

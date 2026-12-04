@@ -35,9 +35,11 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import java.io.File
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -73,9 +75,12 @@ class BackupServiceTest {
 
     private val defaultPassphrase = "correct-horse-battery-staple".toCharArray()
 
+    private lateinit var preRestoreDir: File
+
     @Before
     fun setUp() {
         val tempDir = tempFolder.newFolder("backup_service_test")
+        preRestoreDir = tempFolder.newFolder("pre_restore_test")
         timeProvider = FakeTimeProvider()
         val fakeSecurityPreferences = FakeSecurityPreferences()
         val fakeKeystore = FakeKeystoreProvider()
@@ -125,6 +130,7 @@ class BackupServiceTest {
             backupPreferences = backupPreferences,
             timeProvider = timeProvider,
             ioDispatcher = testDispatcher,
+            preRestoreDir = preRestoreDir,
         )
     }
 
@@ -796,7 +802,87 @@ class BackupServiceTest {
         val restoredClips = clipDao.getAll()
         assertEquals(1, restoredClips.size)
         assertEquals(restoredFolders[0].id, restoredClips[0].folderId)
+        }
     }
+
+    @Test
+    fun replaceRestore_deletesPreRestoreSnapshotOnSuccess() = runTest(testDispatcher) {
+        val initialClip = ClipEntity(
+            content = "Existing clip before replace",
+            contentHash = ContentHasher.sha256Hex("Existing clip before replace"),
+            type = ClipType.TEXT,
+            source = ClipSource.MANUAL,
+            createdAt = 100L,
+            updatedAt = 100L,
+        )
+        clipDao.insert(initialClip)
+
+        val incomingStreams = TestByteStreams()
+        clipDao.deleteAll()
+        clipDao.insert(
+            ClipEntity(
+                content = "Incoming clip",
+                contentHash = ContentHasher.sha256Hex("Incoming clip"),
+                type = ClipType.TEXT,
+                source = ClipSource.MANUAL,
+                createdAt = 200L,
+                updatedAt = 200L,
+            ),
+        )
+        assertTrue(
+            backupService.exportBackup(
+                outputStreamOpener = incomingStreams.outputOpener,
+                verifyInputStreamOpener = incomingStreams.inputOpener,
+                passphrase = defaultPassphrase,
+                options = BackupExportOptions(includeClips = true, includeVault = false, includeTemplates = false),
+            ) is BackupResult.Success,
+        )
+
+        // Restore local state before running REPLACE restore
+        clipDao.deleteAll()
+        clipDao.insert(initialClip)
+
+        val restoreRes = backupService.restoreBackup(
+            inputStreamOpener = incomingStreams.inputOpener,
+            passphrase = defaultPassphrase,
+            mode = RestoreMode.REPLACE,
+            parts = RestoreParts(includeClips = true, includeVault = false, includeTemplates = false),
+        )
+        assertTrue(restoreRes is BackupResult.Success)
+        val snapshotFile = File(preRestoreDir, DefaultBackupService.PRE_RESTORE_SNAPSHOT_FILE_NAME)
+        assertFalse(snapshotFile.exists())
+    }
+
+    @Test
+    fun replaceRestore_keepsPreRestoreSnapshotOnFailureAndDataIntact() = runTest(testDispatcher) {
+        val existing = ClipEntity(
+            content = "Must survive failed replace",
+            contentHash = ContentHasher.sha256Hex("Must survive failed replace"),
+            type = ClipType.TEXT,
+            source = ClipSource.MANUAL,
+            createdAt = 100L,
+            updatedAt = 100L,
+        )
+        clipDao.insert(existing)
+
+        val corruptStreamOpener = { java.io.ByteArrayInputStream(byteArrayOf(1, 2, 3, 4)) }
+        val restoreRes = backupService.restoreBackup(
+            inputStreamOpener = corruptStreamOpener,
+            passphrase = defaultPassphrase,
+            mode = RestoreMode.REPLACE,
+            parts = RestoreParts(includeClips = true, includeVault = false, includeTemplates = false),
+        )
+        assertTrue(restoreRes is BackupResult.Failure)
+
+        // Pre-restore encrypted .cvbak snapshot is preserved on disk
+        val snapshotFile = File(preRestoreDir, DefaultBackupService.PRE_RESTORE_SNAPSHOT_FILE_NAME)
+        assertTrue(snapshotFile.exists())
+        assertTrue(snapshotFile.length() > 0L)
+
+        // Original DB clip is still intact
+        val remaining = clipDao.getAll()
+        assertEquals(1, remaining.size)
+        assertEquals("Must survive failed replace", remaining[0].content)
     }
 }
 

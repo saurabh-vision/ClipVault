@@ -22,10 +22,15 @@ import com.clipvault.app.features.keyboard.ClipboardSource
 import com.clipvault.app.features.keyboard.DefaultClipboardSource
 import com.clipvault.app.features.keyboard.DefaultKeyboardStatusChecker
 import com.clipvault.app.features.keyboard.KeyboardStatusChecker
+import android.content.Context
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import java.io.File
+import javax.inject.Named
 import javax.inject.Singleton
 
 /**
@@ -251,4 +256,11 @@ abstract class RepositoryModule {
     abstract fun bindOcrEngine(
         impl: com.clipvault.app.features.scan.TesseractOcrEngine,
     ): com.clipvault.app.features.scan.OcrEngine
+
+    companion object {
+        @Provides
+        @Named("preRestoreDir")
+        fun providePreRestoreDir(@ApplicationContext context: Context): File =
+            File(context.filesDir, "pre_restore")
+    }
 }
