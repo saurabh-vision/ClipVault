@@ -22,6 +22,18 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
+val localProps =
+    Properties().also { props ->
+        val localPropsFile = rootProject.file("local.properties")
+        if (localPropsFile.exists()) {
+            localPropsFile.inputStream().use { props.load(it) }
+        }
+    }
+
+fun signingProp(name: String): String? =
+    System.getenv(name)?.takeIf { it.isNotBlank() }
+        ?: localProps.getProperty(name)?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "com.clipvault.app"
     compileSdk = 35
@@ -55,14 +67,14 @@ android {
 
     signingConfigs {
         create("release") {
-            val keystorePath = System.getenv("CLIPVAULT_KEYSTORE_PATH")
+            val keystorePath = signingProp("CLIPVAULT_KEYSTORE_PATH")
             if (keystorePath.isNullOrBlank()) {
                 logger.warn("[ClipVault] WARNING: CLIPVAULT_KEYSTORE_PATH is not set — release signing skipped.")
             } else {
                 storeFile = file(keystorePath)
-                storePassword = System.getenv("CLIPVAULT_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("CLIPVAULT_KEY_ALIAS")
-                keyPassword = System.getenv("CLIPVAULT_KEY_PASSWORD")
+                storePassword = signingProp("CLIPVAULT_KEYSTORE_PASSWORD")
+                keyAlias = signingProp("CLIPVAULT_KEY_ALIAS")
+                keyPassword = signingProp("CLIPVAULT_KEY_PASSWORD")
                 enableV1Signing = false
                 enableV2Signing = true
                 enableV3Signing = true
@@ -77,7 +89,7 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
-            val keystorePath = System.getenv("CLIPVAULT_KEYSTORE_PATH")
+            val keystorePath = signingProp("CLIPVAULT_KEYSTORE_PATH")
             if (!keystorePath.isNullOrBlank()) {
                 signingConfig = signingConfigs.getByName("release")
             }
