@@ -22,6 +22,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.clipvault.app.features.quickaccess.CaptureNotificationHelper
+import com.clipvault.app.core.util.launchSafely
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -449,7 +450,7 @@ fun SettingsScreen(
                         val intent = Intent(android.provider.Settings.ACTION_APP_LOCALE_SETTINGS).apply {
                             data = Uri.parse("package:${context.packageName}")
                         }
-                        context.startActivity(intent)
+                        context.launchSafely(intent)
                     },
                 )
             }
@@ -1438,11 +1439,11 @@ fun SettingsScreen(
                                     val intent = Intent(action).apply {
                                         data = android.net.Uri.parse("package:com.clipvault.app")
                                     }
-                                    context.startActivity(intent)
+                                    context.launchSafely(intent)
                                 } catch (_: Exception) {
                                     try {
                                         val intent = Intent(android.provider.Settings.ACTION_SETTINGS)
-                                        context.startActivity(intent)
+                                        context.launchSafely(intent)
                                     } catch (_: Exception) {
                                         // Ignore
                                     }

@@ -243,7 +243,7 @@ class ScanViewModel @Inject constructor(
         return try {
             val orientation = resolver.openInputStream(uri)?.use { stream ->
                 ImagePrep.readExifOrientation(stream)
-            } ?: android.media.ExifInterface.ORIENTATION_NORMAL
+            } ?: androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL
             val degrees = ImagePrep.exifOrientationToDegrees(orientation)
 
             val bounds = android.graphics.BitmapFactory.Options().apply {

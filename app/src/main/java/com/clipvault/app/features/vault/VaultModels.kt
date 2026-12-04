@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.clipvault.app.R
 import com.clipvault.app.data.local.TrashRetention
 import com.clipvault.app.features.totp.TotpConfig
+import androidx.annotation.Keep
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -19,6 +20,7 @@ import java.util.Locale
 /**
  * Supported entry types in the encrypted vault.
  */
+@Keep
 enum class VaultEntryType {
     LOGIN,
     SECURE_NOTE,

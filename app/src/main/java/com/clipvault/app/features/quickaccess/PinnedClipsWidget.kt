@@ -2,6 +2,7 @@ package com.clipvault.app.features.quickaccess
 
 import android.content.Context
 import android.content.Intent
+import com.clipvault.app.core.util.launchSafely
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.DpSize
@@ -137,6 +138,7 @@ private fun WidgetContainer(
                     .defaultWeight()
                     .clickable(actionStartActivity(Intent(MainActivity.ACTION_SCAN))),
             )
+            val pkg = androidx.glance.LocalContext.current.packageName
             Text(
                 text = "Open",
                 style = TextStyle(
@@ -145,7 +147,7 @@ private fun WidgetContainer(
                     fontSize = 12.sp,
                 ),
                 modifier = GlanceModifier.clickable(
-                    actionStartActivity(Intent().setClassName("com.clipvault.app", "com.clipvault.app.MainActivity")),
+                    actionStartActivity(Intent().setClassName(pkg, "com.clipvault.app.MainActivity")),
                 ),
             )
         }
@@ -247,7 +249,7 @@ class CopyClipActionCallback : ActionCallback {
             val fallbackIntent = Intent(context, QuickPanelActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
             }
-            context.startActivity(fallbackIntent)
+            context.launchSafely(fallbackIntent)
         }
     }
 

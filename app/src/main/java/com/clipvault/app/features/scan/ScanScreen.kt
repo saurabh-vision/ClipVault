@@ -3,6 +3,7 @@ package com.clipvault.app.features.scan
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import com.clipvault.app.core.util.launchSafely
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -211,7 +212,7 @@ fun ScanScreen(
                                 putExtra(Intent.EXTRA_TEXT, uiState.editableOcrText)
                                 type = "text/plain"
                             }
-                            context.startActivity(Intent.createChooser(sendIntent, null))
+                            context.launchSafely(Intent.createChooser(sendIntent, null))
                         },
                         onTextToolsClick = { viewModel.triggerTextTools(uiState.editableOcrText) },
                         onScanAgainClick = viewModel::scanAgain,
@@ -286,7 +287,7 @@ fun ScanScreen(
                                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                 Uri.fromParts("package", context.packageName, null),
                             )
-                            context.startActivity(intent)
+                            context.launchSafely(intent)
                         },
                     )
                 }

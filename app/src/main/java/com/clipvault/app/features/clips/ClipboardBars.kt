@@ -2,6 +2,7 @@ package com.clipvault.app.features.clips
 
 import android.content.Context
 import android.content.Intent
+import com.clipvault.app.core.util.launchSafely
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -541,6 +542,6 @@ internal fun shareClip(context: Context, content: String) {
         type = "text/plain"
     }
     val shareIntent = Intent.createChooser(sendIntent, null)
-    context.startActivity(shareIntent)
+    context.launchSafely(shareIntent)
 }
 

@@ -3,6 +3,7 @@ package com.clipvault.app.features.quickaccess
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import com.clipvault.app.core.util.launchSafely
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -83,7 +84,7 @@ class QuickPanelActivity : ComponentActivity() {
                         val intent = Intent(this, MainActivity::class.java).apply {
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                         }
-                        startActivity(intent)
+                        launchSafely(intent)
                         finish()
                     },
                     onAddClip = {
@@ -91,7 +92,7 @@ class QuickPanelActivity : ComponentActivity() {
                             action = MainActivity.ACTION_ADD_CLIP
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                         }
-                        startActivity(intent)
+                        launchSafely(intent)
                         finish()
                     },
                     onCopySuccess = {

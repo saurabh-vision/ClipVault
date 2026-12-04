@@ -1,6 +1,7 @@
 package com.clipvault.app.features.tools
 
 import android.content.Intent
+import com.clipvault.app.core.util.launchSafely
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -94,7 +95,7 @@ fun ToolsRoute(
                 type = "text/plain"
                 putExtra(Intent.EXTRA_TEXT, output)
             }
-            context.startActivity(Intent.createChooser(sendIntent, null))
+            context.launchSafely(Intent.createChooser(sendIntent, null))
         },
         onSaveAsNewClip = viewModel::onSaveResultAsNewClip,
         modifier = modifier,

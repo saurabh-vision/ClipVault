@@ -1,6 +1,7 @@
 package com.clipvault.app.features.stats
 
 import android.content.Intent
+import com.clipvault.app.core.util.launchSafely
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -206,7 +207,7 @@ fun ShareCardScreen(
                                         putExtra(Intent.EXTRA_STREAM, uri)
                                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     }
-                                    context.startActivity(
+                                    context.launchSafely(
                                         Intent.createChooser(
                                             shareIntent,
                                             context.getString(R.string.share_card_action_share),

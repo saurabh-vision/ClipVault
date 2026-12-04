@@ -1,6 +1,7 @@
 package com.clipvault.app.features.templates
 
 import android.content.Intent
+import com.clipvault.app.core.util.launchSafely
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -210,7 +211,7 @@ fun UseTemplateSheet(
                             type = "text/plain"
                             putExtra(Intent.EXTRA_TEXT, renderedResult.text)
                         }
-                        context.startActivity(
+                        context.launchSafely(
                             Intent.createChooser(shareIntent, context.getString(R.string.template_share_chooser)),
                         )
                     },

@@ -1,7 +1,10 @@
 package com.clipvault.app.core.util
 
 import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import android.security.keystore.KeyPermanentlyInvalidatedException
+import android.widget.Toast
 import com.clipvault.app.R
 import java.io.EOFException
 import java.io.IOException
@@ -58,5 +61,22 @@ object AppErrorMapper {
         return lower.contains("enospc") ||
             lower.contains("no space") ||
             lower.contains("disk full")
+    }
+}
+
+/**
+ * Launches [intent] safely, catching [ActivityNotFoundException] and [SecurityException]
+ * and surfacing a plain-language [Toast] via [AppErrorMapper].
+ */
+fun Context.launchSafely(intent: Intent): Boolean {
+    return try {
+        startActivity(intent)
+        true
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(this, AppErrorMapper.messageResId(AppErrorMapper.classify(e)), Toast.LENGTH_SHORT).show()
+        false
+    } catch (e: SecurityException) {
+        Toast.makeText(this, AppErrorMapper.messageResId(AppErrorMapper.classify(e)), Toast.LENGTH_SHORT).show()
+        false
     }
 }
