@@ -1896,4 +1896,24 @@
     <string name="error_keystore_invalidated">डिवाइस सुरक्षा कुंजियाँ बदल गई हैं (उदाहरण के लिए लॉक स्क्रीन या बायोमेट्रिक्स बदले गए)। बैकअप से पुनर्स्थापित करें या वॉल्ट रीसेट करें।</string>
     <string name="error_camera_unavailable">कैमरा उपलब्ध नहीं है या किसी अन्य ऐप द्वारा उपयोग में है।</string>
     <string name="error_unknown">कुछ गड़बड़ हो गई। कृपया पुनः प्रयास करें।</string>
+    <string name="folders_add_starter">स्टार्टर फ़ोल्डर जोड़ें</string>
+    <string name="keyboard_templates_prev">पिछला</string>
+    <string name="keyboard_templates_next">अगला</string>
+    <string name="keyboard_templates_insert">डालें</string>
+    <string name="keyboard_templates_type_below">नीचे टाइप करें…</string>
+    <string name="keyboard_templates_empty">अभी तक कोई टेम्पलेट नहीं</string>
+    <string name="keyboard_templates_open_app">ClipVault खोलें</string>
+    <string name="keyboard_templates_paste">पेस्ट करें</string>
+    <string name="verify_search_dependencies_hint">निर्भरताएँ खोजें…</string>
+    <string name="templates_menu_load_examples">उदाहरण टेम्पलेट लोड करें</string>
+    <string name="templates_menu_export_json">टेम्पलेट निर्यात करें (JSON)</string>
+    <string name="templates_menu_import_json">टेम्पलेट आयात करें (JSON)</string>
+    <string name="templates_import_dialog_title">टेम्पलेट आयात करें</string>
+    <string name="templates_import_total_in_file">फ़ाइल में कुल टेम्पलेट: %1$d</string>
+    <string name="templates_import_new_count">नए टेम्पलेट: %1$d</string>
+    <string name="templates_import_conflicts_count">टकराव वाले शीर्षक: %1$d</string>
+    <string name="templates_import_conflict_prompt">आप टकराव को कैसे संभालना चाहेंगे?</string>
+    <string name="templates_import_action_rename">नाम बदलें</string>
+    <string name="templates_import_action_overwrite">ओवरराइट करें</string>
+    <string name="templates_import_action_skip">छोड़ें</string>
 </resources>

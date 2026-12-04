@@ -144,14 +144,14 @@ fun TemplatesScreen(
                         onDismissRequest = { overflowMenuExpanded = false },
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Load Example Templates") },
+                            text = { Text(stringResource(R.string.templates_menu_load_examples)) },
                             onClick = {
                                 overflowMenuExpanded = false
                                 viewModel.onInsertExamples()
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Export Templates (JSON)") },
+                            text = { Text(stringResource(R.string.templates_menu_export_json)) },
                             onClick = {
                                 overflowMenuExpanded = false
                                 viewModel.onExportTemplates { json ->
@@ -161,7 +161,7 @@ fun TemplatesScreen(
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("Import Templates (JSON)") },
+                            text = { Text(stringResource(R.string.templates_menu_import_json)) },
                             onClick = {
                                 overflowMenuExpanded = false
                                 openDocLauncher.launch(arrayOf("application/json", "text/*"))
@@ -390,20 +390,20 @@ fun TemplatesScreen(
     if (preview != null) {
         AlertDialog(
             onDismissRequest = viewModel::onDismissImportPreview,
-            title = { Text("Import Templates") },
+            title = { Text(stringResource(R.string.templates_import_dialog_title)) },
             text = {
                 Column {
-                    Text("Total templates in file: ${preview.totalInFile}")
-                    Text("New templates: ${preview.totalInFile - preview.duplicatesCount}")
+                    Text(stringResource(R.string.templates_import_total_in_file, preview.totalInFile))
+                    Text(stringResource(R.string.templates_import_new_count, preview.totalInFile - preview.duplicatesCount))
                     if (preview.duplicatesCount > 0) {
                         Text(
-                            text = "Conflicting titles: ${preview.duplicatesCount}",
+                            text = stringResource(R.string.templates_import_conflicts_count, preview.duplicatesCount),
                             color = MaterialTheme.colorScheme.tertiary,
                         )
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "How would you like to handle conflicts?",
+                        text = stringResource(R.string.templates_import_conflict_prompt),
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
@@ -414,7 +414,7 @@ fun TemplatesScreen(
                         viewModel.onConfirmImport(TemplateTransfer.ConflictResolution.RENAME)
                     },
                 ) {
-                    Text("Rename")
+                    Text(stringResource(R.string.templates_import_action_rename))
                 }
             },
             dismissButton = {
@@ -424,14 +424,14 @@ fun TemplatesScreen(
                             viewModel.onConfirmImport(TemplateTransfer.ConflictResolution.OVERWRITE)
                         },
                     ) {
-                        Text("Overwrite")
+                        Text(stringResource(R.string.templates_import_action_overwrite))
                     }
                     TextButton(
                         onClick = {
                             viewModel.onConfirmImport(TemplateTransfer.ConflictResolution.SKIP)
                         },
                     ) {
-                        Text("Skip")
+                        Text(stringResource(R.string.templates_import_action_skip))
                     }
                 }
             },

@@ -1896,4 +1896,24 @@
     <string name="error_keystore_invalidated">Device security keys changed (for example, lock screen or biometrics changed). Restore from backup or reset your vault.</string>
     <string name="error_camera_unavailable">Camera is unavailable or in use by another app.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="folders_add_starter">Add starter folders</string>
+    <string name="keyboard_templates_prev">Prev</string>
+    <string name="keyboard_templates_next">Next</string>
+    <string name="keyboard_templates_insert">Insert</string>
+    <string name="keyboard_templates_type_below">Type below…</string>
+    <string name="keyboard_templates_empty">No templates yet</string>
+    <string name="keyboard_templates_open_app">Open ClipVault</string>
+    <string name="keyboard_templates_paste">Paste</string>
+    <string name="verify_search_dependencies_hint">Search dependencies…</string>
+    <string name="templates_menu_load_examples">Load Example Templates</string>
+    <string name="templates_menu_export_json">Export Templates (JSON)</string>
+    <string name="templates_menu_import_json">Import Templates (JSON)</string>
+    <string name="templates_import_dialog_title">Import Templates</string>
+    <string name="templates_import_total_in_file">Total templates in file: %1$d</string>
+    <string name="templates_import_new_count">New templates: %1$d</string>
+    <string name="templates_import_conflicts_count">Conflicting titles: %1$d</string>
+    <string name="templates_import_conflict_prompt">How would you like to handle conflicts?</string>
+    <string name="templates_import_action_rename">Rename</string>
+    <string name="templates_import_action_overwrite">Overwrite</string>
+    <string name="templates_import_action_skip">Skip</string>
 </resources>

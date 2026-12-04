@@ -33,6 +33,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import com.clipvault.app.R
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -134,11 +136,11 @@ fun InlineTemplateFormStrip(
         ) {
             IconButton(
                 onClick = onCancel,
-                modifier = Modifier.size(32.dp),
+                modifier = Modifier.size(48.dp),
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Cancel",
+                    contentDescription = stringResource(R.string.action_cancel),
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -159,7 +161,7 @@ fun InlineTemplateFormStrip(
                     modifier = Modifier.weight(1f),
                 ) {
                     Text(
-                        text = if (currentValue.isEmpty()) "Type below…" else "$currentValue|",
+                        text = if (currentValue.isEmpty()) stringResource(R.string.keyboard_templates_type_below) else "$currentValue|",
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -176,7 +178,7 @@ fun InlineTemplateFormStrip(
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
                     modifier = Modifier.height(32.dp),
                 ) {
-                    Text("Prev", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.keyboard_templates_prev), style = MaterialTheme.typography.labelSmall)
                 }
             }
 
@@ -186,7 +188,11 @@ fun InlineTemplateFormStrip(
                 modifier = Modifier.height(32.dp),
             ) {
                 Text(
-                    text = if (formState.isLastField) "Insert" else "Next",
+                    text = if (formState.isLastField) {
+                        stringResource(R.string.keyboard_templates_insert)
+                    } else {
+                        stringResource(R.string.keyboard_templates_next)
+                    },
                     style = MaterialTheme.typography.labelSmall,
                 )
             }
@@ -250,13 +256,13 @@ private fun EmptyTemplatesState(onOpenApp: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "No templates yet",
+            text = stringResource(R.string.keyboard_templates_empty),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedButton(onClick = onOpenApp) {
-            Text("Open ClipVault")
+            Text(stringResource(R.string.keyboard_templates_open_app))
         }
     }
 }
@@ -381,10 +387,10 @@ private fun InlineChoiceSelector(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onCancel, modifier = Modifier.size(24.dp)) {
+                IconButton(onClick = onCancel, modifier = Modifier.size(48.dp)) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Cancel",
+                        contentDescription = stringResource(R.string.action_cancel),
                         modifier = Modifier.size(18.dp),
                     )
                 }
@@ -415,7 +421,7 @@ private fun InlineChoiceSelector(
                 horizontalArrangement = Arrangement.End,
             ) {
                 Button(onClick = onPaste) {
-                    Text("Paste")
+                    Text(stringResource(R.string.keyboard_templates_paste))
                 }
             }
         }

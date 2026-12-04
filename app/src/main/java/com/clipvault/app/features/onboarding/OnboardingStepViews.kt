@@ -232,7 +232,7 @@ internal fun TryItNowWizardStep(
     if (isTryItSaved) {
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            color = Color(0xFF2E7D32).copy(alpha = 0.14f),
+            color = ClipVaultTheme.colors.success.copy(alpha = 0.14f),
             shape = RoundedCornerShape(12.dp),
         ) {
             Row(
@@ -242,14 +242,14 @@ internal fun TryItNowWizardStep(
                 Icon(
                     imageVector = Icons.Default.CheckCircle,
                     contentDescription = null,
-                    tint = Color(0xFF2E7D32),
+                    tint = ClipVaultTheme.colors.success,
                 )
                 Spacer(modifier = Modifier.width(spacing.sm))
                 Text(
                     text = stringResource(R.string.wizard_try_saved_success),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF2E7D32),
+                    color = ClipVaultTheme.colors.success,
                 )
             }
         }
@@ -353,7 +353,7 @@ private fun SummaryStatusRow(label: String, isDone: Boolean) {
         Icon(
             imageVector = if (isDone) Icons.Default.CheckCircle else Icons.Default.RadioButtonUnchecked,
             contentDescription = null,
-            tint = if (isDone) Color(0xFF2E7D32) else MaterialTheme.colorScheme.outline,
+            tint = if (isDone) ClipVaultTheme.colors.success else MaterialTheme.colorScheme.outline,
             modifier = Modifier.size(22.dp),
         )
         Spacer(modifier = Modifier.width(spacing.sm))

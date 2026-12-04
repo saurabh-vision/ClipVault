@@ -340,7 +340,7 @@ internal fun OemBatteryGuideCard(
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = stringResource(R.string.onboarding_oem_done_label),
-                        tint = Color(0xFF2E7D32),
+                        tint = ClipVaultTheme.colors.success,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -461,13 +461,13 @@ internal fun StepChecklistCard(
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
-                            tint = Color(0xFF2E7D32),
+                            tint = ClipVaultTheme.colors.success,
                             modifier = Modifier.size(16.dp),
                         )
                         Spacer(modifier = Modifier.width(spacing.xxs))
                         Text(
                             text = doneText,
-                            color = Color(0xFF2E7D32),
+                            color = ClipVaultTheme.colors.success,
                         )
                     }
                 } else {

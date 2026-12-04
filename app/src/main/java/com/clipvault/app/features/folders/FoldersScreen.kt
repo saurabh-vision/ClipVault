@@ -425,7 +425,7 @@ private fun EmptyFoldersState(
         )
         Spacer(modifier = Modifier.height(4.dp))
         OutlinedButton(onClick = onAddSuggested) {
-            Text("Add starter folders")
+            Text(stringResource(R.string.folders_add_starter))
         }
     }
 }

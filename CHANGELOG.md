@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **100% Offline Architecture:** Strictly zero network permissions, zero analytics, zero external trackers.
 - **Clipboard History:** Automatic capture via ClipVault Keyboard, full-text search, categorization, expiration filtering, and manual add.
 - **Custom Keyboard (IME):** Integrated Input Method Editor with direct access to clips, templates, vault credentials, and quick tools.
-- **Encrypted Vault:** SQLCipher AES-256 database encryption with Argon2id key derivation and optional Class 3 biometric unlock.
+- **Encrypted Vault:** SQLCipher AES-256 database encryption with PBKDF2-HMAC-SHA256 key derivation and optional Class 3 biometric unlock.
 - **Vault Item Types:** Support for Logins, TOTP Two-Factor Authenticator tokens, Payment Cards, Secure Notes, Identities, and Wi-Fi credentials.
 - **Local Health Scanner:** On-device security scanner detecting weak passwords, reused credentials, and missing 2FA.
 - **On-Device OCR & QR Scanner:** Offline text recognition powered by Tesseract4Android and QR code parsing for Wi-Fi, links, and OTP auth.

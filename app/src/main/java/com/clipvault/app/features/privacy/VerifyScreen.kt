@@ -727,7 +727,7 @@ private fun OutsideVerificationCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    IconButton(onClick = { onCopy(cmd) }, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = { onCopy(cmd) }, modifier = Modifier.size(48.dp)) {
                         Icon(
                             imageVector = Icons.Default.ContentCopy,
                             contentDescription = "Copy command",
@@ -839,7 +839,7 @@ private fun DependencyListSheet(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = onSearchChange,
-                placeholder = { Text("Search dependencies…") },
+                placeholder = { Text(stringResource(R.string.verify_search_dependencies_hint)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
