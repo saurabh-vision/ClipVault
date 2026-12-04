@@ -182,10 +182,21 @@ fun SettingsItem(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     enabled: Boolean = true,
+    isDestructive: Boolean = false,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val spacing = ClipVaultTheme.spacing
     val alpha = if (enabled) 1f else 0.38f
+    val iconColor = if (isDestructive) {
+        MaterialTheme.colorScheme.error.copy(alpha = alpha)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha)
+    }
+    val titleColor = if (isDestructive) {
+        MaterialTheme.colorScheme.error.copy(alpha = alpha)
+    } else {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
+    }
 
     Row(
         modifier = modifier
@@ -198,7 +209,7 @@ fun SettingsItem(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
+            tint = iconColor,
             modifier = Modifier.size(24.dp),
         )
 
@@ -209,7 +220,7 @@ fun SettingsItem(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha),
+                color = titleColor,
             )
             if (subtitle != null) {
                 Text(

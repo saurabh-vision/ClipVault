@@ -175,6 +175,7 @@ fun ClipVaultNavHost(
             val autofillSettings by settingsViewModel.autofillSettings.collectAsStateWithLifecycle()
             val isAutofillActive by settingsViewModel.isAutofillActive.collectAsStateWithLifecycle()
             val scanSettings by settingsViewModel.scanSettings.collectAsStateWithLifecycle()
+            val isClearingAllData by settingsViewModel.isClearingAllData.collectAsStateWithLifecycle()
 
             SettingsScreen(
                 themeSettings = themeSettings,
@@ -283,6 +284,14 @@ fun ClipVaultNavHost(
                 onStripTrackingOnOpenChange = settingsViewModel::setStripTrackingOnOpen,
                 onWarnLookalikeLinksChange = settingsViewModel::setWarnLookalikeLinks,
                 onNavigateToTextTools = { navController.navigate(NavDestination.TextTools) },
+                isClearingAllData = isClearingAllData,
+                clearAllDataEvents = settingsViewModel.clearAllDataEvents,
+                onClearAllData = settingsViewModel::clearAllData,
+                onDataClearedRestartToOnboarding = {
+                    navController.navigate(NavDestination.Onboarding(isReplay = false)) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                },
                 autofillSettings = autofillSettings,
                 isAutofillActive = isAutofillActive,
                 onAutofillMatchingModeChange = settingsViewModel::setAutofillMatchingMode,

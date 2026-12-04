@@ -272,6 +272,10 @@ fun SettingsScreen(
     onWidgetClipCountChange: (Int) -> Unit = {},
     onWidgetIncludeFavoritesChange: (Boolean) -> Unit = {},
     onWidgetShowTextChange: (Boolean) -> Unit = {},
+    isClearingAllData: Boolean = false,
+    clearAllDataEvents: kotlinx.coroutines.flow.Flow<ClearAllDataEvent>? = null,
+    onClearAllData: () -> Unit = {},
+    onDataClearedRestartToOnboarding: () -> Unit = {},
 ) {
     val spacing = ClipVaultTheme.spacing
     val context = LocalContext.current
@@ -294,6 +298,7 @@ fun SettingsScreen(
     var showMatchingModeDialog by remember { mutableStateOf(false) }
     var showClearCacheConfirm by remember { mutableStateOf(false) }
     var showClearTemplatesConfirm by remember { mutableStateOf(false) }
+    var showClearAllConfirm by remember { mutableStateOf(false) }
     var backupBannerDismissed by rememberSaveable { mutableStateOf(false) }
     var showAdvanced by rememberSaveable { mutableStateOf(false) }
     var tryText by rememberSaveable { mutableStateOf("") }
@@ -326,6 +331,21 @@ fun SettingsScreen(
                 result.historyTrashed,
             )
             snackbarHostState.showSnackbar(message)
+        }
+    }
+
+    LaunchedEffect(clearAllDataEvents) {
+        clearAllDataEvents?.collect { event ->
+            when (event) {
+                is ClearAllDataEvent.Success -> {
+                    showClearAllConfirm = false
+                    onDataClearedRestartToOnboarding()
+                }
+                is ClearAllDataEvent.Failure -> {
+                    showClearAllConfirm = false
+                    snackbarHostState.showSnackbar(context.getString(event.messageResId))
+                }
+            }
         }
     }
 
@@ -589,6 +609,18 @@ fun SettingsScreen(
                 title = stringResource(R.string.title_generator),
                 subtitle = stringResource(R.string.desc_generator),
                 onClick = onNavigateToGenerator,
+            )
+
+            HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
+
+            // --- Data (outside Advanced) ---
+            SectionHeader(title = stringResource(R.string.settings_section_data))
+            SettingsItem(
+                icon = Icons.Default.DeleteForever,
+                title = stringResource(R.string.settings_clear_all_data_title),
+                subtitle = stringResource(R.string.settings_clear_all_data_desc),
+                isDestructive = true,
+                onClick = { showClearAllConfirm = true },
             )
 
             HorizontalDivider(modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.xs))
@@ -1917,6 +1949,15 @@ fun SettingsScreen(
                     Text(stringResource(R.string.scan_qr_done))
                 }
             },
+        )
+    }
+
+    if (showClearAllConfirm) {
+        ClearAllDataDialog(
+            isClearing = isClearingAllData,
+            onCreateBackupFirst = onNavigateToBackupExport,
+            onConfirmClearAll = onClearAllData,
+            onDismiss = { showClearAllConfirm = false },
         )
     }
 }

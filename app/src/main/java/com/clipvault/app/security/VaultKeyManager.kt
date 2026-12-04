@@ -342,6 +342,16 @@ class VaultKeyManager internal constructor(
         return writeResult
     }
 
+    /**
+     * Deletes local vault key files and the Keystore wrap alias during a full data reset.
+     */
+    fun wipeAllKeyMaterial(): Unit = synchronized(lock) {
+        val backupFile = File(keyFile.parentFile, "${keyFile.name}.bak")
+        if (keyFile.exists()) keyFile.delete()
+        if (backupFile.exists()) backupFile.delete()
+        keystoreProvider.deleteKey(KeystoreProvider.VAULT_WRAP_KEY_ALIAS)
+    }
+
     suspend fun changePassphrase(
         oldPassphrase: CharArray,
         newPassphrase: CharArray,

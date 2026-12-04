@@ -257,6 +257,12 @@ abstract class RepositoryModule {
         impl: com.clipvault.app.features.scan.TesseractOcrEngine,
     ): com.clipvault.app.features.scan.OcrEngine
 
+    @Binds
+    @Singleton
+    abstract fun bindClearAllWipeGateway(
+        impl: com.clipvault.app.features.settings.DefaultClearAllWipeGateway,
+    ): com.clipvault.app.features.settings.ClearAllWipeGateway
+
     companion object {
         @Provides
         @Named("preRestoreDir")

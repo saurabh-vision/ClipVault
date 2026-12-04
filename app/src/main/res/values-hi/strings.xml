@@ -1916,4 +1916,15 @@
     <string name="templates_import_action_rename">नाम बदलें</string>
     <string name="templates_import_action_overwrite">ओवरराइट करें</string>
     <string name="templates_import_action_skip">छोड़ें</string>
+    <string name="settings_section_data">डेटा</string>
+    <string name="settings_clear_all_data_title">सारा डेटा साफ़ करें</string>
+    <string name="settings_clear_all_data_desc">सभी क्लिप, वॉल्ट, टेम्पलेट और सेटिंग्स स्थायी रूप से मिटाएँ</string>
+    <string name="settings_clear_all_dialog_title">सारा डेटा साफ़ करें?</string>
+    <string name="settings_clear_all_dialog_message">यह सभी क्लिप, टेम्पलेट, फ़ोल्डर, वॉल्ट प्रविष्टियाँ, याद किए गए टेम्पलेट मान और सेटिंग्स स्थायी रूप से हटा देगा।\n\nइसे पूर्ववत नहीं किया जा सकता और कोई रिकवरी नहीं है।</string>
+    <string name="settings_clear_all_backup_first">पहले बैकअप बनाएँ</string>
+    <string name="settings_clear_all_continue">जारी रखें</string>
+    <string name="settings_clear_all_final_title">स्थायी विलोपन की पुष्टि करें</string>
+    <string name="settings_clear_all_final_message">सब कुछ स्थायी रूप से हटाने और ClipVault रीसेट करने के लिए नीचे %1$s लिखें।</string>
+    <string name="settings_clear_all_type_hint">%1$s लिखें</string>
+    <string name="settings_clear_all_confirm_action">सब कुछ हटाएँ</string>
 </resources>

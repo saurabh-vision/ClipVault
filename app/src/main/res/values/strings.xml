@@ -1916,4 +1916,15 @@
     <string name="templates_import_action_rename">Rename</string>
     <string name="templates_import_action_overwrite">Overwrite</string>
     <string name="templates_import_action_skip">Skip</string>
+    <string name="settings_section_data">Data</string>
+    <string name="settings_clear_all_data_title">Clear all data</string>
+    <string name="settings_clear_all_data_desc">Permanently erase all clips, vault, templates, and settings</string>
+    <string name="settings_clear_all_dialog_title">Clear all data?</string>
+    <string name="settings_clear_all_dialog_message">This will permanently delete all clips, templates, folders, vault entries, remembered template values, and settings.\n\nThis CANNOT be undone and there is no recovery.</string>
+    <string name="settings_clear_all_backup_first">Create a backup first</string>
+    <string name="settings_clear_all_continue">Continue</string>
+    <string name="settings_clear_all_final_title">Confirm permanent deletion</string>
+    <string name="settings_clear_all_final_message">Type %1$s below to permanently delete everything and reset ClipVault.</string>
+    <string name="settings_clear_all_type_hint">Type %1$s</string>
+    <string name="settings_clear_all_confirm_action">Delete everything</string>
 </resources>

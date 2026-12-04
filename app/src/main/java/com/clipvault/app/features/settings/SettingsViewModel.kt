@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.clipvault.app.core.util.AppErrorMapper
 import com.clipvault.app.core.util.TimeProvider
 import com.clipvault.app.data.local.AppDatabase
 import com.clipvault.app.data.local.BackupMetadata
@@ -104,6 +105,7 @@ class SettingsViewModel @Inject constructor(
     private val statsCounters: StatsCounters? = null,
     private val scanPreferences: com.clipvault.app.data.local.ScanPreferences? = null,
     private val templatePreferences: com.clipvault.app.data.local.TemplatePreferences? = null,
+    private val clearAllDataUseCase: ClearAllDataUseCase? = null,
     @param:ApplicationContext private val context: Context,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
@@ -708,9 +710,39 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { scanPreferences?.setWidgetShowText(show) }
     }
 
+    private val _isClearingAllData = MutableStateFlow(false)
+    val isClearingAllData: StateFlow<Boolean> = _isClearingAllData.asStateFlow()
+
+    private val _clearAllDataEvents = MutableSharedFlow<ClearAllDataEvent>(extraBufferCapacity = 1)
+    val clearAllDataEvents: SharedFlow<ClearAllDataEvent> = _clearAllDataEvents.asSharedFlow()
+
+    fun clearAllData() {
+        val useCase = clearAllDataUseCase ?: return
+        if (_isClearingAllData.value) return
+        viewModelScope.launch {
+            _isClearingAllData.value = true
+            try {
+                when (val result = useCase.execute()) {
+                    is ClearAllDataResult.Success -> _clearAllDataEvents.emit(ClearAllDataEvent.Success)
+                    is ClearAllDataResult.PartialFailure -> {
+                        val msgRes = AppErrorMapper.messageResId(AppErrorMapper.classify(result.error))
+                        _clearAllDataEvents.emit(ClearAllDataEvent.Failure(msgRes))
+                    }
+                }
+            } finally {
+                _isClearingAllData.value = false
+            }
+        }
+    }
+
     companion object {
         private const val MILLIS_PER_DAY = 86_400_000L
         private const val SUBSCRIPTION_TIMEOUT_MILLIS = 5_000L
     }
+}
+
+sealed interface ClearAllDataEvent {
+    data object Success : ClearAllDataEvent
+    data class Failure(val messageResId: Int) : ClearAllDataEvent
 }
 
