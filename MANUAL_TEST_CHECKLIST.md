@@ -23,6 +23,7 @@ Use this step-by-step checklist before tagging a public release on a physical An
 ## 4. Typing Keyboard
 - [ ] Letters, single-tap Shift, double-tap Caps Lock, and auto-capitalization work.
 - [ ] `123` and `=\<` symbol layers, comma/period, space, and Emoji panel work.
+- [ ] Tools / grapheme operations (e.g. reverse/count on ZWJ emoji like `👨‍👩‍👧‍👦`) preserve whole emoji clusters on Android ICU.
 - [ ] Backspace long-press repeats and deletes by word on prolonged hold.
 - [ ] Enter adapts to `Send` / `Search` / `Go` / `Next` / `Done`.
 - [ ] Switch-keyboard button switches back to Gboard/system keyboard cleanly.
