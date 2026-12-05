@@ -21,6 +21,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.clipvault.app.R
 import com.clipvault.app.core.util.DefaultClipboardHelper
+import com.clipvault.app.core.util.launchSafely
 import com.clipvault.app.features.backup.BackupExportScreen
 import com.clipvault.app.features.backup.BackupRestoreScreen
 import com.clipvault.app.features.backup.BackupViewModel
@@ -255,7 +256,7 @@ fun ClipVaultNavHost(
                     }
                 },
                 onEnableKeyboardClick = {
-                    context.startActivity(settingsViewModel.createKeyboardSettingsIntent())
+                    context.launchSafely(settingsViewModel.createKeyboardSettingsIntent())
                 },
                 onSwitchKeyboardClick = settingsViewModel::showKeyboardPicker,
                 onRefreshKeyboardStatus = settingsViewModel::refreshKeyboardStatus,

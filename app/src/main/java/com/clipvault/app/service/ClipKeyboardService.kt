@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.ViewModelProvider
 import com.clipvault.app.MainActivity
 import com.clipvault.app.core.util.ClipboardHelper
+import com.clipvault.app.core.util.launchSafely
 import com.clipvault.app.security.LockManager
 import com.clipvault.app.core.util.TimeProvider
 import com.clipvault.app.data.local.CapturePreferences
@@ -354,7 +355,7 @@ class ClipKeyboardService : InputMethodService() {
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         }
-        startActivity(intent)
+        launchSafely(intent)
     }
 }
 
