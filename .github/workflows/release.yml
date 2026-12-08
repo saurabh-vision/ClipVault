@@ -71,7 +71,7 @@ jobs:
 
       - name: Create GitHub Release
         # Note: In high-security production environments, pin actions by full SHA hash
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           body_path: RELEASE_NOTES.md
           files: |
