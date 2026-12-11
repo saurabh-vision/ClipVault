@@ -32,7 +32,7 @@ import com.clipvault.app.ui.theme.ThemeSettings
 
 /**
  * Reusable theme preference configuration controls.
- * Used in both SettingsScreen (via ModalBottomSheet/Dialog) and ThemePreviewScreen.
+ * Used in both SettingsLookLanguageScreen (via ModalBottomSheet/Dialog) and ThemePreviewScreen.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
