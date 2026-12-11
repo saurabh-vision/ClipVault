@@ -32,6 +32,30 @@ sealed interface NavDestination {
     @Serializable
     data object Settings : NavDestination
 
+    @Serializable
+    data object SettingsKeyboardCapture : NavDestination
+
+    @Serializable
+    data object SettingsLookLanguage : NavDestination
+
+    @Serializable
+    data object SettingsPrivacySecurity : NavDestination
+
+    @Serializable
+    data object SettingsDataStorage : NavDestination
+
+    @Serializable
+    data object SettingsBackupRestore : NavDestination
+
+    @Serializable
+    data object SettingsHelpAbout : NavDestination
+
+    @Serializable
+    data object SettingsAboutSecurity : NavDestination
+
+    @Serializable
+    data object SettingsAdvanced : NavDestination
+
     // --- Secondary Destinations ---
     @Serializable
     data object More : NavDestination

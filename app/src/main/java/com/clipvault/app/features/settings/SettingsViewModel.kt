@@ -19,6 +19,7 @@ import com.clipvault.app.data.local.KeyHeight
 import com.clipvault.app.data.local.KeyboardMode
 import com.clipvault.app.data.local.KeyboardPreferences
 import com.clipvault.app.data.local.KeyboardSettings
+import com.clipvault.app.data.local.OnboardingPreferences
 import com.clipvault.app.data.local.RetentionPreferences
 import com.clipvault.app.data.local.RetentionSettings
 import com.clipvault.app.data.local.SecurityPreferences
@@ -57,6 +58,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -106,6 +108,8 @@ class SettingsViewModel @Inject constructor(
     private val scanPreferences: com.clipvault.app.data.local.ScanPreferences? = null,
     private val templatePreferences: com.clipvault.app.data.local.TemplatePreferences? = null,
     private val clearAllDataUseCase: ClearAllDataUseCase? = null,
+    private val onboardingPreferences: OnboardingPreferences? = null,
+    private val settingsResetUseCase: SettingsResetUseCase? = null,
     @param:ApplicationContext private val context: Context,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
@@ -715,6 +719,63 @@ class SettingsViewModel @Inject constructor(
 
     private val _clearAllDataEvents = MutableSharedFlow<ClearAllDataEvent>(extraBufferCapacity = 1)
     val clearAllDataEvents: SharedFlow<ClearAllDataEvent> = _clearAllDataEvents.asSharedFlow()
+
+    val isTileConfirmed: StateFlow<Boolean> = onboardingPreferences?.onboardingStateFlow
+        ?.map { it.tileConfirmed }
+        ?.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT_MILLIS),
+            initialValue = false,
+        ) ?: MutableStateFlow(false).asStateFlow()
+
+    private val _resetEvents = MutableSharedFlow<SettingsCategory>(extraBufferCapacity = 1)
+    val resetEvents: SharedFlow<SettingsCategory> = _resetEvents.asSharedFlow()
+
+    private var lastUndoAction: (suspend () -> Unit)? = null
+
+    fun resetCategory(category: SettingsCategory) {
+        val resetter = settingsResetUseCase ?: return
+        viewModelScope.launch {
+            when (category) {
+                SettingsCategory.KEYBOARD_CAPTURE -> {
+                    val snap = resetter.resetKeyboardAndCapture()
+                    lastUndoAction = { resetter.restoreKeyboardAndCapture(snap) }
+                    _resetEvents.emit(category)
+                }
+                SettingsCategory.LOOK_LANGUAGE -> {
+                    val snap = resetter.resetLookAndLanguage()
+                    lastUndoAction = { resetter.restoreLookAndLanguage(snap) }
+                    _resetEvents.emit(category)
+                }
+                SettingsCategory.PRIVACY_SECURITY -> {
+                    val snap = resetter.resetPrivacyAndSecurity()
+                    lastUndoAction = { resetter.restorePrivacyAndSecurity(snap) }
+                    _resetEvents.emit(category)
+                }
+                SettingsCategory.DATA_STORAGE -> {
+                    val snap = resetter.resetDataAndStorage()
+                    lastUndoAction = { resetter.restoreDataAndStorage(snap) }
+                    _resetEvents.emit(category)
+                }
+                SettingsCategory.BACKUP_RESTORE, SettingsCategory.HELP_ABOUT -> Unit
+            }
+        }
+    }
+
+    fun undoLastReset() {
+        val undo = lastUndoAction ?: return
+        lastUndoAction = null
+        viewModelScope.launch { undo() }
+    }
+
+    fun clearClipboardHistory() {
+        viewModelScope.launch(ioDispatcher) {
+            val activeIds = clipRepository.observeActive().first().map { it.id }
+            if (activeIds.isNotEmpty()) {
+                clipRepository.moveToTrash(activeIds)
+            }
+        }
+    }
 
     fun clearAllData() {
         val useCase = clearAllDataUseCase ?: return

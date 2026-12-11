@@ -37,9 +37,11 @@ import com.clipvault.app.features.rules.RulesScreen
 import com.clipvault.app.features.scan.ScanScreen
 import com.clipvault.app.features.settings.AboutScreen
 import com.clipvault.app.features.settings.MoreScreen
-import com.clipvault.app.features.settings.SettingsScreen
+import com.clipvault.app.features.settings.SettingsCategory
+import com.clipvault.app.features.settings.SettingsHomeScreen
 import com.clipvault.app.features.settings.SettingsViewModel
 import com.clipvault.app.features.settings.SupportScreen
+import com.clipvault.app.features.settings.settingsSubScreensGraph
 import com.clipvault.app.features.stats.ShareCardScreen
 import com.clipvault.app.features.stats.ShareCardType
 import com.clipvault.app.features.stats.StatsScreen
@@ -156,157 +158,52 @@ fun ClipVaultNavHost(
         }
 
         composable<NavDestination.Settings> {
-            val context = LocalContext.current
-            val coroutineScope = rememberCoroutineScope()
             val settingsViewModel: SettingsViewModel = hiltViewModel()
             val retentionSettings by settingsViewModel.retentionSettings.collectAsStateWithLifecycle()
             val storageInfo by settingsViewModel.storageInfo.collectAsStateWithLifecycle()
-            val historyPreview by settingsViewModel.historyPreview.collectAsStateWithLifecycle()
-            val keyboardSettings by settingsViewModel.keyboardSettings.collectAsStateWithLifecycle()
             val keyboardStatus by settingsViewModel.keyboardStatus.collectAsStateWithLifecycle()
+            val isTileConfirmed by settingsViewModel.isTileConfirmed.collectAsStateWithLifecycle()
             val captureSettings by settingsViewModel.captureSettings.collectAsStateWithLifecycle()
-            val rulesCount by settingsViewModel.rulesCount.collectAsStateWithLifecycle()
-            val securitySettings by settingsViewModel.securitySettings.collectAsStateWithLifecycle()
             val lockState by settingsViewModel.lockState.collectAsStateWithLifecycle()
-            val isBiometricEnabled by settingsViewModel.isBiometricEnabled.collectAsStateWithLifecycle()
-            val healthSettings by settingsViewModel.healthSettings.collectAsStateWithLifecycle()
             val lastBackupMetadata by settingsViewModel.lastBackupMetadata.collectAsStateWithLifecycle()
-            val shouldShowBackupBanner by settingsViewModel.shouldShowBackupBanner.collectAsStateWithLifecycle()
-            val toolsSettings by settingsViewModel.toolsSettings.collectAsStateWithLifecycle()
-            val autofillSettings by settingsViewModel.autofillSettings.collectAsStateWithLifecycle()
-            val isAutofillActive by settingsViewModel.isAutofillActive.collectAsStateWithLifecycle()
-            val scanSettings by settingsViewModel.scanSettings.collectAsStateWithLifecycle()
-            val isClearingAllData by settingsViewModel.isClearingAllData.collectAsStateWithLifecycle()
 
-            SettingsScreen(
+            SettingsHomeScreen(
+                keyboardStatus = keyboardStatus,
+                isTileConfirmed = isTileConfirmed,
+                lastBackupMetadata = lastBackupMetadata,
+                lockState = lockState,
+                captureSettings = captureSettings,
                 themeSettings = themeSettings,
                 retentionSettings = retentionSettings,
                 storageInfo = storageInfo,
-                historyPreview = historyPreview,
-                keyboardSettings = keyboardSettings,
-                keyboardStatus = keyboardStatus,
-                captureSettings = captureSettings,
-                healthSettings = healthSettings,
-                onOldPasswordThresholdChange = settingsViewModel::setOldPasswordThreshold,
-                onSuggestTotpChange = settingsViewModel::setSuggestTotp,
-                onClearIgnoredIssues = settingsViewModel::clearAllIgnoredIssues,
-                onModeChange = onModeChange,
-                onAccentChange = onAccentChange,
-                onAmoledChange = onAmoledChange,
-                onHighContrastChange = onHighContrastChange,
-                onTrashRetentionChange = settingsViewModel::setTrashRetention,
-                onRequestHistoryRetentionChange = settingsViewModel::requestHistoryRetentionChange,
-                onConfirmHistoryRetentionChange = settingsViewModel::confirmHistoryRetentionChange,
-                onDismissHistoryPreview = settingsViewModel::dismissHistoryPreview,
-                onAutoDeleteExpiredChange = settingsViewModel::setAutoDeleteExpired,
-                onEmptyTrash = settingsViewModel::emptyTrash,
-                onRunCleanupNow = settingsViewModel::runCleanupNow,
-                onClearCache = settingsViewModel::clearCacheOnly,
-                onClearRememberedTemplates = settingsViewModel::clearRememberedTemplateValues,
-                cleanupResultFlow = settingsViewModel.cleanupResult,
-                onKeyboardModeChange = settingsViewModel::setKeyboardMode,
-                onKeyboardHapticsChange = settingsViewModel::setKeyboardHaptics,
-                onKeyboardSoundChange = settingsViewModel::setKeyboardSound,
-                onKeyPreviewsChange = settingsViewModel::setKeyPreviewsEnabled,
-                onAutoCapitalizeChange = settingsViewModel::setAutoCapitalizeEnabled,
-                onNumberRowChange = settingsViewModel::setNumberRowEnabled,
-                onDoubleSpacePeriodChange = settingsViewModel::setDoubleSpacePeriodEnabled,
-                onKeyHeightChange = settingsViewModel::setKeyHeight,
-                onAutoCaptureEnabledChange = settingsViewModel::setAutoCaptureEnabled,
-                onPauseCaptureFor = settingsViewModel::pauseCaptureFor,
-                onPauseCaptureIndefinitely = settingsViewModel::pauseCaptureIndefinitely,
-                onResumeCapture = settingsViewModel::resumeCapture,
-                onSaveSystemSensitiveChange = settingsViewModel::setSaveSystemSensitive,
-                onSkipIncognitoFieldsChange = settingsViewModel::setSkipIncognitoFields,
-                onSensitiveHandlingChange = settingsViewModel::setSensitiveHandling,
-                onShowSavedIndicatorChange = settingsViewModel::setShowSavedIndicator,
-                onShowShareConfirmationChange = settingsViewModel::setShowShareConfirmation,
-                securitySettings = securitySettings,
-                lockState = lockState,
-                isBiometricAvailable = settingsViewModel.isBiometricAvailable,
-                isBiometricEnabled = isBiometricEnabled,
-                onAutoLockTimeoutChange = settingsViewModel::setAutoLockTimeout,
-                onLockOnScreenOffChange = settingsViewModel::setLockOnScreenOff,
-                onBlockScreenshotsGloballyChange = settingsViewModel::setBlockScreenshotsGlobally,
-                onLockNowClick = settingsViewModel::lockVaultNow,
-                onClearDelayChange = settingsViewModel::setClearDelay,
-                onClearOnLockChange = settingsViewModel::setClearOnLock,
-                onApplyToSensitiveClipsChange = settingsViewModel::setApplyToSensitiveClips,
-                onHideCodesUntilTappedChange = settingsViewModel::setHideCodesUntilTapped,
-                onGroupCodeDigitsChange = settingsViewModel::setGroupCodeDigits,
-                onShowTimeWarningChange = settingsViewModel::setShowTimeWarning,
-                onToggleBiometricUnlock = { activity, enable ->
-                    coroutineScope.launch {
-                        if (enable) {
-                            settingsViewModel.enableBiometricUnlock(
-                                activity = activity,
-                                title = context.getString(R.string.vault_unlock_biometric_prompt_title),
-                                subtitle = context.getString(R.string.vault_unlock_biometric_prompt_subtitle),
-                                negativeButtonText = context.getString(R.string.action_cancel),
-                            )
-                        } else {
-                            settingsViewModel.disableBiometricUnlock()
-                        }
+                onRefreshStatus = settingsViewModel::refreshKeyboardStatus,
+                onFixKeyboard = { navController.navigate(NavDestination.Onboarding(isReplay = true)) },
+                onFixTile = { navController.navigate(NavDestination.Onboarding(isReplay = true)) },
+                onFixBackup = { navController.navigate(NavDestination.BackupExport) },
+                onFixVault = { navController.navigate(NavDestination.Vault) },
+                onFixNotification = { navController.navigate(NavDestination.SettingsKeyboardCapture) },
+                onOpenCategory = { category ->
+                    val dest = when (category) {
+                        SettingsCategory.KEYBOARD_CAPTURE -> NavDestination.SettingsKeyboardCapture
+                        SettingsCategory.LOOK_LANGUAGE -> NavDestination.SettingsLookLanguage
+                        SettingsCategory.PRIVACY_SECURITY -> NavDestination.SettingsPrivacySecurity
+                        SettingsCategory.DATA_STORAGE -> NavDestination.SettingsDataStorage
+                        SettingsCategory.BACKUP_RESTORE -> NavDestination.SettingsBackupRestore
+                        SettingsCategory.HELP_ABOUT -> NavDestination.SettingsHelpAbout
                     }
+                    navController.navigate(dest)
                 },
-                onChangePassphrase = { current, new, callback ->
-                    coroutineScope.launch {
-                        val res = settingsViewModel.changePassphrase(current, new)
-                        callback(res)
-                    }
-                },
-                onEnableKeyboardClick = {
-                    context.launchSafely(settingsViewModel.createKeyboardSettingsIntent())
-                },
-                onSwitchKeyboardClick = settingsViewModel::showKeyboardPicker,
-                onRefreshKeyboardStatus = settingsViewModel::refreshKeyboardStatus,
-                onNavigateToGenerator = { navController.navigate(NavDestination.Generator) },
-                onNavigateToFolders = { navController.navigate(NavDestination.Folders) },
-                rulesCount = rulesCount,
-                onNavigateToRules = { navController.navigate(NavDestination.Rules) },
-                onNavigateToExcludedApps = { navController.navigate(NavDestination.ExcludedApps) },
-                onOtpExpiryChange = settingsViewModel::setOtpExpiry,
-                onOngoingNotificationChange = settingsViewModel::setOngoingNotificationEnabled,
-                onHideClipsInExcludedAppsChange = settingsViewModel::setHideClipsInExcludedApps,
-                onNavigateToStats = { navController.navigate(NavDestination.Stats) },
-                onNavigateToScan = { navController.navigate(NavDestination.Scan) },
-                onNavigateToSupport = { navController.navigate(NavDestination.Support) },
-                onNavigateToAbout = { navController.navigate(NavDestination.About) },
-                onNavigateToVerify = { navController.navigate(NavDestination.Verify) },
-                onNavigateToThemePreview = { navController.navigate(NavDestination.ThemePreview) },
-                onNavigateToOnboarding = { navController.navigate(NavDestination.Onboarding(isReplay = true)) },
-                lastBackupMetadata = lastBackupMetadata,
-                shouldShowBackupBanner = shouldShowBackupBanner,
-                onNavigateToBackupExport = { navController.navigate(NavDestination.BackupExport) },
-                onNavigateToBackupRestore = { navController.navigate(NavDestination.BackupRestore) },
-                onNavigateToVaultImport = { navController.navigate(NavDestination.VaultImport) },
-                toolsSettings = toolsSettings,
-                onShowActionButtonChange = settingsViewModel::setShowActionButton,
-                onStripTrackingOnOpenChange = settingsViewModel::setStripTrackingOnOpen,
-                onWarnLookalikeLinksChange = settingsViewModel::setWarnLookalikeLinks,
-                onNavigateToTextTools = { navController.navigate(NavDestination.TextTools) },
-                isClearingAllData = isClearingAllData,
-                clearAllDataEvents = settingsViewModel.clearAllDataEvents,
-                onClearAllData = settingsViewModel::clearAllData,
-                onDataClearedRestartToOnboarding = {
-                    navController.navigate(NavDestination.Onboarding(isReplay = false)) {
-                        popUpTo(0) { inclusive = true }
-                    }
-                },
-                autofillSettings = autofillSettings,
-                isAutofillActive = isAutofillActive,
-                onAutofillMatchingModeChange = settingsViewModel::setAutofillMatchingMode,
-                onAutofillAllowNonHttpsChange = settingsViewModel::setAutofillAllowNonHttps,
-                onAutofillOfferSaveChange = settingsViewModel::setAutofillOfferToSave,
-                onAutofillShowUnlockChange = settingsViewModel::setAutofillShowUnlockPrompt,
-                onNavigateToAutofillBlocklist = { navController.navigate(NavDestination.AutofillBlocklist) },
-                onRefreshAutofillStatus = { settingsViewModel.refreshAutofillStatus(context) },
-                scanSettings = scanSettings,
-                onWidgetClipCountChange = settingsViewModel::setWidgetClipCount,
-                onWidgetIncludeFavoritesChange = settingsViewModel::setWidgetIncludeFavorites,
-                onWidgetShowTextChange = settingsViewModel::setWidgetShowText,
             )
         }
+
+        settingsSubScreensGraph(
+            navController = navController,
+            themeSettings = themeSettings,
+            onModeChange = onModeChange,
+            onAccentChange = onAccentChange,
+            onAmoledChange = onAmoledChange,
+            onHighContrastChange = onHighContrastChange,
+        )
 
         // --- Secondary Destinations with Slide Motion ---
         composable<NavDestination.More>(
