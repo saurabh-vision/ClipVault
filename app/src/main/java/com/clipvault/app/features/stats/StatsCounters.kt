@@ -106,14 +106,6 @@ class DefaultStatsCounters @Inject constructor(
     private var flushJob: Job? = null
     private val isEnabledCache = AtomicBoolean(true)
 
-    init {
-        appScope.launch(ioDispatcher) {
-            keepUsageCountersFlow.distinctUntilChanged().collect { enabled ->
-                isEnabledCache.set(enabled)
-            }
-        }
-    }
-
     override val keepUsageCountersFlow: Flow<Boolean> = dataStore.data
         .catch { exception ->
             if (exception is IOException) {
@@ -137,6 +129,14 @@ class DefaultStatsCounters @Inject constructor(
         .map { preferences ->
             parseMonthlyStats(preferences)
         }
+
+    init {
+        appScope.launch(ioDispatcher) {
+            keepUsageCountersFlow.distinctUntilChanged().collect { enabled ->
+                isEnabledCache.set(enabled)
+            }
+        }
+    }
 
     override fun increment(type: StatsCounterType, amount: Int) {
         record(type, amount.toLong())
