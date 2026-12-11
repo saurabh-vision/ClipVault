@@ -127,6 +127,12 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 // ABI version offsets
 val abiVersionCodes = mapOf("arm64-v8a" to 0, "armeabi-v7a" to 1, "x86_64" to 2)
 androidComponents {
