@@ -3,6 +3,8 @@ package com.clipvault.app.ui.theme
 import android.app.Activity
 import android.content.Context
 import android.os.Build
+import android.provider.Settings
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -58,6 +60,39 @@ data class Spacing(
 )
 
 val LocalSpacing = staticCompositionLocalOf { Spacing() }
+
+// --- Elevation ---
+
+/**
+ * Design system elevation tokens.
+ */
+@Immutable
+data class Elevation(
+    val none: Dp = 0.dp,
+    val low: Dp = 1.dp,
+    val medium: Dp = 3.dp,
+    val high: Dp = 6.dp,
+)
+
+val LocalElevation = staticCompositionLocalOf { Elevation() }
+
+/**
+ * Respects the system "Remove animations" / animator duration scale setting.
+ */
+@Composable
+fun rememberAnimationsEnabled(): Boolean {
+    if (LocalInspectionMode.current) return true
+    val context = LocalContext.current
+    return try {
+        Settings.Global.getFloat(
+            context.contentResolver,
+            Settings.Global.ANIMATOR_DURATION_SCALE,
+            1f,
+        ) > 0f
+    } catch (_: Exception) {
+        true
+    }
+}
 
 // --- Typography ---
 
@@ -254,6 +289,7 @@ fun ClipVaultTheme(
     CompositionLocalProvider(
         LocalClipVaultColors provides semanticColors,
         LocalSpacing provides Spacing(),
+        LocalElevation provides Elevation(),
     ) {
         MaterialTheme(
             colorScheme = finalColorScheme,
@@ -277,6 +313,11 @@ object ClipVaultTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalSpacing.current
+
+    val elevation: Elevation
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalElevation.current
 
     val codeTextStyle: TextStyle
         get() = CodeTextStyle

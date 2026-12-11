@@ -7,6 +7,8 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import com.clipvault.app.features.onboarding.SetupStatusDetector
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -63,6 +65,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import com.clipvault.app.ui.components.AppSearchField
+import com.clipvault.app.ui.components.ClipSkeletonCard
+import com.clipvault.app.ui.theme.rememberAnimationsEnabled
+import androidx.compose.material.icons.filled.Info
 import com.clipvault.app.data.local.ClearDelay
 import com.clipvault.app.features.rules.RuleValidation
 import androidx.compose.runtime.Composable
@@ -127,6 +132,8 @@ fun ClipboardRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val spacing = ClipVaultTheme.spacing
+    val animationsEnabled = rememberAnimationsEnabled()
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val uiLauncher = remember(context) { DefaultSmartActionLauncher(context) }
@@ -485,6 +492,8 @@ fun ClipboardScreen(
     onOpenBatterySettingsClick: () -> Unit = {},
     onDismissOemTip: () -> Unit = {},
 ) {
+    val spacing = ClipVaultTheme.spacing
+    val animationsEnabled = rememberAnimationsEnabled()
     val context = LocalContext.current
     val listState = rememberLazyListState()
     val isTrashView = uiState.filter == ClipFilter.TRASH
@@ -562,8 +571,8 @@ fun ClipboardScreen(
         floatingActionButton = {
             AnimatedVisibility(
                 visible = !uiState.isSelectionMode && !isTrashView && !isSearchActive,
-                enter = scaleIn() + fadeIn(),
-                exit = scaleOut() + fadeOut(),
+                enter = if (animationsEnabled) scaleIn() + fadeIn() else EnterTransition.None,
+                exit = if (animationsEnabled) scaleOut() + fadeOut() else ExitTransition.None,
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -678,11 +687,15 @@ fun ClipboardScreen(
             // Content body
             when {
                 uiState.isLoading -> {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize(),
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(spacing.sm),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(spacing.md),
                     ) {
-                        CircularProgressIndicator()
+                        repeat(4) {
+                            ClipSkeletonCard()
+                        }
                     }
                 }
                 uiState.clips.isEmpty() -> {
@@ -840,7 +853,7 @@ fun ClipboardScreen(
                                         content = { cardContent(Modifier) },
                                     )
                                 } else {
-                                    cardContent(Modifier.animateItem())
+                                    cardContent(if (animationsEnabled) Modifier.animateItem() else Modifier)
                                 }
                             }
                         }
@@ -1300,18 +1313,18 @@ private fun SetupStatusCard(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
         ),
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(ClipVaultTheme.spacing.md)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    imageVector = Icons.Default.WarningAmber,
+                    imageVector = Icons.Default.Info,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier.size(20.dp),
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(ClipVaultTheme.spacing.sm))
                 Text(
                     text = stringResource(R.string.setup_status_title),
                     style = MaterialTheme.typography.titleSmall,
@@ -1321,7 +1334,7 @@ private fun SetupStatusCard(
                 if (onDismiss != null) {
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.size(28.dp),
+                        modifier = Modifier.size(48.dp),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,

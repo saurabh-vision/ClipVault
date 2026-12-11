@@ -49,6 +49,8 @@ import androidx.compose.ui.unit.dp
 import com.clipvault.app.R
 import com.clipvault.app.data.local.entity.Clip
 import com.clipvault.app.data.local.entity.ClipType
+import com.clipvault.app.ui.theme.ClipVaultTheme
+import com.clipvault.app.ui.theme.accentFor
 
 /**
  * Pure Kotlin smart ranking engine for clipboard suggestions in the keyboard panel.
@@ -302,7 +304,7 @@ fun CompactClipsStrip(
                             }
 
                             Surface(
-                                shape = RoundedCornerShape(16.dp),
+                                shape = MaterialTheme.shapes.large,
                                 color = if (clip.isPinned) {
                                     MaterialTheme.colorScheme.secondaryContainer
                                 } else {

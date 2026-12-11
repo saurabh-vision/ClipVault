@@ -1,7 +1,9 @@
 package com.clipvault.app.ui.components
 
 import android.content.res.Configuration
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentPaste
@@ -140,12 +143,22 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(48.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(72.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                    shape = CircleShape,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(36.dp),
+            )
+        }
         Spacer(modifier = Modifier.height(spacing.smMd))
         Text(
             text = message,
@@ -211,8 +224,45 @@ fun InfoBanner(
     }
 }
 
+@Composable
+fun ClipSkeletonCard(modifier: Modifier = Modifier) {
+    val spacing = ClipVaultTheme.spacing
+    AppCard(modifier = modifier) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.35f)
+                .height(12.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shape = MaterialTheme.shapes.extraSmall,
+                ),
+        )
+        Spacer(modifier = Modifier.height(spacing.sm))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(16.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shape = MaterialTheme.shapes.extraSmall,
+                ),
+        )
+        Spacer(modifier = Modifier.height(spacing.xs))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.7f)
+                .height(16.dp)
+                .background(
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    shape = MaterialTheme.shapes.extraSmall,
+                ),
+        )
+    }
+}
+
 @Preview(name = "Light")
 @Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(name = "Font 1.3x", fontScale = 1.3f)
 @Composable
 private fun DesignSystemComponentsPreview() {
     ClipVaultTheme {
@@ -231,6 +281,7 @@ private fun DesignSystemComponentsPreview() {
                         onActionClick = {},
                     )
                 }
+                ClipSkeletonCard()
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PrimaryButton(text = "Save", onClick = {})
                     SecondaryButton(text = "Cancel", onClick = {})

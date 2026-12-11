@@ -213,7 +213,7 @@ fun ClipCard(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = MaterialTheme.shapes.small,
                         color = typeContainerColor,
                         modifier = Modifier.size(28.dp),
                     ) {
@@ -260,7 +260,7 @@ fun ClipCard(
                         val folderStyle = resolveFolderStyle(folder.colorHex)
                         Spacer(modifier = Modifier.width(6.dp))
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = MaterialTheme.shapes.extraSmall,
                             color = folderStyle.containerColor,
                             modifier = Modifier.height(20.dp),
                         ) {
@@ -543,7 +543,7 @@ fun ClipCard(
                     ) {
                         if (clip.isSensitive) {
                             Surface(
-                                shape = RoundedCornerShape(4.dp),
+                                shape = MaterialTheme.shapes.extraSmall,
                                 color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f),
                             ) {
                                 Row(
@@ -568,7 +568,7 @@ fun ClipCard(
                         }
                         if (expiryText != null) {
                             Surface(
-                                shape = RoundedCornerShape(4.dp),
+                                shape = MaterialTheme.shapes.extraSmall,
                                 color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.75f),
                             ) {
                                 Row(

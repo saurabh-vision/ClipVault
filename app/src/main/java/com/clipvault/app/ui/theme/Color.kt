@@ -5,6 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import com.clipvault.app.data.local.entity.ClipType
 
 /**
  * Domain-specific semantic colors for ClipVault items and indicators.
@@ -15,6 +16,10 @@ data class ClipVaultColors(
     val onSuccess: Color,
     val warning: Color,
     val onWarning: Color,
+    val danger: Color,
+    val onDanger: Color,
+    val info: Color,
+    val onInfo: Color,
     val otp: Color,
     val onOtp: Color,
     val url: Color,
@@ -25,15 +30,33 @@ data class ClipVaultColors(
     val onEmail: Color,
     val upi: Color,
     val onUpi: Color,
+    val text: Color,
+    val onText: Color,
     val sensitive: Color,
     val onSensitive: Color,
 )
+
+/**
+ * Maps a [ClipType] to its AA-contrast semantic accent (container/tint) and foreground pair.
+ */
+fun ClipVaultColors.accentFor(type: ClipType): Pair<Color, Color> = when (type) {
+    ClipType.OTP -> otp to onOtp
+    ClipType.URL -> url to onUrl
+    ClipType.PHONE -> phone to onPhone
+    ClipType.EMAIL -> email to onEmail
+    ClipType.UPI, ClipType.IFSC -> upi to onUpi
+    ClipType.TEXT, ClipType.TRACKING, ClipType.OTHER -> text to onText
+}
 
 val LightClipVaultColors = ClipVaultColors(
     success = Color(0xFF2E6B27),
     onSuccess = Color(0xFFFFFFFF),
     warning = Color(0xFF8C5000),
     onWarning = Color(0xFFFFFFFF),
+    danger = Color(0xFFBA1A1A),
+    onDanger = Color(0xFFFFFFFF),
+    info = Color(0xFF0061A4),
+    onInfo = Color(0xFFFFFFFF),
     otp = Color(0xFF006874),
     onOtp = Color(0xFFFFFFFF),
     url = Color(0xFF0061A4),
@@ -44,6 +67,8 @@ val LightClipVaultColors = ClipVaultColors(
     onEmail = Color(0xFFFFFFFF),
     upi = Color(0xFF535694),
     onUpi = Color(0xFFFFFFFF),
+    text = Color(0xFF43474E),
+    onText = Color(0xFFFFFFFF),
     sensitive = Color(0xFFBA1A1A),
     onSensitive = Color(0xFFFFFFFF),
 )
@@ -53,6 +78,10 @@ val DarkClipVaultColors = ClipVaultColors(
     onSuccess = Color(0xFF003A03),
     warning = Color(0xFFFFB77B),
     onWarning = Color(0xFF4B2800),
+    danger = Color(0xFFFFB4AB),
+    onDanger = Color(0xFF690005),
+    info = Color(0xFF9FCAFF),
+    onInfo = Color(0xFF003258),
     otp = Color(0xFF80D5E5),
     onOtp = Color(0xFF00363D),
     url = Color(0xFF9FCAFF),
@@ -63,6 +92,8 @@ val DarkClipVaultColors = ClipVaultColors(
     onEmail = Color(0xFF402842),
     upi = Color(0xFFBDC2FF),
     onUpi = Color(0xFF242762),
+    text = Color(0xFFC3C6CF),
+    onText = Color(0xFF2D3138),
     sensitive = Color(0xFFFFB4AB),
     onSensitive = Color(0xFF690005),
 )
