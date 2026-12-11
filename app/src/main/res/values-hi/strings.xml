@@ -440,7 +440,7 @@
     <string name="wizard_tile_howto">स्क्रीन के ऊपर से नीचे स्वाइप करें, Edit दबाएं, और \"ClipVault\" को Quick Settings में खींचें।</string>
     <string name="wizard_tile_action">टाइल जोड़ें</string>
     <string name="wizard_tile_done">जुड़ गया</string>
-    <string name="wizard_tile_confirm_manual">मैंने जोड़ दिया</string>
+    <string name="wizard_tile_confirm_manual">मैंने स्वयं जोड़ा</string>
     <string name="wizard_try_title">अभी आज़माएं</string>
     <string name="wizard_try_desc">नीचे कॉपी टैप करें और देखें कि ClipVault इसे कैसे सहेजता है (या Quick Settings टाइल टैप करें)।</string>
     <string name="wizard_try_sample_sentence">ClipVault मेरा क्लिपबोर्ड ऑफ़लाइन और सुरक्षित रखता है।</string>
@@ -1927,4 +1927,7 @@
     <string name="settings_clear_all_final_message">सब कुछ स्थायी रूप से हटाने और ClipVault रीसेट करने के लिए नीचे %1$s लिखें।</string>
     <string name="settings_clear_all_type_hint">%1$s लिखें</string>
     <string name="settings_clear_all_confirm_action">सब कुछ हटाएँ</string>
+    <string name="keyboard_vault_blank_package_banner">ClipVault यह पुष्टि नहीं कर सकता कि आप किस ऐप में टाइप कर रहे हैं, इसलिए सुरक्षा के लिए वॉल्ट लॉक है</string>
+    <string name="keyboard_vault_open_clipvault_app">ClipVault ऐप खोलें</string>
+    <string name="vault_field_url_hint">https://example.com</string>
 </resources>

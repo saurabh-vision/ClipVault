@@ -456,7 +456,7 @@ fun UrlListEditor(
                         onUrlsChange(updated)
                     },
                     label = { Text("${stringResource(R.string.vault_field_url)} ${index + 1}") },
-                    placeholder = { Text("https://example.com") },
+                    placeholder = { Text(stringResource(R.string.vault_field_url_hint)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                     modifier = Modifier.weight(1f),

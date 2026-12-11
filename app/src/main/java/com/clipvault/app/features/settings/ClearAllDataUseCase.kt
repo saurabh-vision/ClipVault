@@ -1,6 +1,7 @@
 package com.clipvault.app.features.settings
 
 import android.content.Context
+import androidx.work.WorkManager
 import com.clipvault.app.data.local.DatabaseProvider
 import com.clipvault.app.data.local.OnboardingPreferences
 import com.clipvault.app.data.local.SecurityPreferences
@@ -51,6 +52,7 @@ interface ClearAllWipeGateway {
     suspend fun resetDatabaseAndKeystore(): Boolean
     suspend fun lockVaultAndWipeKeys()
     suspend fun cancelScheduledClearAndNotifications()
+    suspend fun cancelScheduledBackgroundWork()
     suspend fun clearPreferences()
     suspend fun deletePreRestoreAndCache()
 }
@@ -90,6 +92,9 @@ class ClearAllDataUseCase @Inject constructor(
         }
         runStep("clipboard_clear_and_notifications") {
             gateway.cancelScheduledClearAndNotifications()
+        }
+        runStep("workmanager_cancel") {
+            gateway.cancelScheduledBackgroundWork()
         }
         runStep("preferences") {
             gateway.clearPreferences()
@@ -137,6 +142,10 @@ class DefaultClearAllWipeGateway @Inject constructor(
     override suspend fun cancelScheduledClearAndNotifications() {
         secureClipboardClearer.cancel()
         captureNotificationHelper.cancelOngoingNotification()
+    }
+
+    override suspend fun cancelScheduledBackgroundWork() {
+        WorkManager.getInstance(context).cancelAllWork()
     }
 
     override suspend fun clearPreferences() {

@@ -19,8 +19,11 @@ import com.clipvault.app.features.rules.RuleApplier
 import com.clipvault.app.features.rules.RuleCondition
 import com.clipvault.app.features.rules.RuleContext
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -400,6 +403,32 @@ class DefaultClipRepositoryTest {
                 applierScope.cancel()
             }
         }
+    }
+
+    @Test
+    fun saveClip_concurrentSameContent_insertsExactlyOneRow() = runTest(testDispatcher) {
+        val concurrentRepo = DefaultClipRepository(
+            clipDao = fakeDao,
+            classifier = classifier,
+            timeProvider = timeProvider,
+            retentionPreferences = retentionPreferences,
+            ioDispatcher = Dispatchers.Default,
+        )
+
+        val results = (1..20).map { idx ->
+            async(Dispatchers.Default) {
+                val src = when (idx % 3) {
+                    0 -> ClipSource.KEYBOARD
+                    1 -> ClipSource.MANUAL
+                    else -> ClipSource.SHARE
+                }
+                concurrentRepo.saveClip("concurrent identical clip", src)
+            }
+        }.awaitAll()
+
+        assertEquals(1, fakeDao.allClips.size)
+        assertEquals(1, results.count { it is SaveResult.Created })
+        assertEquals(19, results.count { it is SaveResult.Merged })
     }
 }
 

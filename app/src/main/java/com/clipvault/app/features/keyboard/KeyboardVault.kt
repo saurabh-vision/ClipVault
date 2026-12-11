@@ -41,6 +41,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.clipvault.app.ui.components.BannerTone
+import com.clipvault.app.ui.components.InfoBanner
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -169,25 +171,49 @@ fun VaultTabContent(
             )
         }
         is LockState.Unlocked -> {
-            if (uiState.isExcludedAppHidden || uiState.inputContext.sourcePackage.isNullOrBlank()) {
-                VaultKeyboardPlaceholder(
-                    title = stringResource(R.string.keyboard_vault_locked_title),
-                    description = stringResource(R.string.keyboard_vault_unverified_context),
-                    icon = Icons.Default.Security,
-                    actionLabel = stringResource(R.string.keyboard_vault_open_app),
-                    onAction = onOpenApp,
-                    modifier = modifier,
-                )
-            } else {
-                VaultUnlockedContent(
-                    uiState = uiState,
-                    onFilterSelected = onFilterSelected,
-                    onEntryTapped = onEntryTapped,
-                    onActionClicked = onActionClicked,
-                    onTotpClicked = onTotpClicked,
-                    timeProvider = timeProvider,
-                    modifier = modifier,
-                )
+            when {
+                uiState.isExcludedAppHidden -> {
+                    VaultKeyboardPlaceholder(
+                        title = stringResource(R.string.keyboard_vault_locked_title),
+                        description = stringResource(R.string.keyboard_vault_unverified_context),
+                        icon = Icons.Default.Security,
+                        actionLabel = stringResource(R.string.keyboard_vault_open_app),
+                        onAction = onOpenApp,
+                        modifier = modifier,
+                    )
+                }
+                uiState.inputContext.sourcePackage.isNullOrBlank() -> {
+                    Column(
+                        modifier = modifier
+                            .fillMaxSize()
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        InfoBanner(
+                            message = stringResource(R.string.keyboard_vault_blank_package_banner),
+                            tone = BannerTone.WARNING,
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Button(
+                            onClick = onOpenApp,
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                        ) {
+                            Text(stringResource(R.string.keyboard_vault_open_clipvault_app))
+                        }
+                    }
+                }
+                else -> {
+                    VaultUnlockedContent(
+                        uiState = uiState,
+                        onFilterSelected = onFilterSelected,
+                        onEntryTapped = onEntryTapped,
+                        onActionClicked = onActionClicked,
+                        onTotpClicked = onTotpClicked,
+                        timeProvider = timeProvider,
+                        modifier = modifier,
+                    )
+                }
             }
         }
     }

@@ -38,6 +38,7 @@ class ClearAllDataUseCaseTest {
                 "database_and_keystore",
                 "vault_lock_and_keys",
                 "clipboard_clear_and_notifications",
+                "workmanager_cancel",
                 "preferences",
                 "pre_restore_and_cache",
             ),
@@ -66,11 +67,31 @@ class ClearAllDataUseCaseTest {
                 "database_and_keystore",
                 "vault_lock_and_keys",
                 "clipboard_clear_and_notifications",
+                "workmanager_cancel",
                 "preferences",
                 "pre_restore_and_cache",
             ),
             calls,
         )
+    }
+
+    @Test
+    fun execute_continuesRemainingStepsWhenWorkManagerCancelFails() = runTest {
+        val calls = mutableListOf<String>()
+        val boom = IllegalStateException("WorkManager cancel failed")
+        val gateway = RecordingGateway(
+            calls = calls,
+            throwOn = mapOf("workmanager_cancel" to boom),
+        )
+        val useCase = ClearAllDataUseCase(gateway)
+
+        val result = useCase.execute()
+
+        assertTrue(result is ClearAllDataResult.PartialFailure)
+        val failure = result as ClearAllDataResult.PartialFailure
+        assertEquals(listOf("workmanager_cancel"), failure.failedSteps)
+        assertEquals(6, calls.size)
+        assertEquals("pre_restore_and_cache", calls.last())
     }
 
     @Test
@@ -87,7 +108,7 @@ class ClearAllDataUseCaseTest {
         assertTrue(result is ClearAllDataResult.PartialFailure)
         val failure = result as ClearAllDataResult.PartialFailure
         assertEquals(listOf("database_and_keystore"), failure.failedSteps)
-        assertEquals(5, calls.size)
+        assertEquals(6, calls.size)
     }
 
     @Test(expected = CancellationException::class)
@@ -119,6 +140,11 @@ class ClearAllDataUseCaseTest {
         override suspend fun cancelScheduledClearAndNotifications() {
             calls.add("clipboard_clear_and_notifications")
             throwOn["clipboard_clear_and_notifications"]?.let { throw it }
+        }
+
+        override suspend fun cancelScheduledBackgroundWork() {
+            calls.add("workmanager_cancel")
+            throwOn["workmanager_cancel"]?.let { throw it }
         }
 
         override suspend fun clearPreferences() {

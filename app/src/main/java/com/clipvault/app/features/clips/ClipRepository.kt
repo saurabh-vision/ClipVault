@@ -148,6 +148,7 @@ class DefaultClipRepository @Inject constructor(
 ) : ClipRepository {
 
     private val maintenanceMutex = Mutex()
+    private val saveClipMutex = Mutex()
 
     override fun observeActive(): Flow<List<Clip>> =
         combine(
@@ -363,33 +364,35 @@ class DefaultClipRepository @Inject constructor(
         val contentHash = ContentHasher.sha256Hex(ContentHasher.normalize(finalContent))
 
         safeDbCall {
-            val existing = clipDao.findByHash(contentHash)
-            if (existing != null) {
-                clipDao.bumpDuplicateWithOptions(
-                    id = existing.id,
-                    now = now,
-                    forceSensitive = sensitiveAndExpiry.isSensitive,
-                    targetFolderId = validFolderId,
-                    expiresAt = sensitiveAndExpiry.expiresAt,
-                )
-                widgetUpdater?.triggerDebouncedUpdate()
-                SaveResult.Merged(existing.id)
-            } else {
-                val entity = ClipEntity(
-                    content = finalContent,
-                    contentHash = contentHash,
-                    type = classification.type,
-                    source = source,
-                    sourcePackage = sourcePackage,
-                    isSensitive = sensitiveAndExpiry.isSensitive,
-                    folderId = validFolderId,
-                    createdAt = now,
-                    updatedAt = now,
-                    expiresAt = sensitiveAndExpiry.expiresAt,
-                )
-                val newId = clipDao.insert(entity)
-                widgetUpdater?.triggerDebouncedUpdate()
-                SaveResult.Created(newId)
+            saveClipMutex.withLock {
+                val existing = clipDao.findByHash(contentHash)
+                if (existing != null) {
+                    clipDao.bumpDuplicateWithOptions(
+                        id = existing.id,
+                        now = now,
+                        forceSensitive = sensitiveAndExpiry.isSensitive,
+                        targetFolderId = validFolderId,
+                        expiresAt = sensitiveAndExpiry.expiresAt,
+                    )
+                    widgetUpdater?.triggerDebouncedUpdate()
+                    SaveResult.Merged(existing.id)
+                } else {
+                    val entity = ClipEntity(
+                        content = finalContent,
+                        contentHash = contentHash,
+                        type = classification.type,
+                        source = source,
+                        sourcePackage = sourcePackage,
+                        isSensitive = sensitiveAndExpiry.isSensitive,
+                        folderId = validFolderId,
+                        createdAt = now,
+                        updatedAt = now,
+                        expiresAt = sensitiveAndExpiry.expiresAt,
+                    )
+                    val newId = clipDao.insert(entity)
+                    widgetUpdater?.triggerDebouncedUpdate()
+                    SaveResult.Created(newId)
+                }
             }
         }
     }

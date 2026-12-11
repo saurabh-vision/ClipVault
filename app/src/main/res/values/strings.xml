@@ -440,7 +440,7 @@
     <string name="wizard_tile_howto">Swipe down from the top of your screen, tap Edit, and drag \"ClipVault\" into your Quick Settings.</string>
     <string name="wizard_tile_action">Add tile</string>
     <string name="wizard_tile_done">Added</string>
-    <string name="wizard_tile_confirm_manual">I added it</string>
+    <string name="wizard_tile_confirm_manual">I added it myself</string>
     <string name="wizard_try_title">Try it now</string>
     <string name="wizard_try_desc">Tap Copy below and watch ClipVault save it automatically (or tap your Quick Settings tile).</string>
     <string name="wizard_try_sample_sentence">ClipVault keeps my clipboard offline and private.</string>
@@ -1927,4 +1927,7 @@
     <string name="settings_clear_all_final_message">Type %1$s below to permanently delete everything and reset ClipVault.</string>
     <string name="settings_clear_all_type_hint">Type %1$s</string>
     <string name="settings_clear_all_confirm_action">Delete everything</string>
+    <string name="keyboard_vault_blank_package_banner">ClipVault cannot confirm which app you are typing in, so the vault is locked for safety</string>
+    <string name="keyboard_vault_open_clipvault_app">Open ClipVault app</string>
+    <string name="vault_field_url_hint">https://example.com</string>
 </resources>
