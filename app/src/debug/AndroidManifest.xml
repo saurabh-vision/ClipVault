@@ -3,7 +3,7 @@
 
     <application>
         <activity
-            android:name=".debug.AutofillTestActivity"
+            android:name="com.clipvault.app.debug.AutofillTestActivity"
             android:exported="true"
             android:label="Autofill Test Harness"
             android:theme="@style/Theme.ClipVault" />

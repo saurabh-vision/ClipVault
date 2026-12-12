@@ -34,8 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.clipvault.app.BuildConfig
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.BuildConfig
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.ui.components.ClipVaultTopBar
 import com.clipvault.app.ui.components.PlaceholderScreen
 import com.clipvault.app.ui.theme.ClipVaultTheme

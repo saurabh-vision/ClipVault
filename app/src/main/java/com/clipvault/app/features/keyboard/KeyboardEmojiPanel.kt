@@ -37,7 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 
 private data class EmojiCategory(
     val titleRes: Int,

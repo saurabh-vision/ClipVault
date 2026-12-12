@@ -46,7 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import java.util.concurrent.Executors
 
 /**

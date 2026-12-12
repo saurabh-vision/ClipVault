@@ -1,6 +1,6 @@
 package com.clipvault.app.features.clips
 
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.ClearDelay
 import com.clipvault.app.data.local.ToolsSettings
 import com.clipvault.app.data.local.TrashRetention

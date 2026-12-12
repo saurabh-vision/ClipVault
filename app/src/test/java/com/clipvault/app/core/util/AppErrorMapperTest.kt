@@ -1,7 +1,7 @@
 package com.clipvault.app.core.util
 
 import android.content.ActivityNotFoundException
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.EOFException

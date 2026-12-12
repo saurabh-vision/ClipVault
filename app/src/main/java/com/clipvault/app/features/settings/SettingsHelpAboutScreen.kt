@@ -20,8 +20,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.clipvault.app.BuildConfig
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.BuildConfig
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.ui.components.AppCard
 import com.clipvault.app.ui.components.BannerTone
 import com.clipvault.app.ui.components.InfoBanner

@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.AutofillPreferences
 import com.clipvault.app.data.local.MatchingMode
 import com.clipvault.app.security.LockManager

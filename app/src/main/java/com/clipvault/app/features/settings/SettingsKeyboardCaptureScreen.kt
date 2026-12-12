@@ -43,7 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.CaptureSettings
 import com.clipvault.app.data.local.KeyHeight
 import com.clipvault.app.data.local.KeyboardMode

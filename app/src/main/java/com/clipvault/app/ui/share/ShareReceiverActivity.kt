@@ -8,7 +8,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.CapturePreferences
 import com.clipvault.app.features.clips.ClipClassifier
 import com.clipvault.app.features.clips.ClipRepository

@@ -52,7 +52,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.security.PassphraseQualityHelper
 import com.clipvault.app.security.PassphraseStrength
 import com.clipvault.app.ui.components.StrengthMeter

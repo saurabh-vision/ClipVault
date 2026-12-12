@@ -43,7 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.SystemTimeProvider
 import com.clipvault.app.core.util.TimeProvider
 import com.clipvault.app.features.vault.SecretTextField

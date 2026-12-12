@@ -1,7 +1,7 @@
 package com.clipvault.app.features.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.AutoLockTimeout
 import com.clipvault.app.data.local.BackupPreferences
 import com.clipvault.app.data.local.ClearDelay

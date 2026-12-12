@@ -1,6 +1,6 @@
 package com.clipvault.app.features.clips
 
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.entity.Clip
 import com.clipvault.app.data.local.entity.ClipSource
 import com.clipvault.app.data.local.entity.ClipType

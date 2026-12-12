@@ -56,7 +56,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 
 /**
  * Pure in-memory form representation for creating and editing vault entries.

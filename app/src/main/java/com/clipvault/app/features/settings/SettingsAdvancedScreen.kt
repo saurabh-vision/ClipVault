@@ -27,8 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import com.clipvault.app.BuildConfig
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.BuildConfig
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.AutofillSettings
 import com.clipvault.app.data.local.CaptureSettings
 import com.clipvault.app.data.local.MatchingMode

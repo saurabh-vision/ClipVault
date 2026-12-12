@@ -3,7 +3,7 @@ package com.clipvault.app.features.totp
 import android.content.Context
 import android.provider.Settings
 import androidx.annotation.StringRes
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.ClearDelay
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.serialization.Serializable

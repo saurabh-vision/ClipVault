@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.widget.Toast
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import java.io.EOFException
 import java.io.IOException
 import java.util.zip.ZipException

@@ -12,7 +12,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.launchSafely
 import com.clipvault.app.ui.navigation.NavDestination
 import com.clipvault.app.ui.theme.AccentSource

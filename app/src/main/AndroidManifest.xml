@@ -33,7 +33,7 @@
     </queries>
 
     <application
-        android:name=".ClipVaultApp"
+        android:name="com.clipvault.app.ClipVaultApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -58,7 +58,7 @@
         </provider>
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.clipvault.app.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.ClipVault.Splash">
             <intent-filter>
@@ -72,7 +72,7 @@
 
         <!-- Share Sheet & Text Selection Receiver Activity -->
         <activity
-            android:name=".ui.share.ShareReceiverActivity"
+            android:name="com.clipvault.app.ui.share.ShareReceiverActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:label="@string/action_process_text_label"
@@ -94,7 +94,7 @@
 
         <!-- Use Template Fill Sheet Activity (for keyboard invocation) -->
         <activity
-            android:name=".features.templates.UseTemplateActivity"
+            android:name="com.clipvault.app.features.templates.UseTemplateActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="standard"
@@ -104,7 +104,7 @@
 
         <!-- InputMethodService: 100% offline clipboard keyboard -->
         <service
-            android:name=".service.ClipKeyboardService"
+            android:name="com.clipvault.app.service.ClipKeyboardService"
             android:exported="true"
             android:label="@string/ime_service_label"
             android:permission="android.permission.BIND_INPUT_METHOD">
@@ -118,7 +118,7 @@
 
         <!-- Autofill authentication & chooser activity -->
         <activity
-            android:name=".features.autofill.AutofillAuthActivity"
+            android:name="com.clipvault.app.features.autofill.AutofillAuthActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="standard"
@@ -128,7 +128,7 @@
 
         <!-- AutofillService: 100% offline autofill provider -->
         <service
-            android:name=".service.ClipAutofillService"
+            android:name="com.clipvault.app.service.ClipAutofillService"
             android:exported="true"
             android:permission="android.permission.BIND_AUTOFILL_SERVICE">
             <intent-filter>
@@ -141,7 +141,7 @@
 
         <!-- Transparent foreground clipboard capture activity for Tile and Notification -->
         <activity
-            android:name=".features.quickaccess.CaptureActivity"
+            android:name="com.clipvault.app.features.quickaccess.CaptureActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="standard"
@@ -151,7 +151,7 @@
 
         <!-- Quick clips panel activity for Quick Settings and fast access -->
         <activity
-            android:name=".features.quickaccess.QuickPanelActivity"
+            android:name="com.clipvault.app.features.quickaccess.QuickPanelActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="standard"
@@ -161,7 +161,7 @@
 
         <!-- Quick Settings Tile: Quick clips panel -->
         <service
-            android:name=".service.ClipTileService"
+            android:name="com.clipvault.app.service.ClipTileService"
             android:exported="true"
             android:icon="@drawable/ic_qs_clip"
             android:label="@string/tile_clip_label"
@@ -173,7 +173,7 @@
 
         <!-- Quick Settings Tile: Scan text -->
         <service
-            android:name=".service.ScanTileService"
+            android:name="com.clipvault.app.service.ScanTileService"
             android:exported="true"
             android:icon="@drawable/ic_qs_scan"
             android:label="@string/tile_scan_label"
@@ -185,7 +185,7 @@
 
         <!-- Home-screen widget: Pinned clips -->
         <receiver
-            android:name=".service.PinnedClipsWidgetReceiver"
+            android:name="com.clipvault.app.service.PinnedClipsWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_pinned_clips_name">
             <intent-filter>
@@ -198,7 +198,7 @@
 
         <!-- Home-screen widget: Quick actions -->
         <receiver
-            android:name=".service.QuickActionsWidgetReceiver"
+            android:name="com.clipvault.app.service.QuickActionsWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_quick_actions_name">
             <intent-filter>

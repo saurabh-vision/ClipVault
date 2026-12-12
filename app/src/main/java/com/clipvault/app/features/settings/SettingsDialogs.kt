@@ -45,7 +45,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.security.CryptoResult
 import com.clipvault.app.security.PassphraseQualityHelper
 import com.clipvault.app.security.PassphraseStrength

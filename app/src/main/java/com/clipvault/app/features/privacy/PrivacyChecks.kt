@@ -1,7 +1,7 @@
 package com.clipvault.app.features.privacy
 
 import androidx.annotation.StringRes
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.DatabaseState
 import com.clipvault.app.data.local.migration.DatabaseHeaderType
 

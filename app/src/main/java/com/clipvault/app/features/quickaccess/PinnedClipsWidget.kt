@@ -37,7 +37,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.clipvault.app.MainActivity
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.ClipboardHelper
 import com.clipvault.app.data.local.DatabaseProvider
 import com.clipvault.app.data.local.DatabaseState

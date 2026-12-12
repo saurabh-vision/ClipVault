@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.TimeProvider
 import com.clipvault.app.ui.theme.ClipVaultTheme
 import kotlinx.coroutines.delay

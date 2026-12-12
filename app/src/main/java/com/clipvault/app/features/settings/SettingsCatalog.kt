@@ -1,6 +1,6 @@
 package com.clipvault.app.features.settings
 
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.BackupPreferences
 import com.clipvault.app.security.LockState
 

@@ -15,7 +15,7 @@ import android.service.autofill.SaveInfo
 import android.service.autofill.SaveRequest
 import android.view.autofill.AutofillId
 import android.widget.RemoteViews
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.AutofillPreferences
 import com.clipvault.app.data.local.AutofillSettings
 import com.clipvault.app.security.LockManager

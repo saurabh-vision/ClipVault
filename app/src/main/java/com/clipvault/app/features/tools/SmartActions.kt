@@ -5,7 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.entity.Clip
 import com.clipvault.app.data.local.entity.ClipType
 import dagger.hilt.android.qualifiers.ApplicationContext

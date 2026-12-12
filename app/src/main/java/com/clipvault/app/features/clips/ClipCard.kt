@@ -75,7 +75,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.HighlightHelper
 import com.clipvault.app.data.local.TrashRetention
 import com.clipvault.app.data.local.entity.Clip

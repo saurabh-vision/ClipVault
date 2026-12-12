@@ -53,7 +53,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.features.generator.GeneratorMode
 import com.clipvault.app.features.generator.GeneratorSheet
 import com.clipvault.app.di.DefaultDispatcher

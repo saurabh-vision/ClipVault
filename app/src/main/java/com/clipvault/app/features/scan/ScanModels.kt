@@ -6,7 +6,7 @@ import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 
 /**
  * Supported offline OCR language packs.

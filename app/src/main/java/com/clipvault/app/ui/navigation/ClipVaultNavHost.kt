@@ -19,7 +19,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.DefaultClipboardHelper
 import com.clipvault.app.core.util.launchSafely
 import com.clipvault.app.features.backup.BackupExportScreen

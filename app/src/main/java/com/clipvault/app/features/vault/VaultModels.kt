@@ -1,7 +1,7 @@
 package com.clipvault.app.features.vault
 
 import androidx.annotation.StringRes
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.TrashRetention
 import com.clipvault.app.features.totp.TotpConfig
 import androidx.annotation.Keep

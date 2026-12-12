@@ -18,7 +18,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.ui.components.ListItemRow
 import com.clipvault.app.ui.components.ScreenScaffold
 import com.clipvault.app.ui.components.SectionHeader

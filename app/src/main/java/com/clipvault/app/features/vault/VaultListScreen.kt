@@ -64,7 +64,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.features.clips.FolderFilterChipRow
 import com.clipvault.app.features.folders.FolderRepository
 import com.clipvault.app.features.folders.FolderScope

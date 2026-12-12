@@ -2,7 +2,7 @@ package com.clipvault.app.features.vault
 
 import androidx.lifecycle.SavedStateHandle
 import com.clipvault.app.MainDispatcherRule
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.ClearDelay
 import com.clipvault.app.features.clips.FakeSecureClipboardClearer
 import com.clipvault.app.features.totp.TotpAlgorithm

@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.data.local.entity.ClipSource
 import com.clipvault.app.features.clips.CaptureClipboardUseCase
 import com.clipvault.app.features.clips.CaptureOutcome

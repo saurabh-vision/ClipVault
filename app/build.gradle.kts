@@ -35,7 +35,7 @@ fun signingProp(name: String): String? =
         ?: localProps.getProperty(name)?.takeIf { it.isNotBlank() }
 
 android {
-    namespace = "com.clipvault.app"
+    namespace = "com.saurabhvision.clipvault"
     compileSdk = 35
 
     defaultConfig {

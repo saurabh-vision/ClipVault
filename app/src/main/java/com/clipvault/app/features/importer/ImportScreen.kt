@@ -84,7 +84,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.features.vault.VaultEntryType
 import com.clipvault.app.features.vault.VaultViewModel
 import com.clipvault.app.security.LockState

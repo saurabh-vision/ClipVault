@@ -11,7 +11,7 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import kotlinx.serialization.Serializable
 
 /**

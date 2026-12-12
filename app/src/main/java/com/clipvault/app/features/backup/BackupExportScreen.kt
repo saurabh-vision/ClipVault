@@ -51,7 +51,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.features.generator.GeneratorMode
 import com.clipvault.app.features.generator.GeneratorSheet
 import com.clipvault.app.ui.components.StrengthMeter

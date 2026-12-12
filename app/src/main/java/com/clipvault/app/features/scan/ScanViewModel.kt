@@ -5,7 +5,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.ClipboardHelper
 import com.clipvault.app.data.local.ScanPreferences
 import com.clipvault.app.data.local.ScanSettings

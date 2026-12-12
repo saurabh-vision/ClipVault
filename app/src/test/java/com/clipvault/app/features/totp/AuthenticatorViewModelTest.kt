@@ -1,7 +1,7 @@
 package com.clipvault.app.features.totp
 
 import com.clipvault.app.MainDispatcherRule
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.FakeClipboardHelper
 import com.clipvault.app.core.util.FakeTimeProvider
 import com.clipvault.app.data.local.ClearDelay

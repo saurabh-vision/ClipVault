@@ -53,7 +53,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.clipvault.app.R
+import com.saurabhvision.clipvault.R
 import com.clipvault.app.core.util.ClipboardHelper
 import com.clipvault.app.core.util.ContentHasher
 import com.clipvault.app.core.util.SystemTimeProvider
