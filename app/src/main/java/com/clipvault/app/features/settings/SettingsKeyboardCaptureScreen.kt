@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Rule
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Height
 import androidx.compose.material.icons.filled.Keyboard
@@ -29,7 +30,6 @@ import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
@@ -263,7 +263,7 @@ fun SettingsKeyboardCaptureScreen(
                 onClick = { onKeyboardHapticsChange(!keyboardSettings.hapticsEnabled) },
             )
             SettingRowItem(
-                icon = Icons.Default.VolumeUp,
+                icon = Icons.AutoMirrored.Filled.VolumeUp,
                 title = stringResource(R.string.settings_keyboard_sound_title),
                 helperText = stringResource(R.string.settings_keyboard_sound_desc),
                 trailing = { Switch(checked = keyboardSettings.soundEnabled, onCheckedChange = onKeyboardSoundChange) },
