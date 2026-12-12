@@ -34,8 +34,6 @@ fastlane/metadata/android/
         └── 1000001.txt
 ```
 
-Run `bash scripts/check-fastlane.sh` to validate character limits before committing metadata changes.
-
 ---
 
 ## F-Droid Build Recipe
