@@ -32,7 +32,16 @@ Provide the four properties via **environment variables** (recommended for CI) o
 - `CLIPVAULT_KEY_ALIAS`
 - `CLIPVAULT_KEY_PASSWORD`
 
-Example `local.properties` entries:
+### PowerShell (Windows)
+
+```powershell
+$env:CLIPVAULT_KEYSTORE_PATH = "C:\path\to\clipvault-release.jks"
+$env:CLIPVAULT_KEYSTORE_PASSWORD = "<your-store-password>"
+$env:CLIPVAULT_KEY_ALIAS = "clipvault"
+$env:CLIPVAULT_KEY_PASSWORD = "<your-key-password>"
+```
+
+### `local.properties` (alternative)
 
 ```properties
 CLIPVAULT_KEYSTORE_PATH=/path/to/clipvault-release.jks
