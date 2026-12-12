@@ -9,7 +9,7 @@ ClipVault is designed for distribution via F-Droid, IzzyOnDroid, and direct GitH
 3. **F-Droid Official Repository:** Builds directly from source on F-Droid infrastructure.
 
 > [!NOTE]
-> Local verification status: **UNTESTED with fdroidserver locally** (build environment lacks local Debian/Linux fdroidserver setup). The draft metadata recipe in `docs/fdroid/com.clipvault.app.yml` is prepared according to standard F-Droid standards.
+> Local verification status: **UNTESTED with fdroidserver locally** (build environment lacks local Debian/Linux fdroidserver setup). The draft metadata recipe in `docs/fdroid/com.saurabhvision.clipvault.yml` is prepared according to standard F-Droid standards.
 
 ---
 
@@ -38,7 +38,7 @@ fastlane/metadata/android/
 
 ## F-Droid Build Recipe
 
-The draft build recipe is located at `docs/fdroid/com.clipvault.app.yml`.
+The draft build recipe is located at `docs/fdroid/com.saurabhvision.clipvault.yml`.
 
 ### Key F-Droid Compliance Aspects
 - **No Non-Free Dependencies:** Verified via `./gradlew checkNoTrackerDependencies`.

@@ -1576,7 +1576,7 @@
     <string name="check_no_internet_desc">The app manifest omits android.permission.INTERNET. Android prevents socket connections at the kernel and framework levels.</string>
     <string name="check_no_internet_evidence_pass">android.permission.INTERNET is NOT declared in package manifest.</string>
     <string name="check_no_internet_evidence_fail">CRITICAL: android.permission.INTERNET is declared in manifest!</string>
-    <string name="check_no_internet_verify">Run: adb shell dumpsys package com.clipvault.app | grep -i permission</string>
+    <string name="check_no_internet_verify">Run: adb shell dumpsys package com.saurabhvision.clipvault | grep -i permission</string>
 
     <string name="check_permissions_title">Declared Permissions</string>
     <string name="check_permissions_desc">Plain-language audit of all permissions requested by ClipVault and bundled libraries.</string>
@@ -1588,7 +1588,7 @@
 
     <string name="check_exported_surface_title">Exported Attack Surface</string>
     <string name="check_exported_surface_desc">Only essential system entry points (launcher, IME, autofill, share receiver) are exported.</string>
-    <string name="check_exported_surface_verify">Run: adb shell dumpsys package com.clipvault.app | grep -A 10 \"Activity Provider Service Receiver\"</string>
+    <string name="check_exported_surface_verify">Run: adb shell dumpsys package com.saurabhvision.clipvault | grep -A 10 \"Activity Provider Service Receiver\"</string>
 
     <string name="check_not_debuggable_title">Non-Debuggable Build</string>
     <string name="check_not_debuggable_desc">Debugging hooks and runtime process injection are disabled.</string>
@@ -1600,7 +1600,7 @@
 
     <string name="check_db_encrypted_title">SQLCipher Database Encryption</string>
     <string name="check_db_encrypted_desc">Database file is encrypted with SQLCipher. Raw file header is verified non-plain.</string>
-    <string name="check_db_encrypted_verify">Run: adb shell head -c 16 /data/data/com.clipvault.app/databases/clipvault.db | xxd</string>
+    <string name="check_db_encrypted_verify">Run: adb shell head -c 16 /data/data/com.saurabhvision.clipvault/databases/clipvault.db | xxd</string>
 
     <string name="check_signature_title">Signing Certificate</string>
     <string name="check_signature_desc">SHA-256 fingerprint of the APK signing certificate. Compare with official release fingerprint.</string>
@@ -1608,7 +1608,7 @@
 
     <string name="check_install_source_title">Installation Source</string>
     <string name="check_install_source_desc">Source package that installed or sideloaded ClipVault onto this device.</string>
-    <string name="check_install_source_verify">Run: adb shell pm list packages -i com.clipvault.app</string>
+    <string name="check_install_source_verify">Run: adb shell pm list packages -i com.saurabhvision.clipvault</string>
 
     <string name="check_build_deps_title">Build-Time Dependency Audit</string>
     <string name="check_build_deps_desc">Reproducible build-time dependency list verified against the tracker denylist.</string>
@@ -1640,10 +1640,10 @@
     <!-- Outside verification commands -->
     <string name="verify_outside_title">Verify Outside the App</string>
     <string name="verify_outside_desc">Run these commands via ADB or terminal to independently verify ClipVault\'s claims without trusting the app\'s UI.</string>
-    <string name="verify_cmd_permissions">adb shell dumpsys package com.clipvault.app | grep -A 20 \"requested permissions:\"</string>
+    <string name="verify_cmd_permissions">adb shell dumpsys package com.saurabhvision.clipvault | grep -A 20 \"requested permissions:\"</string>
     <string name="verify_cmd_apksigner">apksigner verify --print-certs app-release.apk</string>
     <string name="verify_cmd_checksum">sha256sum app-release.apk</string>
-    <string name="verify_cmd_exported">adb shell dumpsys package com.clipvault.app | grep -A 10 \"Activity Provider Service Receiver\"</string>
+    <string name="verify_cmd_exported">adb shell dumpsys package com.saurabhvision.clipvault | grep -A 10 \"Activity Provider Service Receiver\"</string>
     <string name="verify_cmd_apkanalyzer">apkanalyzer manifest permissions app-release.apk</string>
 
     <!-- Links & actions -->

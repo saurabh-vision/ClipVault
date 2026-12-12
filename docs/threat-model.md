@@ -28,7 +28,7 @@ This document outlines the security boundaries, asset valuations, attacker profi
 - **Capability:** Third-party application installed on the same device without root privileges or special accessibility permissions.
 - **Goal:** Read ClipVault's database, intercept clipboard changes, or access cryptographic keys.
 - **Defense:**
-  - Android application sandbox isolates ClipVault's private storage (`/data/data/com.clipvault.app/`).
+  - Android application sandbox isolates ClipVault's private storage (`/data/data/com.saurabhvision.clipvault/`).
   - Sensitive key files are stored in `noBackupFilesDir`, preventing automatic cloud or local backup extraction via Android Backup Service.
   - No network permissions: ClipVault requests **no network permissions** (`android.permission.INTERNET` is absent), preventing exfiltration even if unauthorized reading were possible.
   - Clipboard monitoring is restricted to active keyboard sessions or explicit user actions (Share Sheet / Process Text), avoiding persistent background accessibility scraping.

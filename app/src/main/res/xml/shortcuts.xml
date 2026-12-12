@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/title_scan">
         <intent
             android:action="com.clipvault.app.action.SCAN"
-            android:targetPackage="com.clipvault.app"
+            android:targetPackage="com.saurabhvision.clipvault"
             android:targetClass="com.clipvault.app.MainActivity" />
     </shortcut>
     <shortcut
@@ -19,7 +19,7 @@
         android:shortcutLongLabel="@string/quick_panel_add_clip">
         <intent
             android:action="com.clipvault.app.action.ADD_CLIP"
-            android:targetPackage="com.clipvault.app"
+            android:targetPackage="com.saurabhvision.clipvault"
             android:targetClass="com.clipvault.app.MainActivity" />
     </shortcut>
 </shortcuts>

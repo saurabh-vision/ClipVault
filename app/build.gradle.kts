@@ -39,7 +39,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.clipvault.app"
+        applicationId = "com.saurabhvision.clipvault"
         minSdk = 26
         targetSdk = 35
         versionCode = baseVersionCode

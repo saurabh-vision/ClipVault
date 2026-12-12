@@ -14,7 +14,7 @@ The verification engine evaluates **10 specific runtime and build-time checks** 
    - **Enforcement:** Android enforces socket restrictions at the Linux kernel level (UID-based networking filters) and framework binder IPC level. An app without `INTERNET` cannot open raw sockets, connect to HTTP endpoints, or resolve DNS queries.
    - **Audit Command:**
      ```bash
-     adb shell dumpsys package com.clipvault.app | grep -i permission
+     adb shell dumpsys package com.saurabhvision.clipvault | grep -i permission
      ```
 
 2. **Network Capability Self-Test (`NETWORK_SELF_TEST`)**
@@ -39,7 +39,7 @@ The verification engine evaluates **10 specific runtime and build-time checks** 
    - All internal activities, database providers, and services have `android:exported="false"`.
    - **Audit Command:**
      ```bash
-     adb shell dumpsys package com.clipvault.app | grep -A 10 "Activity Provider Service Receiver"
+     adb shell dumpsys package com.saurabhvision.clipvault | grep -A 10 "Activity Provider Service Receiver"
      ```
 
 5. **Declared Permissions Audit (`DECLARED_PERMISSIONS`)**
@@ -88,7 +88,7 @@ The verification engine evaluates **10 specific runtime and build-time checks** 
 
 - **SQLCipher Database Header Verification (`DATABASE_ENCRYPTED`)**
   - Standard SQLite databases begin with the 16-byte ASCII header string `"SQLite format 3\000"`.
-  - ClipVault verifies the raw 16-byte header of `/data/data/com.clipvault.app/databases/clipvault.db`.
+  - ClipVault verifies the raw 16-byte header of `/data/data/com.saurabhvision.clipvault/databases/clipvault.db`.
   - When properly encrypted via SQLCipher v4, the header contains pseudorandom ciphertext bytes and NEVER matches the SQLite plaintext magic string.
 
 ---
