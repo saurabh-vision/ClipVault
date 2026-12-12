@@ -12,7 +12,12 @@
 
 **ClipVault** is an open-source, 100% offline clipboard manager and encrypted password vault for Android. It combines seamless clipboard capture via a dedicated custom keyboard (IME) with a zero-knowledge credential vault protected by SQLCipher and AES-256-GCM.
 
-> **Status:** Release `v1.0.0` — 100% offline, open-source Android clipboard manager, templates engine, encrypted vault, and offline OCR/QR scanner.
+> **Status:** Release `v1.0.0+1` — 100% offline, open-source Android clipboard manager, templates engine, encrypted vault, and offline OCR/QR scanner.
+
+### 📥 Download APK
+- **[Download Latest Signed APK (GitHub Releases)](https://github.com/saurabh-vision/ClipVault/releases/latest)**
+  - `app-arm64-v8a-release.apk` — Recommended for most modern Android phones (~20 MB)
+  - `app-universal-release.apk` — Works on all Android devices (~56 MB)
 
 > [!IMPORTANT]
 > **Zero Network Permission:** `android.permission.INTERNET` is deliberately and strictly omitted from `AndroidManifest.xml`. ClipVault makes zero network calls, contains zero analytics or crash-reporting SDKs, and serves zero advertisements. Your data never leaves your device.
