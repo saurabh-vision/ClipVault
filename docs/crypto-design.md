@@ -307,7 +307,7 @@ Payloads are serialized to JSON using `kotlinx.serialization` with tolerant pars
 
 ## 10. Portable Encrypted Backup Cryptography (v1)
 
-Full specification documented in [`docs/backup-format.md`](backup-format.md).
+Full specification documented in [`BACKUP_FORMAT.md`](../BACKUP_FORMAT.md).
 
 ### 10.1 Key Derivation & Passphrase Independence
 - **Separation of Trust**: Backups do not reuse the device VMK. They are protected by an independent, user-chosen backup passphrase.

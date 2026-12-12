@@ -167,7 +167,7 @@ cd clipvault
 ./gradlew assembleRelease
 ```
 
-Release signing configuration and environment variables (`CLIPVAULT_KEYSTORE_PATH`, `CLIPVAULT_KEYSTORE_PASSWORD`, `CLIPVAULT_KEY_ALIAS`, `CLIPVAULT_KEY_PASSWORD`) are detailed in [docs/release.md](docs/release.md).
+Release signing configuration and environment variables (`CLIPVAULT_KEYSTORE_PATH`, `CLIPVAULT_KEYSTORE_PASSWORD`, `CLIPVAULT_KEY_ALIAS`, `CLIPVAULT_KEY_PASSWORD`) are detailed in [RELEASE.md](RELEASE.md).
 
 ---
 

@@ -71,7 +71,7 @@ We follow the [Conventional Commits](https://www.conventionalcommits.org/) conve
 1. Keep PRs focused on a single change or feature.
 2. Ensure new features include corresponding unit tests under `app/src/test/`.
 3. If strings are added or modified, update `values/strings.xml` and `values-hi/strings.xml`.
-4. Fill out the [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md).
+4. Fill out the [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 

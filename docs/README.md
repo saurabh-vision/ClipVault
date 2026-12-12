@@ -5,9 +5,9 @@ Welcome to the technical documentation repository for **ClipVault**.
 ## Security, Privacy & Behavior
 - [Threat Model](threat-model.md) — Security boundaries, attacker models, and out-of-scope assumptions.
 - [Cryptographic Design](crypto-design.md) — SQLCipher, key derivation, key wrapping, and IV generation.
-- [Backup Format](backup-format.md) — Encrypted backup payload specification and restore verification.
+- [Backup Format](../BACKUP_FORMAT.md) — Encrypted backup payload specification and restore verification.
 - [Privacy & System Behavior](privacy-and-behavior.md) — Clipboard ingestion, auto-clear, keyboard privacy, layouts, onboarding, and vault lock architecture.
-- [Privacy Model](privacy.md) — Offline guarantees, permission minimization, and telemetry exclusion.
+- [Privacy Model](../PRIVACY.md) — Offline guarantees, permission minimization, and telemetry exclusion.
 
 ## Core Features & Architecture
 - [System Architecture](architecture.md) — High-level architecture, module decomposition, and Clean Architecture.
@@ -15,6 +15,6 @@ Welcome to the technical documentation repository for **ClipVault**.
 
 ## Release & Contributing
 - [Development Guide](development.md) — Setup, gradle commands, code style, and test suite.
-- [Release Guide](release.md) — Version formula, ABI offsets, signing configuration, pre-flight checklist, and publishing.
+- [Release Guide](../RELEASE.md) — Version formula, ABI offsets, signing configuration, pre-flight checklist, and publishing.
 - [F-Droid Publication](fdroid.md) — Fastlane metadata and F-Droid recipe notes.
 - [Verification Guide](verify.md) — Verifying signatures, zero-network permissions, and building from source.
